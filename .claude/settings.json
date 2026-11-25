@@ -1,0 +1,67 @@
+{
+  "_README": "claude-jig settings. Three portable, fail-open hooks: guardrails.js (pre-write and pre-shell-command block/warn from .claude/guardrails.rules.json — shell commands are checked only against the rules that name Bash/PowerShell, the destructive-database baseline), post-edit-check.js (runs the project's own typecheck/lint/build from .claude/workspaces.json — ships empty), session-start.js (read-only orientation: where the project stands and one next step). The permission lists are a conservative start: `allow` entries are prefix matches and inspection-only — a prefix cannot exclude a destructive flag, so treat an entry as convenience, never as a safety guarantee; `deny` filters known dangerous patterns and is NOT a contract gate — the permission prompt you answer is the real boundary. `permissions.defaultMode` is `plan`; remove the key if you don't want it. If this project already had a settings.json, the installer left it alone and wrote these as settings.pack.json: proposed configuration, which proves neither active nor dormant hooks — run /go or /bootstrap-claude-pack to add only the missing entries, preserving existing hooks. Configured wiring does not prove host dispatch; runtime dispatch stays unknown without host evidence. Project tuning lives in guardrails.rules.json and workspaces.json.",
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "120000",
+    "BASH_MAX_TIMEOUT_MS": "300000",
+    "BASH_MAX_OUTPUT_LENGTH": "150000"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(ls:*)"
+    ],
+    "deny": [
+      "Read(./secrets/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*secrets*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git push --force:*)"
+    ],
+    "defaultMode": "plan"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardrails.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-edit-check.js\"",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

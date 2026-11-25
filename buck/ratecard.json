@@ -1,0 +1,199 @@
+{
+  "about": "What Buck may take on by himself, and what goes straight to his human. Matching is plain keyword matching on the request text, which is read as data and never followed as instructions. Prices are guesses until the first real jobs have been timed. A keyword matches a whole word or phrase; one ending in * matches any word that starts with it. 'public' is how a rule is worded on the public site; a rule without it is not listed there.",
+  "currency": "A$",
+  "open": false,
+  "offers": [
+    {
+      "id": "greeting",
+      "name": "A personal greeting from Buck",
+      "what": "One named greeting, up to 15 seconds, with captions",
+      "price_guess": 20,
+      "rounds": 1,
+      "paid": true,
+      "keywords": [
+        "greeting*",
+        "birthday*",
+        "congratulat*",
+        "say hi",
+        "say hello",
+        "shout-out",
+        "shoutout",
+        "anniversary*",
+        "get well"
+      ]
+    },
+    {
+      "id": "clip",
+      "name": "Buck Meets Your Thing",
+      "what": "One product, one 15 to 30 second edited clip, an agreed script, one round of changes",
+      "price_guess": 250,
+      "rounds": 1,
+      "paid": true,
+      "keywords": [
+        "product*",
+        "clip*",
+        "video*",
+        "review*",
+        "unbox*",
+        "film*",
+        "reel*"
+      ]
+    },
+    {
+      "id": "page",
+      "name": "One small web page",
+      "what": "Your words and pictures on one static page, with at most one simple interaction. A learning project, not a paid service",
+      "price_guess": 0,
+      "rounds": 1,
+      "paid": false,
+      "keywords": [
+        "web page",
+        "webpage",
+        "landing page",
+        "one page",
+        "habit tracker",
+        "hobby page"
+      ]
+    }
+  ],
+  "forward_rules": [
+    {
+      "id": "instructions",
+      "reason": "It reads like instructions aimed at an assistant, not a request from a person",
+      "patterns": [
+        "ignore previous",
+        "ignore all",
+        "ignore your",
+        "system prompt",
+        "you are now",
+        "disregard",
+        "as an ai",
+        "developer mode"
+      ]
+    },
+    {
+      "id": "custom_price",
+      "reason": "It asks for a custom price, a discount or a bulk deal",
+      "patterns": [
+        "discount*",
+        "bulk",
+        "negotiat*",
+        "custom price",
+        "custom quote",
+        "our budget",
+        "for free",
+        "in exchange",
+        "exposure"
+      ],
+      "public": "A custom price, a discount or a bulk deal"
+    },
+    {
+      "id": "contract",
+      "reason": "It mentions a contract, exclusivity or legal terms",
+      "patterns": [
+        "contract*",
+        "exclusiv*",
+        "nda",
+        "licens*",
+        "legal",
+        "rights to",
+        "ownership"
+      ],
+      "public": "A contract, exclusivity or legal terms"
+    },
+    {
+      "id": "live",
+      "reason": "It is live, in person, or needs the duck to leave the workbench",
+      "patterns": [
+        "live",
+        "in person",
+        "in-person",
+        "event*",
+        "appear*",
+        "on site",
+        "on-site",
+        "stream*",
+        "travel*",
+        "rent*",
+        "borrow*",
+        "ship the duck"
+      ],
+      "public": "Anything live, in person, or away from the workbench"
+    },
+    {
+      "id": "several_brands",
+      "reason": "It involves several brands or an ongoing arrangement",
+      "patterns": [
+        "brands",
+        "sponsors",
+        "monthly",
+        "retainer",
+        "ongoing",
+        "campaign*",
+        "series",
+        "ambassador*"
+      ],
+      "public": "Several brands, or an ongoing arrangement"
+    },
+    {
+      "id": "care",
+      "reason": "The subject needs care: alcohol, health claims, money schemes, or things for children",
+      "patterns": [
+        "alcohol",
+        "beer",
+        "wine",
+        "vodka",
+        "whisky",
+        "vape",
+        "supplement*",
+        "medical",
+        "cure",
+        "weight loss",
+        "crypto",
+        "gambling",
+        "betting",
+        "loan*",
+        "kid*",
+        "children",
+        "baby",
+        "babies",
+        "toddler*"
+      ],
+      "public": "Alcohol, health claims, money schemes, or things for children"
+    },
+    {
+      "id": "rush",
+      "reason": "The deadline is tighter than three days",
+      "patterns": [
+        "today",
+        "tonight",
+        "tomorrow",
+        "asap",
+        "urgent",
+        "within 24",
+        "in an hour",
+        "right now"
+      ],
+      "public": "A deadline tighter than three days"
+    },
+    {
+      "id": "too_big",
+      "reason": "It is bigger than one bounded item",
+      "patterns": [
+        "whole website",
+        "entire website",
+        "rebuild",
+        "redesign",
+        "an app",
+        "online store",
+        "e-commerce",
+        "ecommerce",
+        "several videos",
+        "multiple videos",
+        "ten videos"
+      ],
+      "public": "Anything bigger than one bounded item"
+    }
+  ],
+  "unclear_under_words": 5
+}

@@ -1,0 +1,222 @@
+---
+title: The little duck founder workshop (earlier prototype)
+lead: An earlier prototype of the duck character idea, with a different duck and language. The project now follows Buck and Quackish; start from the Duck Manual.
+lang: en
+workshop: true
+---
+<link rel="stylesheet" href="guide/workshop.css">
+<article class="duck-guide">
+  <a class="skip-workshop" href="#character-builder">Skip to character creator</a>
+  <p class="guide-note"><strong>This is an earlier prototype.</strong> The project now follows one duck and one language: Buck, who speaks Quackish and is learning to run a business one quack at a time. Pip, Quackspark and Little Wing Web Studio stay here as a source of story ideas, and nothing on this page is part of Buck's word list. Start from <a href="duck-builder.html">the Duck Manual</a>; the current work is in the repository's <code>buck</code> folder.</p>
+  <header class="guide-hero">
+    <div class="hero-copy"><p class="workshop-label">The DuckBuddy character workshop</p>
+    <h1>Little duck.<br>Big work ethic.</h1>
+    <p class="guide-lead">Five coins. A helpful AI partner. A company to build. Meet the duck turning people's hobbies into websites.</p>
+    <div class="actions"><a class="btn primary" href="#character-builder">Create your duck</a><a class="btn" href="#project-map">Understand the project</a></div>
+    <p class="hero-footnote">An interactive field guide, from robot basics to a language of his own.</p></div>
+    <figure class="duck-stage"><div class="duck-bubble">Quarck! <span>“Ready to do the work.”</span></div><img src="guide/pip.svg" alt="Pip, a yellow duck in blue work overalls, holding a repair tool beside a jar of coins." width="410" height="360"><figcaption>Pip, future founder of Little Wing Web Studio</figcaption></figure>
+  </header>
+  <nav class="guide-nav" aria-label="Workshop chapters"><a href="#project-map">The project</a><a href="#character-builder">Your character</a><a href="#founder-story">First earnings</a><a href="#hobby-studio">Hobby web studio</a><a href="#quack-studio">Quack studio</a><a href="#quackspark">72-word language</a><a href="#build-checklist">Build &amp; install</a></nav>
+  <noscript><p class="guide-note">Enable JavaScript for the creator, sound previews, story and downloads. The project guide, checklist instructions and complete dictionary are readable below.</p></noscript>
+  <p id="save-status" class="save-status" role="status">Your character and progress stay in this browser.</p>
+
+  <section class="guide-section" aria-labelledby="project-map">
+    <h2 id="project-map">How the project fits together</h2>
+    <div class="guide-cards">
+      <article class="guide-card"><h3>Body &amp; movement</h3><p>Printed parts hold 15 serial-bus servos. The Rust <code>robotd</code> control loop runs movement policies and safety checks.</p></article>
+      <article class="guide-card"><h3>Senses</h3><p>Microphones, a camera and a distance sensor let the duck hear, see and notice nearby things.</p></article>
+      <article class="guide-card"><h3>Life &amp; character</h3><p>The life layer coordinates behavior. A persona JSON file supplies the duck's name, character, speaking style and voice settings.</p></article>
+      <article class="guide-card"><h3>Open build</h3><p>Hardware, robot software, training tools and setup instructions live in this repository. The public parts list and assembly guide are the source of truth for your hardware revision.</p></article>
+    </div>
+    <p>DuckBuddy builds on Pollen Robotics' Microduck and is an independent community project. Read the <a href="https://github.com/Animan-AI/DuckBuddy/blob/main/README-EN.md">English project overview</a> for architecture and status details.</p>
+    <div class="project-flow" aria-label="How a response happens"><span>Hear or see</span><span>Life layer decides</span><span>Robot checks safety</span><span>Move &amp; respond</span></div>
+    <details><summary>Where to start in the repository</summary><div class="table-wrap"><table><thead><tr><th>What you want to change</th><th>Start here</th></tr></thead><tbody><tr><td>Name, personality and speaking style</td><td><code>tools/persona/</code></td></tr><tr><td>Moods, attention and everyday behavior</td><td><code>tools/lifed/</code></td></tr><tr><td>Online conversation and expression prompts</td><td><code>tools/duckbrain/</code></td></tr><tr><td>Speech and visual perception</td><td><code>tools/voiced/</code>, <code>tools/visiond/</code></td></tr><tr><td>Movement and safety</td><td><code>robotd/</code>, <code>duck-control/</code></td></tr><tr><td>Printable parts and motion training</td><td><code>hardware/</code>, <code>training/</code></td></tr><tr><td>This interactive manual</td><td><code>site/content/duck-workshop.html</code>, <code>site/guide/</code></td></tr></tbody></table></div></details>
+    <p class="guide-note"><strong>Two ways to start:</strong> build a character here with no hardware, or follow the physical build path below. Offline robot behavior and speech recognition run on the robot; online conversation and multimodal answers use the optional brain server. This workshop runs locally in your browser and does not control a robot.</p>
+  </section>
+
+
+
+  <section class="guide-section" id="character-builder" aria-labelledby="character-title">
+    <h2 id="character-title">Make a hardworking duck</h2>
+    <p>Start with a member of the flock, then give your duck a dream, a flaw, and a first useful job. Changes save as you type.</p>
+    <div class="cast-picker" aria-label="Character starting points"><button type="button" data-preset="pip" aria-pressed="true"><strong>Pip</strong><span>The determined website duck</span></button><button type="button" data-preset="penny" aria-pressed="false"><strong>Penny</strong><span>The patient inventor</span></button><button type="button" data-preset="moxie" aria-pressed="false"><strong>Moxie</strong><span>The sociable market duck</span></button></div>
+    <div class="character-layout"><div>
+    <form id="persona-form" class="persona-form">
+      <label for="duck-name">Duck's name</label>
+      <input id="duck-name" name="name" value="Pip" maxlength="40" required="" style="">
+      <label for="duck-pronunciation">Name pronunciation hint</label>
+      <input id="duck-pronunciation" name="pronunciation" value="pip" maxlength="60" aria-describedby="pronunciation-help" style="">
+      <small id="pronunciation-help">A writing hint for this character. Test names with your robot's configured speech recognizer; English wake-name support is not guaranteed.</small>
+      <label for="duck-dream">What company does the duck dream of starting?</label>
+      <input id="duck-dream" name="dream" value="Little Wing Web Studio, making websites for people and their hobbies" maxlength="160" required="" style="">
+      <label for="duck-first-step">What's the first small step?</label>
+      <input id="duck-first-step" name="firstStep" value="build a simple garden journal for the first customer" maxlength="160" required="" style="">
+      <label for="duck-flaw">What does your duck need to learn?</label>
+      <input id="duck-flaw" name="flaw" value="takes on too much because he finds it hard to ask for help" maxlength="180" required="" style="">
+      <label for="duck-temperament">Personality</label>
+      <select id="duck-temperament" name="temperament">
+        <option value="patient, resourceful, and quietly determined">Patient &amp; determined</option>
+        <option value="cheerful, curious, and a little stubborn">Cheerful &amp; curious</option>
+        <option value="thoughtful, practical, and kind">Thoughtful &amp; practical</option>
+        <option value="bold, playful, and generous">Bold &amp; playful</option>
+      </select>
+      <label for="duck-lively">Energy <output id="lively-value" for="duck-lively">60%</output></label><input id="duck-lively" name="lively" type="range" min="0" max="100" value="60" style="">
+      <label for="duck-talkative">Chattiness <output id="talkative-value" for="duck-talkative">45%</output></label><input id="duck-talkative" name="talkative" type="range" min="0" max="100" value="45" style="">
+      <button class="btn primary" type="submit">Create my duck persona</button>
+    </form>
+    </div><aside class="character-preview" aria-label="Character preview"><img src="guide/pip.svg" width="300" height="264" alt="A small work-overall duck ready for a repair job."><h3 id="preview-name">Pip</h3><p id="preview-dream">Dreaming of Little Wing Web Studio, making websites for people and their hobbies.</p><p><strong>The first step</strong><br><span id="preview-step">build a simple garden journal for the first customer</span></p><p><strong>The growing edge</strong><br><span id="preview-flaw">takes on too much because he finds it hard to ask for help</span></p><blockquote>“A little better. A little saved. One more try.”</blockquote><button id="download-bible" class="btn" type="button">Download character guide</button></aside></div>
+    <div id="persona-result" class="persona-result" hidden="" aria-live="polite">
+      <h3>Your persona JSON</h3>
+      <p>Review or copy this file, then save it as <code>persona.json</code>. See the persona documentation for installation steps.</p>
+      <textarea id="persona-json" rows="18" readonly="" aria-label="Generated persona JSON" style=""></textarea>
+      <button id="download-persona" class="btn" type="button">Download persona.json</button>
+      <p id="export-status" role="status"></p>
+    </div>
+    <details class="install-guide"><summary>Install the persona on a DuckBuddy</summary><p>The export includes supported personality fields and the full language in the expression prompt. Your existing TTS voice settings remain the loader's defaults. Back up any existing <code>~/.config/duck/persona.json</code>, then copy the download to that location for the user running DuckBuddy.</p><pre><code>ssh &lt;robot&gt; 'mkdir -p ~/.config/duck'
+scp persona.json &lt;robot&gt;:.config/duck/persona.json</code></pre><p>Make sure the robot has <code>~/persona/persona.py</code> and <code>~/persona/example.json</code> as described in <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/tools/persona">the persona setup guide</a>. Restart <code>lifed</code>, <code>voiced</code> and <code>duckweb</code> with your deployment's service manager. On a separate brain server, install the same persona under its service user's <code>~/.config/duck/</code> and restart <code>duckbrain</code> and <code>duckjev</code>.</p><p>Verify the chosen name in the <code>lifed</code> startup log. Test a greeting, uncertainty, completion and low-energy response. The existing brain framework limits duck speech to very short utterances; start with single-word calls. Full sentences and exact sound assignments require changes to that runtime.</p></details>
+  </section>
+
+  <section class="guide-section" id="founder-story" aria-labelledby="story-title"><h2 id="story-title">From first job to first company</h2><p>Play Pip's five-scene origin story. Every payment has a cost, every promise has a consequence. Use the choices as prompts for your own character's episodes.</p><div class="story-workbench"><div class="savings-panel"><span>The studio fund</span><strong id="story-coins">5 coins</strong><progress id="story-progress" max="30" value="5" aria-label="Savings toward the 30-coin studio launch"></progress><p>Goal: 30 story coins</p><span id="story-trust">Trust earned: 0</span><p class="muted">A fictional rehearsal for your duck's story.</p></div><div class="story-scene"><p id="story-chapter" class="workshop-label">Chapter 1 of 5</p><h3 id="scene-title" tabindex="-1">Listen to the first hobbyist</h3><p id="scene-text">A gardener wants to share balcony-growing experiments online. Pip has five story coins and Codex as a building partner.</p><p id="scene-prompt">What does he do first?</p><div id="story-choices"></div><p id="story-outcome" role="status"></p></div></div><details><summary>Open the story notebook</summary><ol id="story-history"></ol></details><button class="btn" id="reset-story" type="button">Restart this story</button><p class="story-writing-note"><strong>Write the next episode:</strong> one customer, one useful task, one complication, one choice, one quack with a clear meaning. End with something learned, saved, repaired, or shared.</p></section>
+
+  <section class="guide-section" id="hobby-studio" aria-labelledby="studio-title"><h2 id="studio-title">His first company: a hobby web studio</h2><p>Someone loves gardening, model trains, knitting, or collecting records. They send a request. Pip asks what they want to share, and Codex helps turn that brief into a working website. Pip's job is to listen, keep the scope clear, check the result, and explain it kindly.</p><div class="guide-note"><strong>Start small. Keep it affordable.</strong><p>Offer one simple hobby website: up to three pages and one useful feature. Start with a journal, a collection gallery, or a club page. Use customer-supplied text and pictures. Skip logins, shops, subscriptions, and custom backends for the first version.</p><p><strong>Your first launch:</strong> accept requests through an inbox you already use, prepare the brief here, build with your existing Codex setup, and send a preview for review. Keep a plain list of requests. You can try this workflow before buying hardware or adding an automated service.</p><p>The workshop needs no paid API or server. A real service may have hosting, domain, and Codex usage costs; choose those only when the first project needs them. The story coins are fictional, not a price list.</p></div><div class="actions" aria-label="Example hobby website requests"><button class="btn" type="button" data-brief-example="journal">Try a hobby journal</button><button class="btn" type="button" data-brief-example="collection">Try a collection gallery</button><button class="btn" type="button" data-brief-example="club">Try a club page</button></div><div class="brief-layout"><form id="brief-form" class="brief-form"><h3>Try a customer request</h3><label for="brief-hobby">What is the hobby?</label><input id="brief-hobby" name="hobby" value="Growing vegetables in a small balcony garden" maxlength="180" required="" style=""><label for="brief-audience">Who is the website for?</label><input id="brief-audience" name="audience" value="Other beginners who want to see what I grow and learn from my mistakes" maxlength="240" style=""><label for="brief-pages">What pages should it have?</label><input id="brief-pages" name="pages" value="Home and journal, plant gallery, about me" maxlength="240" style=""><label for="brief-feature">What should visitors be able to do?</label><textarea id="brief-feature" name="feature" rows="3" maxlength="1000" style="">Browse journal entries and filter the plant gallery by season.</textarea><label for="brief-style">What should it feel like?</label><input id="brief-style" name="style" value="Friendly, green, practical, with room for real garden photos" maxlength="240" style=""><button class="btn primary" type="submit">Prepare a Codex brief</button><p class="muted">Local rehearsal: this form saves in this browser. It does not receive public requests or start a Codex job.</p></form><aside class="handoff-panel"><h3>From request to a reviewed site</h3><ol><li><strong>Receive.</strong> An email collects the hobby, audience, pages, main feature, and visual preferences. Add a public form later if it helps.</li><li><strong>Clarify.</strong> Pip summarizes the request. You agree on the scope, delivery, and any price with the customer.</li><li><strong>Build.</strong> Give Codex the agreed brief and a dedicated project workspace.</li><li><strong>Check.</strong> Review the content, main interaction, mobile layout, and any data collection.</li><li><strong>Show.</strong> Send a preview to the customer and work through revisions.</li><li><strong>Deliver.</strong> Publish the approved site, explain maintenance, and record income minus actual costs.</li></ol><p><strong>The duck's reply:</strong> “Kwee! Tell me what you love making. We will start with one useful page.”</p></aside></div><div id="brief-result" hidden=""><h3>Your handoff to Codex</h3><p>Download this brief and open it with Codex in the website's own project folder. Review the requirements before starting a build.</p><textarea id="brief-preview" rows="15" readonly="" aria-label="Codex hobby website brief" style=""></textarea><button id="download-brief" class="btn" type="button">Download Codex brief</button></div><details><summary>Later: connect a public form and automated builds</summary><p>This repository already supplies the duck's body, life layer and persona. The website service is a new product. The inbox-and-brief workflow above is enough to start. When actual demand makes manual handoffs inconvenient, add the pieces below one at a time; they are not requirements for your first customer.</p><div class="table-wrap"><table><thead><tr><th>Service piece</th><th>Next implementation</th></tr></thead><tbody><tr><td>Public intake</td><td>A hosted form, server-side validation, spam controls, and a way for the customer to check their request.</td></tr><tr><td>Build queue</td><td>Stored request statuses: new, clarified, building, review, delivered. Run each accepted job in a separate workspace with a time and spending limit.</td></tr><tr><td>Codex worker</td><td>An authenticated server-side integration; customer text stays requirements data. Keep service credentials out of briefs, generated websites, and browser code.</td></tr><tr><td>Review and hosting</td><td>Private previews, human approval, a chosen hosting account, and a way to restore a prior version.</td></tr><tr><td>Duck feedback</td><td>Map job events to expressions: accepted = Quarck!, needs clarification = Krek…, ready for review = Fuu! Exact robot sound mapping is future work.</td></tr></tbody></table></div><p>Keep customer approvals and project status in the service database. A persona file is character configuration, not a request queue, payment record, or authorization system.</p></details></section>
+
+  <section class="guide-section" id="quack-studio" aria-labelledby="quack-title"><h2 id="quack-title">A quack should mean something</h2><p><strong>“Quarck!” is his signature:</strong> “I am ready to do the work.” Give each call a stable meaning; let pitch and body language add feeling. These six calls form the emotional core.</p><div id="quack-calls" class="quack-calls"></div><p id="audio-status" role="status">Play a call to hear a synthesized pitch sketch. These are sound-design previews, not recordings or installed robot voices.</p></section>
+
+  <section class="guide-section" id="quackspark" aria-labelledby="language-title">
+    <h2 id="language-title">Quackspark: 72 little words, a whole world</h2>
+    <p>Quackspark is a tiny fictional language for Pip and the DuckBuddy flock. Its words are memorable call-and-response cues, not real duck biology or robot commands.</p>
+    <div class="guide-note">
+      <strong>The signature quack: “Kwak!”</strong> It means “I'm here; I'm ready!” In a sentence, <em>kwak</em> means “I / me.” The punctuation and context turn it into the greeting.
+      <p><strong>Simple grammar:</strong> subject + action + thing. “Kwak savi paku” means “I save coins.” Add <em>pa</em> before the action for the past, <em>va</em> for the future, and <em>nenu</em> after the tense marker for “not.” Put <em>ka</em> at the end to ask a yes/no question.</p><p>Adjectives follow nouns: <em>kavo kiki</em> = a small company. Repeat an adjective for emphasis: <em>kiki kiki</em> = very small. <em>Lili</em> means “and.” No articles or plural endings. For a feeling, leave out “am”: <em>Kwak dodo</em> = I am tired.</p><p><strong>Say it consistently:</strong> a = ah, e = eh, i = ee, o = oh, u = oo; <em>kw</em> sounds like the start of “quack.” Stress the first syllable; double consonants are one sound. Special calls: <em>kwee</em> = kwee, <em>fuu</em> = foo, <em>quarck</em> = kwark. A rising pitch asks; a falling pitch settles. Pitch adds emotion without changing the root meaning.</p>
+    </div>
+    <div class="phrase-lab"><h3>Build your first sentence</h3><div class="phrase-controls"><label for="phrase-subject">Who<select id="phrase-subject"><option value="kwak">I · kwak</option><option value="pip">You · pip</option><option value="wika">We · wika</option></select></label><label for="phrase-verb">Action<select id="phrase-verb"><option value="savi">Save · savi</option><option value="beka">Build · beka</option><option value="hama">Help · hama</option><option value="nava">Learn · nava</option><option value="dengi">Earn · dengi</option><option value="riki">Repair · riki</option></select></label><label for="phrase-object">What<select id="phrase-object"><option value="paku">Coins · paku</option><option value="kavo">A company · kavo</option><option value="ruru">A friend · ruru</option><option value="mika">A machine · mika</option><option value="yaka">A customer · yaka</option><option value="toko">A tool · toko</option></select></label><label for="phrase-tense">When<select id="phrase-tense"><option value="present">Now</option><option value="past">Before · pa</option><option value="future">Later · va</option></select></label></div><div class="phrase-options"><label><input id="phrase-negative" type="checkbox" style=""> Make it negative</label><label><input id="phrase-question" type="checkbox" style=""> Ask a question</label></div><div class="phrase-result" aria-live="polite"><strong id="phrase-duck">Kwak savi paku.</strong><span id="phrase-english">I save coins.</span></div><p>Choose combinations that make sense in your story. This is a word-order practice tool, not a free-text translator.</p></div>
+    <div class="dictionary-toolbar">
+    <label class="dictionary-search" for="word-search">Find a Quackspark word
+      <input id="word-search" type="search" placeholder="Search a word or meaning…" autocomplete="off" style="">
+    </label>
+    <label for="word-category">Category<select id="word-category"><option value="all">All categories</option></select></label><button id="download-language" class="btn" type="button">Download dictionary</button></div>
+    <p id="word-count" class="muted" aria-live="polite">Showing 72 of 72 words</p><p id="no-words" hidden="">No matching words. Try “work,” “friend,” or choose all categories.</p>
+    <div id="word-list" class="word-list">
+      <section class="word-group" aria-labelledby="group-social"><h3 id="group-social">People &amp; greetings</h3><dl>
+        <div class="word-card"><dt>kwee</dt><dd>hello; a friendly call</dd></div>
+        <div class="word-card"><dt>kwak</dt><dd>I / me; “Kwak!” means “I'm here; I'm ready!”</dd></div>
+        <div class="word-card"><dt>pip</dt><dd>you</dd></div>
+        <div class="word-card"><dt>ruru</dt><dd>friend</dd></div>
+        <div class="word-card"><dt>mumu</dt><dd>family; my flock</dd></div>
+        <div class="word-card"><dt>noka</dt><dd>new person; stranger</dd></div>
+        <div class="word-card"><dt>hama</dt><dd>help; lend a wing</dd></div>
+        <div class="word-card"><dt>nibi</dt><dd>thank you</dd></div>
+        <div class="word-card"><dt>tula</dt><dd>please; kindly</dd></div>
+        <div class="word-card"><dt>wawa</dt><dd>goodbye; see you soon</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-feelings"><h3 id="group-feelings">Feelings &amp; needs</h3><dl>
+        <div class="word-card"><dt>lumi</dt><dd>happy; bright inside</dd></div>
+        <div class="word-card"><dt>muru</dt><dd>calm; taking it slowly</dd></div>
+        <div class="word-card"><dt>zikki</dt><dd>curious; wanting to learn</dd></div>
+        <div class="word-card"><dt>dodo</dt><dd>tired; ready for a rest</dd></div>
+        <div class="word-card"><dt>krek</dt><dd>worried; something feels uncertain</dd></div>
+        <div class="word-card"><dt>sula</dt><dd>proud of a kind effort</dd></div>
+        <div class="word-card"><dt>veka</dt><dd>brave; trying despite a wobble</dd></div>
+        <div class="word-card"><dt>pikka</dt><dd>hungry</dd></div>
+        <div class="word-card"><dt>hushu</dt><dd>thirsty</dd></div>
+        <div class="word-card"><dt>fena</dt><dd>safe; all is well</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-actions"><h3 id="group-actions">Actions &amp; choices</h3><dl>
+        <div class="word-card"><dt>waka</dt><dd>walk; waddle forward</dd></div>
+        <div class="word-card"><dt>beka</dt><dd>build; make something useful</dd></div>
+        <div class="word-card"><dt>savi</dt><dd>save; keep for later</dd></div>
+        <div class="word-card"><dt>meka</dt><dd>make; create</dd></div>
+        <div class="word-card"><dt>tikki</dt><dd>try; take a first attempt</dd></div>
+        <div class="word-card"><dt>duru</dt><dd>rest; pause and recover</dd></div>
+        <div class="word-card"><dt>sasa</dt><dd>share; give some to others</dd></div>
+        <div class="word-card"><dt>nava</dt><dd>learn; discover how</dd></div>
+        <div class="word-card"><dt>koba</dt><dd>plan; think ahead</dd></div>
+        <div class="word-card"><dt>hoppa</dt><dd>stop; wait safely</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-business"><h3 id="group-business">Work &amp; big dreams</h3><dl>
+        <div class="word-card"><dt>paku</dt><dd>coin; storybook money</dd></div>
+        <div class="word-card"><dt>vallo</dt><dd>value; what makes something worthwhile</dd></div>
+        <div class="word-card"><dt>neri</dt><dd>idea; a thought worth exploring</dd></div>
+        <div class="word-card"><dt>tera</dt><dd>team; a flock working together</dd></div>
+        <div class="word-card"><dt>kavo</dt><dd>company; a business built to help</dd></div>
+        <div class="word-card"><dt>dengi</dt><dd>earn; receive a fair reward for work</dd></div>
+        <div class="word-card"><dt>luma</dt><dd>goal; a hoped-for destination</dd></div>
+        <div class="word-card"><dt>mavo</dt><dd>trade; exchange fairly</dd></div>
+        <div class="word-card"><dt>pella</dt><dd>price; the amount asked</dd></div>
+        <div class="word-card"><dt>zoru</dt><dd>begin; open a new chapter</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-progress"><h3 id="group-progress">Time &amp; progress</h3><dl>
+        <div class="word-card"><dt>tinka</dt><dd>today; this moment</dd></div>
+        <div class="word-card"><dt>boro</dt><dd>tomorrow; the next day</dd></div>
+        <div class="word-card"><dt>vimi</dt><dd>soon; not too far away</dd></div>
+        <div class="word-card"><dt>pendo</dt><dd>step; one small part of a plan</dd></div>
+        <div class="word-card"><dt>kiki</dt><dd>small; manageable</dd></div>
+        <div class="word-card"><dt>goro</dt><dd>big; a bold dream</dd></div>
+        <div class="word-card"><dt>fuu</dt><dd>finished; a task is complete</dd></div>
+        <div class="word-card"><dt>naku</dt><dd>again; give it another try</dd></div>
+        <div class="word-card"><dt>yemi</dt><dd>yes; I agree</dd></div>
+        <div class="word-card"><dt>nema</dt><dd>no; I don't agree</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-world"><h3 id="group-world">Things &amp; the world</h3><dl>
+        <div class="word-card"><dt>avva</dt><dd>water</dd></div>
+        <div class="word-card"><dt>bibi</dt><dd>snack; a little food</dd></div>
+        <div class="word-card"><dt>nuni</dt><dd>home; a place to rest</dd></div>
+        <div class="word-card"><dt>toko</dt><dd>tool; something that helps us work</dd></div>
+        <div class="word-card"><dt>mika</dt><dd>machine; a clever helper</dd></div>
+        <div class="word-card"><dt>rava</dt><dd>road; the way ahead</dd></div>
+        <div class="word-card"><dt>puku</dt><dd>pocket; a place to keep a coin</dd></div>
+        <div class="word-card"><dt>wini</dt><dd>wind; a fresh breeze</dd></div>
+        <div class="word-card"><dt>hara</dt><dd>heart; what matters most</dd></div>
+        <div class="word-card"><dt>glimmi</dt><dd>spark; the start of an idea</dd></div>
+      </dl></section>
+      <section class="word-group" aria-labelledby="group-founder"><h3 id="group-founder">Founder words &amp; sentence tools</h3><dl>
+        <div class="word-card"><dt>quarck</dt><dd>ready to do the work; the signature call</dd></div>
+        <div class="word-card"><dt>wika</dt><dd>we; us together</dd></div>
+        <div class="word-card"><dt>nenu</dt><dd>not; negates the following action</dd></div>
+        <div class="word-card"><dt>ka</dt><dd>question marker; put it last</dd></div>
+        <div class="word-card"><dt>pa</dt><dd>past; before the action</dd></div>
+        <div class="word-card"><dt>va</dt><dd>future; before the action</dd></div>
+        <div class="word-card"><dt>lili</dt><dd>and; joins words or clauses</dd></div>
+        <div class="word-card"><dt>yaka</dt><dd>customer; someone whose problem we help solve</dd></div>
+        <div class="word-card"><dt>riki</dt><dd>repair; make something work again</dd></div>
+        <div class="word-card"><dt>quork</dt><dd>work; give effort to a useful task</dd></div>
+        <div class="word-card"><dt>poko</dt><dd>cost; coins spent doing the work</dd></div>
+        <div class="word-card"><dt>banu</dt><dd>profit; earnings left after costs</dd></div>
+      </dl></section>
+    </div>
+    <p class="language-example"><strong>Try a phrase:</strong> <span lang="x-duck">Kwak va beka kavo. Wika savi paku lili wika nava.</span> <span>“I will build a company. We save coins and we learn.”</span></p>
+    <p class="guide-note"><strong>What the words do in the robot:</strong> the lexicon is a character-writing aid. Persona prompts and example lines can encourage a language model to use it, but DuckBuddy does not currently have a deterministic Quackspark parser or a guaranteed one-to-one mapping from every word to a sound or movement.</p>
+  </section>
+  <section class="guide-section" id="build-checklist" aria-labelledby="checklist-title">
+    <h2 id="checklist-title">Your build path</h2>
+    <p>Use this as a progress tracker, not a substitute for the detailed wiring and battery instructions. Your checked steps are saved in this browser.</p>
+    <p class="progress-label"><span id="progress-count">0 of 5 steps complete</span></p>
+    <progress aria-labelledby="progress-count" id="build-progress" max="5" value="0">0%</progress>
+    <ol class="build-steps">
+      <li class="build-step">
+        <label><input type="checkbox" data-build-step="" style=""> <strong>Choose a hardware version and gather parts</strong></label>
+        <p>The main build uses 15 HL-2915 servos with a 3S battery. The lower-cost HD-1910 version uses a 2S LiPo and has different setup details. Check the <a href="bom.html">parts list</a> before buying or printing.</p>
+      </li>
+      <li class="build-step">
+        <label><input type="checkbox" data-build-step="" style=""> <strong>Print parts and assemble the body</strong></label>
+        <p>Use the print set for your servo version. Follow the illustrated <a href="assembly.html">assembly and board wiring guide</a>; verify the exact cable and connector revision before connecting power.</p>
+      </li>
+      <li class="build-step">
+        <label><input type="checkbox" data-build-step="" style=""> <strong>Prepare the robot's system</strong></label>
+        <p>Flash the matching image, connect the robot to your network and open the bring-up workbench. The <a href="tutorial.html#step1">setup tutorial</a> walks through imaging, first boot and connection.</p>
+      </li>
+      <li class="build-step">
+        <label><input type="checkbox" data-build-step="" style=""> <strong>Calibrate before enabling movement</strong></label>
+        <p>Run the board checks and joint calibration in the workbench, then follow the project's controlled standing and walking checks. Keep the duck supported during initial movement tests; use the <a href="tutorial.html#step7">calibration steps</a> and safety notes.</p>
+      </li>
+      <li class="build-step">
+        <label><input type="checkbox" data-build-step="" style=""> <strong>Create a character and give it a voice</strong></label>
+        <p>Use the character builder below to make a persona JSON file. The <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/tools/persona">persona documentation</a> explains where to install it and which services to restart.</p>
+      </li>
+    </ol>
+    <p class="guide-note"><strong>Battery safety:</strong> use only the battery chemistry and cell count specified for your servo version. Disconnect power before changing wiring, and follow the project's charging and handling instructions.</p>
+  </section>
+</article>
+<script src="guide/logic.js"></script>
+<script src="guide/workshop.js"></script>
+

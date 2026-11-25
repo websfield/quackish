@@ -1,0 +1,124 @@
+{
+  "_README": "Rules consumed by .claude/hooks/guardrails.js (PreToolUse on Edit/Write/NotebookEdit, and on Bash/PowerShell for rules whose `tools` names them — the two destructive-database rules below; a shell rule judges the command and has no file path). The rules below are the UNIVERSAL baseline — safe for any project. Run /bootstrap-claude-pack to append project-specific rules (e.g. vendor-isolation, idempotency keys, no-card-data, module boundaries). Schema is documented at the top of guardrails.js. severity: 'block' (exit 2, Claude must change course) or 'warn' (exit 0 + message). A rule fires only when ALL of its present conditions match. `maxLines` rules are size warnings — keep them `warn`; they are a split signal, never a reviewer must-fix.",
+  "rules": [
+    {
+      "id": "secret-private-key-literal",
+      "severity": "block",
+      "notFilePattern": "(\\.env\\.example$|\\.sample$|\\.template$|guardrails\\.rules\\.json$)",
+      "bodyPattern": "-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
+      "message": "Private key literal in file body. Never commit private keys. Use a secret manager or an env var with a .env.example placeholder."
+    },
+    {
+      "id": "secret-aws-access-key",
+      "severity": "block",
+      "notFilePattern": "(\\.env\\.example$|\\.sample$|\\.template$|guardrails\\.rules\\.json$)",
+      "bodyPattern": "AKIA[0-9A-Z]{16}",
+      "message": "AWS access key id literal detected. Move it to an env var / secret manager; never commit credentials."
+    },
+    {
+      "id": "secret-generic-api-key-assignment",
+      "severity": "warn",
+      "notFilePattern": "(\\.env\\.example$|\\.sample$|\\.template$|guardrails\\.rules\\.json$|(^|/)[^/]*(\\.test\\.|\\.spec\\.|[._-]mock|[._-]fixture)|(^|/)(__tests__|tests?|specs?|mocks?|fixtures?)/)",
+      "flags": "i",
+      "bodyPattern": "(api[_-]?key|secret|token|password|passwd)\\s*[:=]\\s*[\"'][A-Za-z0-9_\\-]{16,}[\"']",
+      "message": "Looks like a hardcoded credential. Read secrets from env vars; keep only placeholders in committed files. If this is a real credential, stop and tell the person before continuing — it may already be on disk or in history."
+    },
+    {
+      "id": "secret-stripe-live-or-test-key",
+      "severity": "block",
+      "notFilePattern": "(\\.env\\.example$|\\.sample$|\\.template$|guardrails\\.rules\\.json$)",
+      "bodyPattern": "(sk_(test|live)_[A-Za-z0-9]{16,}|rk_(test|live)_[A-Za-z0-9]{16,}|whsec_[A-Za-z0-9]{16,})",
+      "message": "Stripe secret / restricted / webhook-signing key literal. Never commit Stripe secrets — env vars + .env.example placeholders only."
+    },
+    {
+      "id": "edit-under-vendored-deps",
+      "severity": "warn",
+      "filePattern": "(^|/)(node_modules|vendor|\\.venv|site-packages|dist|build)/",
+      "message": "Editing a vendored / generated directory. Changes here are not under source control and will be overwritten. Edit the source, not the build output."
+    },
+    {
+      "id": "lockfile-hand-edit",
+      "severity": "warn",
+      "filePattern": "(^|/)(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml|Cargo\\.lock|poetry\\.lock|Gemfile\\.lock)$",
+      "message": "Hand-editing a lockfile. Prefer the package manager (install/add/remove) so the lockfile stays consistent with the manifest."
+    },
+    {
+      "id": "ci-workflow-change",
+      "severity": "warn",
+      "filePattern": "(^|/)\\.github/workflows/.*\\.ya?ml$",
+      "message": "Editing a CI workflow. Tell the person you are changing CI and why before relying on it — CI config affects every future build and can leak secrets if misconfigured."
+    },
+    {
+      "id": "shortcut-marker-no-trigger",
+      "severity": "warn",
+      "notFilePattern": "((^|/)(keeping-it-lean|shortcut-ledger)|guardrails\\.rules\\.json$)",
+      "bodyPattern": "(#|//)\\s*SHORTCUT:",
+      "absentPattern": "upgrade:",
+      "message": "A SHORTCUT: marker without an 'upgrade:' trigger is exactly the deferral that rots into permanent. Name the ceiling and the trigger to revisit, e.g. '// SHORTCUT: in-memory list. ceiling: O(n) scan. upgrade: index it when the set grows.' See the keeping-it-lean skill; harvest with /shortcut-ledger."
+    },
+    {
+      "id": "max-source-file-lines",
+      "severity": "warn",
+      "maxLines": 800,
+      "filePattern": "(^|/)[^/]+\\.(js|jsx|ts|tsx|mjs|cjs|py|rb|go|rs|java|kt|cs|php|swift|vue|svelte)$",
+      "notFilePattern": "((^|/)[^/]*(\\.test\\.|\\.spec\\.|[._-]mock|[._-]fixture)|(^|/)(__tests__|tests?|specs?|mocks?|fixtures?|migrations?|generated|__generated__|node_modules|vendor|dist|build)/|\\.(d\\.ts|min\\.js|g\\.cs)$)",
+      "message": "This file is now {lines} lines (warn above 800; never a blocker). Move one cohesive group of functions or types into its own module and import it — split by responsibility, not by line count. If splitting is not part of the current task, finish the task and tell the person this file is a split candidate; don't split it unasked."
+    },
+    {
+      "id": "max-test-file-lines",
+      "severity": "warn",
+      "maxLines": 500,
+      "filePattern": "((^|/)[^/]*\\.(test|spec)(\\.[^/]*)?\\.(js|jsx|ts|tsx|mjs|cjs|py|rb|go|rs|java|kt|cs|php|swift|vue|svelte)$|(^|/)(__tests__|tests?|specs?)/.*\\.(js|jsx|ts|tsx|mjs|cjs|py|rb|go|rs|java|kt|cs|php|swift|vue|svelte)$)",
+      "message": "This test file is now {lines} lines (warn above 500; never a blocker). Split by the behaviour under test — one file per module or user journey, never one giant suite. If splitting is not part of the current task, finish the task and tell the person this file is a split candidate; don't split it unasked."
+    },
+    {
+      "id": "destructive-database-cli",
+      "severity": "block",
+      "tools": ["Bash", "PowerShell"],
+      "flags": "i",
+      "bodyPattern": "(^|[;&|\\n]\\s*|\\$\\(\\s*)((sudo(\\s+-\\S+(\\s+(?!-)[^\\s-]\\S*)?)*|env|time|nohup|xargs|then|do|else|\\{)\\s+|\\w+=(?:\"[^\"\\n]*\"|'[^'\\n]*'|[^\\s;&|\"'])*\\s+)*(dotenv(-cli)?\\b[^;&|\\n]*?--\\s+)?((npx|pnpx|pnpm(\\s+(exec|dlx))?|npm\\s+exec|yarn|bunx|bun(\\s+x)?|dotnet|python3?|py|php|bundle\\s+exec)(\\s+-\\S+(\\s+(?!-)[^\\s-]\\S*)?)*(\\s+--)?\\s+)?(dotenv(-cli)?\\b[^;&|\\n]*?--\\s+)?(&\\s*)?(\"[^\"\\n]*[/\\\\]|[\\w.~/\\\\:-]*[/\\\\])?(prisma(@\\S*)?\\s+migrate\\s+reset\\b|prisma(@\\S*)?\\s+db\\s+push\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}--(force-reset|accept-data-loss)|prisma(@\\S*)?\\s+migrate\\s+diff\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}--shadow-database-url|supabase\\s+db\\s+reset\\b|(rails|rake)\\s+db:(drop|reset|purge)\\b|(manage\\.py|django-admin)\\s+(flush|reset_db)\\b|artisan\\s+(db:wipe|migrate:(fresh|reset))\\b|mix\\s+ecto\\.(drop|reset)\\b|ef\\s+database\\s+drop\\b|typeorm\\S*\\s+schema:drop\\b|sequelize(-cli)?\\s+db:drop\\b|flyway\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}\\sclean\\b|dropdb\\b|redis-cli\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}\\sflush(all|db)\\b|docker(-compose|\\s+compose)\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}\\sdown\\b(?:[^;&|\\n\\\\\\x60]|[\\\\\\x60]\\r?\\n|[\\\\\\x60]|&(?=\\w)){0,1000}\\s(-v|--volumes)\\b)",
+      "message": "Destructive database command: it can erase every table in whatever database its connection points at — a shared dev or production database included. An agent (a reviewer included) never runs it, and never retries it in another form (bash -c, a script, another shell). If it is truly needed, stop: tell the person the exact command, which database it would erase (its host and database name, or the env var it reads — never a password) and why you need it, and let them decide and run it themselves. If your command only mentions the phrase and runs nothing destructive (a search, a commit message), say this rule fired and reword that text. Never change how a destructive command is run. (`prisma migrate diff --shadow-database-url` is blocked on purpose: Prisma wipes the shadow database, and pointing it at a real one erased a project's dev data.)"
+    },
+    {
+      "id": "destructive-sql-via-client",
+      "severity": "block",
+      "tools": ["Bash", "PowerShell"],
+      "flags": "i",
+      "bodyPattern": "(^|[;&|\\n]\\s*|\\$\\(\\s*)((sudo(\\s+-\\S+(\\s+(?!-)[^\\s-]\\S*)?)*|env|time|nohup|xargs|then|do|else|\\{)\\s+|\\w+=(?:\"[^\"\\n]*\"|'[^'\\n]*'|[^\\s;&|\"'])*\\s+)*((npx|pnpx|pnpm(\\s+(exec|dlx))?|npm\\s+exec|yarn|bunx|bun(\\s+x)?|dotnet|python3?|py|php|bundle\\s+exec)(\\s+-\\S+(\\s+(?!-)[^\\s-]\\S*)?)*(\\s+--)?\\s+)?(&\\s*)?(\"[^\"\\n]*[/\\\\]|[\\w.~/\\\\:-]*[/\\\\])?(psql|mysql|mariadb|sqlite3|sqlcmd|invoke-sqlcmd|mongosh|mongo|duckdb|cockroach\\s+sql|prisma\\s+db\\s+execute)\\b(?:[^;&|\\n]|[;&|\\n]+(?![;&|\\n]|\\s*(git|rg|grep|findstr|select-string|node|npm|npx|pnpm|yarn|echo|cat|ls|cd|type|head|tail|sed|awk|write-host|write-output)\\b)){0,4000}\\b(drop\\s+(table|database|schema)|truncate\\b|dropdatabase\\s*\\()",
+      "message": "Destructive SQL sent to a database client (DROP TABLE / DATABASE / SCHEMA, TRUNCATE, dropDatabase). It erases data in whatever database the connection points at. An agent (a reviewer included) never runs it, and never retries it in another form (bash -c, a script, another shell). If it is truly needed, stop: tell the person the exact command, which database it would erase (its host and database name, or the env var it reads — never a password) and why you need it, and let them decide and run it themselves. If your command only mentions the phrase and runs nothing destructive (a search, a commit message), say this rule fired and reword that text. Never change how a destructive command is run."
+    },
+    {
+      "id": "buck-private-data-in-public-folder",
+      "severity": "block",
+      "filePattern": "(^|/)buck/web/",
+      "bodyPattern": "(price_guess|jobs\\.jsonl|ledger\\.jsonl)",
+      "message": "This puts a private name (the job list, the fund's entries or a guessed price) into buck/web/, the folder that is uploaded as it is. Only what public_data() in buck/systems/sitegen.py returns may reach the public site. See the public-private-split skill; if a public page truly needs a new field, add it to public_data() and to the public/private test in buck/systems/tests/test_buck.py."
+    },
+    {
+      "id": "buck-generated-file-hand-edit",
+      "severity": "warn",
+      "filePattern": "(^|/)buck/(web/assets/data\\.js|studio/assets/data\\.js|skills\\.md|KNOWLEDGE\\.md)$",
+      "message": "This file is written by `python buck/buck.py build` and a hand edit is lost on the next build. Change the source in buck/ (a .json/.jsonl file, buck/kb/, or buck/systems/sitegen.py) and build again."
+    },
+    {
+      "id": "buck-published-meaning-change",
+      "severity": "warn",
+      "filePattern": "(^|/)buck/quackish\\.json$",
+      "message": "Editing the word file. A published meaning stays fixed, because old captions would become untrue: add a word or phrase, or raise the version; do not change an existing word's tokens, meaning or gloss. Then run `python buck/buck.py build` and all three test commands. See the honest-record skill."
+    },
+    {
+      "id": "buck-quackish-rule-copy",
+      "severity": "warn",
+      "filePattern": "(^|/)(buck/systems/quackish\\.py|buck/web/assets/quack\\.js|tools/duck-mcp/server\\.py)$",
+      "message": "This is one of three copies of the Quackish rules (buck/systems/quackish.py, buck/web/assets/quack.js, tools/duck-mcp/server.py). If the change alters parsing, captions, sound signatures, levels or earned words, make it in all three and add a shared case to buck/systems/tests/cases.json. See the quackish-parity skill."
+    },
+    {
+      "id": "buck-page-fetch",
+      "severity": "warn",
+      "filePattern": "(^|/)buck/(web|studio)/.*\\.(js|html)$",
+      "notFilePattern": "(^|/)assets/data\\.js$",
+      "bodyPattern": "(\\bfetch\\s*\\(|XMLHttpRequest)",
+      "message": "Buck's pages must work opened straight from disk, where fetch of a local file fails. Read data from the generated assets/data.js (window.BUCK / window.BUCK_STUDIO) instead; add the field in buck/systems/sitegen.py."
+    }
+  ]
+}

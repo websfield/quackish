@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/servos-Feetech%20HL--2915-green" alt="Feetech HL-2915">
 </p>
 
-<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>项目主页</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">物料清单</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">组装说明</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">新手教程</a> · <a href="docs/robot/GETTING-STARTED-CN.md">开机、充电与使用</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8">r8 系统镜像</a></p>
+<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>项目主页</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">物料清单</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">组装说明</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">新手教程</a> · <a href="https://animan-ai.github.io/DuckBuddy/duck-builder.html">交互式鸭子角色手册（英文）</a> · <a href="docs/robot/GETTING-STARTED-CN.md">开机、充电与使用</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8">r8 系统镜像</a></p>
 
 <p align="center">中文 | <a href="README-EN.md">English</a></p>
 
@@ -33,6 +33,8 @@ https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f
 我们想做的不只是"又一只机器鸭"，而是把**运动、环境感知、语音交互和生命层**整合成一个**可复刻、可改进**的开源系统：全部跑在机器人自己身上，不依赖手机或云端。
 
 <sub>DuckBuddy 基于 [Pollen Robotics 的 Microduck](https://github.com/pollen-robotics/microduck)，是独立的社区项目，**不隶属于 Pollen Robotics，也未获其背书**，详见 [NOTICE](NOTICE)。</sub>
+
+> **本仓库是 Quackish，基于 [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) 修改而来。** 机器人本体、软件、硬件文件和这份 README 都是 DuckBuddy 贡献者的成果，依 Apache License 2.0 使用；本仓库新增的是鸭子角色 [Buck](buck/README.md) 以及围绕它的页面和工具。Quackish 是独立项目，**不隶属于 DuckBuddy 项目，也未获其背书**。完整致谢见 [NOTICE](NOTICE)，改动清单见 [UPSTREAM-CHANGES.md](UPSTREAM-CHANGES.md)。
 
 ## What makes DuckBuddy special? · 它特别在哪
 

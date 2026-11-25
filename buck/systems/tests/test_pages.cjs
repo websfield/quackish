@@ -1,0 +1,54 @@
+// Run with:  node buck/systems/tests/test_pages.cjs
+// Holds the browser's copy of the rules (web/assets/quack.js) to the same cases as the Python tools,
+// and checks that the manual's own word list still agrees with the one word file.
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+
+const buck = path.resolve(__dirname, "..", "..");
+const Quack = require(path.join(buck, "web", "assets", "quack.js"));
+const read = (name) => JSON.parse(fs.readFileSync(path.join(buck, name), "utf8"));
+const cases = read("systems/tests/cases.json");
+const words = Quack.words(read("quackish.json"));
+const card = read("ratecard.json");
+const brain = read("brain.json");
+let checked = 0;
+const same = (got, want, what) => { assert.deepStrictEqual(got, want, what); checked += 1; };
+
+for (const [line, text] of cases.caption) same(words.caption(line), text, `caption ${line}`);
+for (const [line, sig] of cases.signature) same(Quack.signature(line), sig, `signature ${line}`);
+for (const [line, shown] of cases.show) same(words.show(line), shown, `show ${line}`);
+for (const line of cases.not_quackish) { assert.throws(() => words.caption(line), `caption should refuse ${line}`); checked += 1; }
+for (const [line, level, ok] of cases.allowed) same(words.allowed(line, level) === null, ok, `${line} at level ${level}`);
+for (const [text, pattern, hit] of cases.matches) same(Quack.matches(text, pattern), hit, `${pattern} in ${text}`);
+for (const c of cases.triage) {
+  const got = Quack.triage(c.text, card);
+  same([got.decision, got.offer], [c.decision, c.offer], `triage ${c.text}`);
+}
+for (const c of cases.brain) {
+  const got = Quack.think(c.text, brain, c.level, c.taught || []);
+  same([got.intent, got.say], [c.intent, c.say], `brain "${c.text}" at level ${c.level}`);
+}
+same(words.allowed("he1 ma1", 0, ["thanks"]), null, "a taught phrase is allowed early");
+same(words.available(0, ["thanks"]).phrases.length, 5, "a taught phrase is listed");
+same(words.compose(["done", ",", "paid", ",", "ko1_wu4", "!"]), "ke4 , ko4 , ko1 wu4 !", "compose");
+same(new Set(words.data.words.map((w) => Quack.signature(w.tokens))).size, 80, "80 different sounds");
+assert.ok(Quack.glyph("ke4 , ko1 wu4 !", words).includes("q-word"), "a two-quack word is drawn as one");
+
+// The manual keeps its own copy of the word list. It must say what the word file says.
+const manual = path.resolve(buck, "..", "site", "content", "duck-builder.html");
+if (fs.existsSync(manual)) {
+  const html = fs.readFileSync(manual, "utf8");
+  const block = html.slice(html.indexOf("/* LEXICON-BEGIN"), html.indexOf("/* LEXICON-END */"));
+  const { WORDS: theirs, STARTING, EVERYDAY } = new Function(`${block}; return { WORDS, STARTING, EVERYDAY };`)();
+  const level = (n) => words.data.phrases.filter((p) => p.level <= n).map((p) => p.tokens);
+  same(STARTING, level(0), "the manual's four starting phrases");
+  same(EVERYDAY, level(2), "the manual's thirteen everyday phrases");
+  same(theirs.length, words.data.words.length, "the manual has the same number of words");
+  for (const w of theirs) {
+    const ours = words.byTokens.get(w.q);
+    assert.ok(ours, `the manual's ${w.q} is missing from the word file`);
+    same(ours.en, w.en, `meaning of ${w.q}`);
+  }
+}
+console.log(`OK: ${checked} checks`);

@@ -1,3 +1,16 @@
+Quackish
+This repository is a modified copy of DuckBuddy (https://github.com/Animan-AI/DuckBuddy), taken at
+commit 3698efc46fb8 (2026-11-21) and licensed under the Apache License, Version 2.0. Copyright 2026
+the DuckBuddy contributors. The robot, its software, its hardware files and its documentation are
+theirs. What this repository changed in DuckBuddy's files or added to them is listed under "Changes
+to DuckBuddy" in UPSTREAM-CHANGES.md; the licence is in LICENSE, and DuckBuddy's own notice follows
+unchanged below.
+
+Quackish is an independent project, not affiliated with or endorsed by the DuckBuddy project or
+Animan-AI. "DuckBuddy" is their name and is used here only to say where this work comes from.
+
+--------------------------------------------------------------------------------------------------
+
 DuckBuddy
 Copyright 2026 the DuckBuddy contributors
 

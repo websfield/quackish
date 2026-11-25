@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buck &amp; Co.: start here</title>
+<link rel="icon" href="web/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/assets/buck.css">
+<link rel="stylesheet" href="studio/assets/studio.css">
+</head>
+<body>
+<header class="mat bar" id="bar" data-page="index" data-root=""></header>
+
+<div class="page stack" style="--gap:2.2rem">
+  <header>
+    <h1>Buck &amp; Co.: start here</h1>
+    <p>Every part of the project on one page. Pick what you need at the top, or go straight to a section of any part below. Nothing here has been run on a robot yet.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#needs">What do you need?</a>
+      <a href="#parts">The five parts</a>
+      <a href="#documents">Documents</a>
+      <a href="#status">Status</a>
+    </nav>
+  </header>
+
+  <section class="stack" id="needs" aria-labelledby="needs-title">
+    <h2 id="needs-title">What do you need?</h2>
+    <form class="panel lookup" id="lookup" role="search">
+      <label for="lookup-text">Look something up</label>
+      <div class="row">
+        <input class="field" id="lookup-text" type="search" placeholder="battery, caption, say tool, persona" style="flex:1 1 16rem;width:auto">
+        <button class="btn main" type="submit">Search the knowledge base</button>
+      </div>
+    </form>
+    <ul class="needs" id="need-list"></ul>
+  </section>
+
+  <section class="stack" id="parts" aria-labelledby="parts-title">
+    <h2 id="parts-title">The five parts</h2>
+    <p class="measure soft">Each part opens as a whole, or at the section named under it.</p>
+    <div class="parts wide" id="part-list"></div>
+  </section>
+
+  <section class="stack" id="documents" aria-labelledby="documents-title">
+    <h2 id="documents-title">Documents</h2>
+    <p class="measure soft">Plain files in the repository. A browser shows them as text; your editor shows them better.</p>
+    <div class="grid-2" id="document-list"></div>
+  </section>
+
+  <section class="stack" id="status" aria-labelledby="status-title">
+    <h2 id="status-title">Status</h2>
+    <div class="panel"><div class="meters" id="meters"></div></div>
+    <div class="panel stack">
+      <h3>After any change</h3>
+      <p class="measure">The pages read data that one command writes from the files in the <code>buck</code> folder. It checks every file first and refuses to write while something is wrong.</p>
+      <div id="build"></div>
+      <p class="small soft" id="built"></p>
+    </div>
+    <div class="panel stack">
+      <h3>What has and has not been checked</h3>
+      <table class="simple">
+        <thead><tr><th>Part</th><th>Checked</th><th>Not checked</th></tr></thead>
+        <tbody>
+          <tr><td>The language and translator</td><td>Automated tests in Python and JavaScript; all 80 words are different sounds</td><td>Heard from a real robot</td></tr>
+          <tr><td>The pages</td><td>Opened and exercised in a browser at desktop and phone width</td><td>Published on a host</td></tr>
+          <tr><td>The toolbox</td><td>Automated tests, on a throwaway copy of the data</td><td>A real conversation, job or payment</td></tr>
+          <tr><td>The say tool</td><td>Automated tests with a stand-in for the robot</td><td>Run on a robot, or through a real assistant connection</td></tr>
+          <tr><td>The voice program</td><td>Its rules were read and re-implemented</td><td>Run here: Rust is not installed on this computer</td></tr>
+          <tr><td>The robot stage of the guide</td><td>Written from the project's own guides</td><td>Any step of it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<noscript><p class="page">This page needs JavaScript. The parts are <a href="studio/guide.html">the guide</a>, <a href="studio/prototype.html">the prototype</a>, <a href="web/index.html">the public site</a> and <a href="studio/kb.html">the knowledge base</a>.</p></noscript>
+<script src="web/assets/data.js"></script>
+<script src="studio/assets/data.js"></script>
+<script src="studio/assets/studio.js"></script>
+<script src="studio/assets/home.js"></script>
+</body>
+</html>

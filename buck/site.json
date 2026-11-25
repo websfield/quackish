@@ -1,0 +1,11 @@
+{
+  "about": "Settings for the public site. This whole file is published. Leave a value empty and the site hides the part that needs it. 'url' is the address of the folder the site is in once it is online; until then it stays empty and the share card has no image.",
+  "name": "Buck & Co. Studio",
+  "hook": "A robot duck is learning to run a business, one quack at a time.",
+  "description": "A robot duck is learning to run a business, one quack at a time. Hear his quacks, read what they mean, and follow his conversations.",
+  "url": "",
+  "video_url": "",
+  "video_label": "",
+  "contact_email": "",
+  "made_by": "Buck's human, with Codex and Claude"
+}

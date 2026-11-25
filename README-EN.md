@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/servos-Feetech%20HL--2915-green" alt="Feetech HL-2915">
 </p>
 
-<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>Project page</b></a> (in Chinese): <a href="https://animan-ai.github.io/DuckBuddy/bom.html">BOM</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">assembly</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">getting started</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8">r8 system image</a></p>
+<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>Project page</b></a> (in Chinese): <a href="https://animan-ai.github.io/DuckBuddy/bom.html">BOM</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">assembly</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">getting started</a> · <a href="https://animan-ai.github.io/DuckBuddy/duck-builder.html">the Duck Manual (English)</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8">r8 system image</a></p>
 
 <p align="center"><a href="README.md">中文</a> | English</p>
 
@@ -33,6 +33,8 @@ in one open system that you can **build and improve** — and all of it runs on 
 phone or the cloud.
 
 <sub>DuckBuddy is built on [Pollen Robotics' Microduck](https://github.com/pollen-robotics/microduck). It is an independent community project, **not** affiliated with or endorsed by Pollen Robotics; "Microduck" is their name for their robot. See [NOTICE](NOTICE).</sub>
+
+> **This repository is Quackish, a modified copy of [DuckBuddy](https://github.com/Animan-AI/DuckBuddy).** The robot, its software, its hardware files and this README are the DuckBuddy contributors' work, used under the Apache License 2.0; what was added here is the duck character [Buck](buck/README.md) and the pages and tools around him. Quackish is independent and is **not** affiliated with or endorsed by the DuckBuddy project. The full acknowledgement is in [NOTICE](NOTICE), and the list of changes in [UPSTREAM-CHANGES.md](UPSTREAM-CHANGES.md).
 
 ## What makes DuckBuddy special?
 
@@ -91,6 +93,23 @@ flowchart TB
 ```
 
 </details>
+
+## Create a duck character
+
+**Buck** is this repository's worked example of a character: a small robot duck learning to run a
+business, one quack at a time. He speaks Quackish, an 80-word language built only from sounds the
+robot's voice can make, so every quack has a meaning and can be subtitled. He starts with four
+phrases and learns one new thing at a time, with his human, Codex and Claude.
+
+- [`buck/`](buck/README.md) is the current work: a step-by-step guide, an on-screen prototype, a
+  public site, a toolbox and a knowledge base. Run `python buck/buck.py build`, then open
+  `buck/index.html`.
+- [The Duck Manual](site/content/duck-builder.html), part of the project site, explains the robot,
+  writes Buck's persona file, and holds the full Quackish reference.
+- [The final concept](final_duck_concept.md) is the direction all of it follows.
+
+None of it has been run on a robot yet. An earlier workshop with a different duck and language
+(Pip, Quackspark) is kept as a source of story ideas; see [its notes](site/guide/README.md).
 
 ## Hardware & Software
 

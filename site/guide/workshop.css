@@ -1,0 +1,114 @@
+/* The workshop is a self-contained English chapter of the existing project site. */
+html:lang(en) { --bg:#f3f7fc; --surface:#fff; --surface-2:#eaf1fb; --text:#203958; --muted:#536781; --border:#cad7e8; --accent:#ffcf4b; --accent-strong:#235c9c; --accent-soft:#e3edfb; --link:#245b97; --code-bg:#eaf1fb; color-scheme:light; }
+html:lang(en) body { font-family:"Trebuchet MS","Segoe UI",sans-serif; font-size:16px; }
+html:lang(en) main { max-width:1180px; }
+.workshop-page .content { max-width:none; }
+.duck-guide { max-width:none; }
+.duck-guide [hidden] { display:none !important; }
+.duck-guide button,.duck-guide input,.duck-guide select,.duck-guide textarea { font:inherit; }
+.duck-guide button { cursor:pointer; }
+.duck-guide :focus-visible { outline:3px solid #235c9c; outline-offset:4px; }
+.duck-guide .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border:1px solid #a7bbd5; background:#fff; color:#203958; border-radius:8px; text-decoration:none; font-weight:700; line-height:1.5; box-shadow:none; }
+.duck-guide .btn.primary { background:#ffcf4b; border-color:#d7a52c; color:#203958; }
+.duck-guide .btn:hover { background:#e3edfb; }
+.duck-guide .btn.primary:hover { background:#ffdb76; }
+.guide-hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; background:#e3edfb; border:0; border-radius:22px; padding:44px; box-shadow:none; gap:24px; overflow:hidden; }
+.workshop-label { color:#405d80; font-size:14px; font-weight:700; }
+.duck-guide .guide-hero h1 { font-size:clamp(40px,5.4vw,70px); line-height:1.04; letter-spacing:-2px; margin:18px 0 22px; }
+.guide-lead { font-size:19px; line-height:1.65; max-width:35ch; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+.hero-footnote { font-size:14px; max-width:43ch; margin-top:20px; }
+.duck-stage { margin:0; text-align:center; }
+.duck-stage img { display:block; width:100%; max-width:410px; margin:0 auto; }
+.duck-stage figcaption { font-size:14px; color:#405d80; }
+.duck-bubble { display:inline-block; background:white; padding:12px 24px; border-radius:18px 18px 18px 2px; font-size:26px; font-weight:700; transform:rotate(-3deg); }
+.duck-bubble span { display:block; font-size:14px; font-weight:400; }
+.guide-nav { display:flex; flex-wrap:wrap; gap:8px 24px; padding:20px 2px; border-bottom:1px solid var(--border); }
+.guide-nav a { font-size:15px; font-weight:700; text-decoration:none; padding:4px 0; }
+.guide-nav a:hover { text-decoration:underline; }
+.save-status { font-size:14px; color:var(--muted); }
+.duck-guide .guide-section { padding:12px 0 24px; scroll-margin-top:90px; }
+.duck-guide h2 { font-size:30px; border-top:0; margin-top:34px; letter-spacing:-.6px; }
+.duck-guide h3 { margin-top:0; }
+.guide-section > p { max-width:85ch; }
+.guide-cards { gap:0; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:2px solid var(--text); border-bottom:1px solid var(--border); }
+.guide-card { border:0; border-radius:0; box-shadow:none; padding:22px 16px; background:transparent; }
+.guide-card + .guide-card { border-left:1px solid var(--border); }
+.guide-card h3 { font-size:18px; }
+.project-flow { display:flex; gap:10px; flex-wrap:wrap; margin:24px 0; }
+.project-flow span { padding:9px 18px; background:#e3edfb; border-radius:4px; font-weight:700; }
+.duck-guide details { border-bottom:1px solid var(--border); padding:16px 0; }
+.duck-guide summary { cursor:pointer; font-weight:700; }
+.guide-note { background:#eaf1fb; border:0; border-left:4px solid #8caed8; border-radius:0 8px 8px 0; }
+.cast-picker { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.cast-picker button { text-align:left; background:#fff; border:1px solid #cad7e8; border-radius:10px; padding:16px; color:var(--text); }
+.cast-picker button[aria-pressed=true] { background:#ffedb2; border:2px solid #95711b; padding:15px; }
+.cast-picker strong { display:block; font-size:21px; }
+.cast-picker span { font-size:14px; }
+.character-layout { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:start; }
+.persona-form { max-width:none; }
+.persona-form label { margin-top:12px; }
+.persona-form input,.persona-form select,.dictionary-toolbar input,.dictionary-toolbar select,.phrase-controls select,.brief-form input,.brief-form select,.brief-form textarea { width:100%; border:1px solid #a7bbd5; border-radius:7px; background:#fff; padding:10px 12px; color:var(--text); min-height:46px; }
+.persona-form input[type=range] { padding:0; accent-color:#235c9c; min-height:28px; }
+.persona-form output { float:right; font-weight:400; }
+.persona-form small { font-size:14px; color:var(--muted); }
+.character-preview { background:#fff; border-radius:16px; padding:24px; margin-top:16px; border-bottom:5px solid #ffcf4b; overflow-wrap:anywhere; }
+.character-preview img { max-height:240px; display:block; margin:auto; }
+.character-preview h3 { font-size:30px; margin:12px 0; }
+.character-preview p { font-size:16px; }
+.character-preview blockquote { margin:18px 0; padding-left:15px; border-left:3px solid #ffcf4b; color:#536781; }
+.persona-result textarea { font-size:14px; }
+.story-workbench { display:grid; grid-template-columns:260px 1fr; margin:24px 0; border:1px solid var(--border); border-radius:16px; overflow:hidden; background:#fff; }
+.savings-panel { padding:28px; background:#e3edfb; }
+.savings-panel strong { display:block; font-size:36px; margin:12px 0; }
+.savings-panel progress { width:100%; accent-color:#235c9c; height:12px; }
+.savings-panel p,.savings-panel span { font-size:14px; }
+.story-scene { padding:28px; min-height:350px; }
+.story-scene h3 { font-size:25px; }
+#story-choices { display:grid; gap:10px; }
+#story-choices button { padding:12px 16px; color:var(--text); text-align:left; background:#f3f7fc; border:1px solid var(--border); border-radius:7px; }
+#story-choices button:hover { border-color:var(--link); background:#e3edfb; }
+#story-outcome:not(:empty) { border-left:3px solid #d8a820; padding-left:14px; }
+#story-history li { margin-bottom:18px; }
+.story-writing-note { margin-top:22px; }
+.quack-calls { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.call-card { border-top:3px solid #8caed8; padding:20px; background:white; }
+.call-card h3 { font-size:26px; margin:0; }
+.call-card p { margin:10px 0; }
+.call-card small { display:block; font-size:14px; color:var(--muted); margin:12px 0; }
+#audio-status { font-size:14px; color:var(--muted); }
+.phrase-lab { background:#e3edfb; padding:24px; border-radius:12px; margin:24px 0; }
+.phrase-controls { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.phrase-controls label { font-size:14px; font-weight:700; }
+.phrase-controls select { margin-top:6px; }
+.phrase-options { display:flex; gap:24px; flex-wrap:wrap; margin-top:16px; }
+.phrase-options input { accent-color:#235c9c; width:18px; height:18px; vertical-align:middle; }
+.phrase-result { margin-top:22px; background:#fff; padding:20px; border-radius:7px; }
+.phrase-result strong { display:block; font-size:28px; }
+.phrase-result span { display:block; margin-top:8px; }
+.phrase-lab > p { font-size:14px; }
+.dictionary-toolbar { display:flex; align-items:end; gap:16px; flex-wrap:wrap; }
+.dictionary-toolbar label { flex:1; min-width:180px; font-size:14px; }
+.dictionary-toolbar select { display:block; margin-top:6px; }
+.word-group { border:0; border-radius:0; background:transparent; padding:16px 0; }
+.word-group h3 { border-bottom:1px solid var(--border); padding-bottom:10px; }
+.word-group dl { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.word-card { background:#fff; border:1px solid #dee6f0; padding:14px; }
+.word-card dt { font-size:20px; color:#245b97; }
+.word-card dd { font-size:14px; line-height:1.6; }
+.build-step { box-shadow:none; }
+.build-step p { font-size:16px; }
+.skip-workshop { position:absolute; left:16px; top:-120px; padding:12px; background:#fff; z-index:100; }
+.skip-workshop:focus { top:70px; }
+.brief-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.brief-form { display:grid; gap:10px; }
+.brief-form label { font-weight:700; margin-top:8px; }
+.brief-form textarea { resize:vertical; }
+.handoff-panel { padding:24px; background:#e3edfb; border-radius:12px; }
+.handoff-panel ol { padding-left:24px; }
+.handoff-panel li { margin-bottom:16px; }
+#brief-preview { width:100%; font:14px/1.6 Consolas,monospace; padding:14px; border:1px solid var(--border); border-radius:7px; color:var(--text); }
+@media (max-width:900px) { .guide-hero { padding:28px; gap:10px; } .guide-cards { grid-template-columns:repeat(2,1fr); } .guide-card:nth-child(3) { border-left:0; } .quack-calls { grid-template-columns:repeat(2,1fr); } .word-group dl { grid-template-columns:repeat(2,1fr); } .character-layout { gap:24px; } .story-workbench { grid-template-columns:210px 1fr; } .phrase-controls { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px) { .guide-hero,.character-layout,.story-workbench,.brief-layout { grid-template-columns:1fr; } .guide-hero { padding:24px; } .duck-stage img { max-width:290px; } .duck-guide .guide-hero h1 { font-size:49px; } .guide-lead { font-size:18px; } .duck-bubble { font-size:22px; margin-top:15px; } .guide-nav { gap:8px 18px; } .cast-picker { grid-template-columns:1fr; gap:8px; } .cast-picker button { display:flex; align-items:center; gap:14px; } .cast-picker strong { min-width:70px; } .character-preview { margin-top:0; } .quack-calls,.word-group dl { grid-template-columns:1fr; } .savings-panel { padding:20px; } .savings-panel strong { font-size:30px; } .story-scene { padding:22px; } .guide-card { padding:16px 10px; } .guide-card h3 { font-size:17px; } .guide-card p { font-size:15px; } .duck-guide h2 { font-size:27px; } .phrase-lab { padding:18px; } .phrase-result strong { font-size:24px; overflow-wrap:anywhere; } .guide-section { scroll-margin-top:150px; } .build-step p { margin-left:0; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; } }
+@media print { .site-header,.site-footer,.guide-nav,.actions,button,.save-status { display:none !important; } .duck-guide .guide-section { break-inside:avoid; } .guide-hero { padding:20px; } details { display:block; } }

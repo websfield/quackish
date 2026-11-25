@@ -1,0 +1,61 @@
+{
+  "_README": "Consumed by .claude/hooks/post-edit-check.js (PostToolUse). Each entry maps a changed-file regex to a verification command run from `cwd`. The FIRST command-bearing match wins (only one command runs per edit), so order specific patterns before broad ones AND chain multiple checks into one command with '&&' (see the combined example). Note-only entries (no `command`) just print a reminder and let scanning continue. This ships EMPTY so a fresh install never breaks edits — run /bootstrap-claude-pack to populate it from your repo's real scripts, or fill it in by hand. Examples are below; copy what fits.",
+  "checks": [
+    {
+      "match": "/buck/([^/]+\\.(json|jsonl)|kb/[^/]+\\.json)$",
+      "note": "Buck data changed: the pages, skills.md and KNOWLEDGE.md are stale until you run `python buck/buck.py build` (it checks every data file first)."
+    },
+    {
+      "match": "/buck/(buck\\.py|systems/[^/]+\\.py)$",
+      "command": "python buck/buck.py check",
+      "cwd": ".",
+      "label": "buck check (imports every tool module, validates every data file)",
+      "timeoutMs": 60000
+    },
+    {
+      "match": "/buck/web/assets/(quack|site)\\.js$",
+      "command": "node --check buck/web/assets/quack.js && node --check buck/web/assets/site.js",
+      "cwd": ".",
+      "label": "syntax check: public site scripts",
+      "timeoutMs": 30000
+    },
+    {
+      "match": "/buck/studio/assets/(guide|home|kb|prototype|studio)\\.js$",
+      "command": "node --check buck/studio/assets/guide.js && node --check buck/studio/assets/home.js && node --check buck/studio/assets/kb.js && node --check buck/studio/assets/prototype.js && node --check buck/studio/assets/studio.js",
+      "cwd": ".",
+      "label": "syntax check: studio page scripts",
+      "timeoutMs": 30000
+    }
+  ],
+  "_EXAMPLES": [
+    {
+      "match": "/apps/api/.*\\.(ts|tsx)$",
+      "command": "npm --prefix apps/api run typecheck",
+      "cwd": ".",
+      "label": "typecheck apps/api",
+      "timeoutMs": 150000
+    },
+    {
+      "match": "/src/.*\\.(ts|tsx)$",
+      "command": "npm run typecheck && npm run lint",
+      "cwd": ".",
+      "label": "typecheck + lint (combined — first match wins, so chain with &&)"
+    },
+    {
+      "match": "apps/api/src/modules/([^/]+)/models/",
+      "note": "Model changed — remember to generate + run the migration before the next test run."
+    },
+    {
+      "match": "\\.py$",
+      "command": "ruff check . --select E9,F63,F7,F82",
+      "cwd": ".",
+      "label": "ruff (syntax errors + undefined names)"
+    },
+    {
+      "match": "\\.rs$",
+      "command": "cargo check",
+      "cwd": ".",
+      "label": "cargo check"
+    }
+  ]
+}

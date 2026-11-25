@@ -1,0 +1,1014 @@
+---
+title: The Duck Manual
+lead: An interactive manual for DuckBuddy. How the robot works, how to turn it into Buck, a small duck learning to run a business one quack at a time, and Quackish, his 80-word language.
+lang: en
+---
+<article class="dm">
+  <header class="dm-hero">
+    <div>
+      <p class="eyebrow">Interactive manual · English</p>
+      <h1>Meet Buck. He is learning to run a business.</h1>
+      <p class="dm-lead">DuckBuddy is an open-source robot duck, twenty centimetres tall, that walks, hears, sees and answers in quacks. This manual explains how it works, then walks you through giving it a character: <strong>Buck</strong>, a small duck with an oversized ambition, to open his own studio. He is earnest, a little stubborn, and says yes before he understands the job. He starts with four phrases and learns one new thing at a time. His quacks are a real language you can learn, and the robot can speak it.</p>
+      <p class="dm-cta"><button class="btn primary" type="button" data-say="ma2" data-mood="curious">Hear Buck say hello</button> <a class="btn" href="#character">Start with the character</a></p>
+      <p class="dm-caption" id="hero-caption">“Ma↗?” means “Hello?” It is one of the four phrases he starts with.</p>
+    </div>
+    <figure class="dm-stage" aria-hidden="true">
+      <svg viewBox="0 0 220 180" role="img">
+        <ellipse cx="96" cy="150" rx="70" ry="22" class="duck-shadow"/>
+        <path class="duck-body" d="M40 128c0-34 26-58 60-58s56 22 56 52c0 22-20 36-58 36s-58-10-58-30z"/>
+        <circle class="duck-body" cx="118" cy="62" r="38"/>
+        <circle class="duck-eye" cx="130" cy="52" r="6"/>
+        <circle class="duck-glint" cx="132" cy="50" r="2"/>
+        <path class="duck-beak" d="M150 58c18-6 40-4 54 6-14 6-36 8-54 4z"/>
+        <path class="duck-beak duck-jaw" id="duck-jaw" d="M150 70c18 2 36 2 50-2-10 12-32 16-50 10z"/>
+        <path class="duck-cap" d="M84 36c10-22 54-26 72-4l-6 6c-18-12-44-10-60 2z"/>
+      </svg>
+    </figure>
+  </header>
+
+  <nav class="dm-chapters" aria-label="Chapters">
+    <a href="#project">1 · The robot</a>
+    <a href="#path">2 · Build path</a>
+    <a href="#character">3 · Buck's character</a>
+    <a href="#language">4 · Quackish</a>
+    <a href="#business">5 · The studio fund</a>
+    <a href="#robot">6 · On the robot</a>
+  </nav>
+
+  <p class="dm-note"><strong>Where this manual fits.</strong> The project's current home is the repository's <code>buck</code> folder: a step-by-step guide, an on-screen prototype, a public site, a toolbox and a knowledge base. Run <code>python buck/buck.py build</code> and open <code>buck/index.html</code>. This manual stays for three things: how the robot works, the form that writes Buck's character file, and the full Quackish reference. All of it follows <code>final_duck_concept.md</code>. An <a href="duck-workshop.html">earlier workshop</a> with a different duck and language is kept as a source of story ideas.</p>
+
+  <section class="dm-section" id="project" aria-labelledby="project-title">
+    <h2 id="project-title">1 · What you are building</h2>
+    <p>Every part of DuckBuddy is a small program with one job. The senses report what happens, the <strong>life layer</strong> decides how the duck feels and what he does about it, and one control loop moves the body. Pick a part to see what it does and what it has to do with Buck's character.</p>
+    <div class="dm-map" id="system-map"></div>
+    <div class="dm-detail" id="part-detail" aria-live="polite"></div>
+    <p class="dm-note">Everything runs on the duck's own Orange Pi, without a phone or the cloud. The only optional outside part is the online brain. DuckBuddy builds on Pollen Robotics' Microduck and is an independent community project. More depth: the <a href="https://github.com/Animan-AI/DuckBuddy/blob/main/README-EN.md">English README</a>.</p>
+  </section>
+
+  <section class="dm-section" id="path" aria-labelledby="path-title">
+    <h2 id="path-title">2 · Your build path</h2>
+    <p>Buck does not need the robot to begin. Phrase cards, the on-screen duck and his real voice on a computer are three complete ways to make an episode, and none of them costs anything. These eight steps are the fourth and expensive one: the robot itself. Tick them off as you go; this browser remembers. The linked build guides are in Chinese, and a browser's page translation handles them well. The guide in <code>buck/studio/guide.html</code> has the same path with a test for every step.</p>
+    <p class="dm-progress"><span id="path-count">0 of 8 done</span><progress id="path-bar" max="8" value="0"></progress></p>
+    <ol class="dm-steps" id="path-steps"></ol>
+    <p class="dm-note"><strong>Battery safety.</strong> Use only the battery type your servo version needs (3S for HL-2915, 2S LiPo for HD-1910). Unplug it before you change any wiring, and keep a hand under the duck the first time he stands.</p>
+  </section>
+
+  <section class="dm-section" id="character" aria-labelledby="character-title">
+    <h2 id="character-title">3 · Give him a character</h2>
+    <p>Who the duck is lives in one file, <code>persona.json</code>, apart from the code. Swap the file and you have a different duck. Fill this in and the file writes itself on the right; nothing you type leaves this page.</p>
+    <div class="dm-workshop">
+      <form class="dm-form" id="persona-form" autocomplete="off">
+        <label>Name<input name="en" value="Buck" maxlength="30" required></label>
+        <div class="dm-row">
+          <label>Call-name, in Chinese characters<input name="cn" value="巴克" maxlength="8" required lang="zh"></label>
+          <label>Its pinyin, with tones<input name="pinyin" value="ba1 ke4" maxlength="40" required></label>
+        </div>
+        <label>Mis-hearings of the call-name, comma-separated<input name="aliases" value="" placeholder="leave empty at first" maxlength="80" lang="zh"></label>
+        <p class="dm-hint">The duck's speech recognition is tuned for Mandarin, so he listens for a Chinese call-name. “巴克” sounds like “Bah-kuh”, close to Buck. Leave the mis-hearings empty until his hearing log shows what he actually writes down when you call him.</p>
+        <label>The studio he dreams of<input name="company" value="Buck &amp; Co. Studio" maxlength="60" required></label>
+        <label>What he is doing these days<textarea name="trade" rows="3" maxlength="240" required>learning one new skill at a time with his human, Codex and Claude, and making small useful things for people</textarea></label>
+        <div class="dm-row">
+          <label>Words he knows so far<select name="level">
+            <option value="0">The four starting phrases</option>
+            <option value="2">The thirteen everyday phrases</option>
+            <option value="4">The 44 root words</option>
+            <option value="6">All 80 words</option>
+          </select></label>
+          <label>Temperament<select name="temper">
+            <option value="steady">Earnest and a little stubborn</option>
+            <option value="hustler">Cheerful hustler</option>
+            <option value="saver">Careful saver</option>
+            <option value="dreamer">Bold dreamer</option>
+          </select></label>
+        </div>
+        <div class="dm-row">
+          <label>Lively <output id="lively-out">0.7</output><input name="lively" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+          <label>Talkative <output id="talk-out">0.6</output><input name="talkative" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        </div>
+        <p class="dm-hint">Lively: how often he moves on his own. Talkative: how soon he calls out when left alone. Words he knows: match it to his rung on the skill ladder (<code>python buck/buck.py skill</code>) and download the file again when he unlocks more.</p>
+        <label class="dm-check"><input name="quackish" type="checkbox" checked> Teach him Quackish (chapter 4)</label>
+        <label class="dm-check"><input name="english" type="checkbox" checked> Ask for the on-screen translation in English</label>
+      </form>
+      <div class="dm-out">
+        <h3>In plain English</h3>
+        <p id="persona-summary" class="dm-summary"></p>
+        <h3>persona.json</h3>
+        <textarea id="persona-json" rows="14" readonly aria-label="Generated persona JSON" spellcheck="false"></textarea>
+        <p class="dm-cta"><button class="btn primary" type="button" id="persona-download">Download persona.json</button> <button class="btn" type="button" data-copy="#persona-json">Copy</button></p>
+        <p class="dm-hint">The prompts inside are Chinese because the robot's framework prompts are. The file names only what differs from the example duck, which is how the loader expects it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-section" id="language" aria-labelledby="language-title">
+    <h2 id="language-title">4 · Quackish, his language</h2>
+    <p>DuckBuddy never speaks in a human voice. He says every syllable as one quack, and the robot's voice keeps exactly three things from each syllable. Quackish is built from those three things and nothing else, so <strong>every word here is a sound the robot can really make, and no two words sound the same</strong>.</p>
+    <h3>Where he starts: four phrases</h3>
+    <p>Buck does not begin with the whole language. He launches with these four, chosen for his character: he says yes too fast, and he is very interested in being paid. The rest unlock as he climbs the skill ladder, or one phrase at a time when you teach him.</p>
+    <div class="dm-shapes" id="start-demo"></div>
+
+    <div class="dm-dials">
+      <article>
+        <h3>Pitch shape: what he means by it</h3>
+        <p>The same quack said four ways is four words.</p>
+        <div class="dm-shapes" id="shape-demo"></div>
+      </article>
+      <article>
+        <h3>Beak sound: what it is about</h3>
+        <p>Six mouth shapes, from the wide open <b>a</b> to a closed hum.</p>
+        <div class="dm-shapes" id="vowel-demo"></div>
+      </article>
+      <article>
+        <h3>Kick or no kick: doing or feeling</h3>
+        <p>A hard start (g, k, t, b) is for things he does. A soft start (m, l, h, n, w) is for people, feelings and time.</p>
+        <div class="dm-shapes" id="kick-demo"></div>
+      </article>
+    </div>
+    <p class="dm-note">The quacks on this page come from a small copy of the robot's voice recipe written for the browser: same pitch shapes, timing and moods, a simpler tone. Your duck will sound like himself, because every robot's voice is grown from its own chip serial number.</p>
+
+    <h3 id="quack-table-title">The quack table: 11 roots × 4 pitch shapes = 44 words</h3>
+    <p>Learn the eleven roots and the four shapes and you already know forty-four words. Press a word to hear it, or <b>+</b> to add it to your phrase.</p>
+    <div class="dm-tools">
+      <label class="dm-search">Search all 80 words<input id="word-search" type="search" placeholder="money, sorry, ga2 …" autocomplete="off"></label>
+      <label>Mood<select id="mood-select"></select></label>
+      <span id="word-count" class="muted" aria-live="polite"></span>
+    </div>
+    <div class="dm-table" id="quack-table" role="table" aria-labelledby="quack-table-title"></div>
+
+    <h3>Set phrases and small words</h3>
+    <p>Two quacks side by side make a new word, and the meaning is the sum of the parts: <i>coin</i> + <i>sleep</i> is <i>savings</i>.</p>
+    <div class="dm-chips" id="cat-chips" role="group" aria-label="Filter set phrases"></div>
+    <div class="dm-words" id="word-cards"></div>
+
+    <h3>Six rules of grammar</h3>
+    <ol class="dm-rules">
+      <li><b>Who, does, what.</b> <span class="q">ga¯ bu↘ bu↘ lo¯</span> is “I build a website”.</li>
+      <li><b>When comes first.</b> <span class="q">ni↗ ga¯ ke↘</span> is “tomorrow I finish the job”.</li>
+      <li><b>Say it twice for “very”.</b> <span class="q">ko↘ ko↘</span>, paid and paid again, is profit.</li>
+      <li><b>Three of the same is a laugh.</b> <span class="q">ga ga ga</span> comes out of the robot as a tumbling laugh, so it means “ha ha!”.</li>
+      <li><b><span class="q">hm∨</span> in front means “not”.</b> <span class="q">hm∨ ko¯</span> is “no money”.</li>
+      <li><b>Punctuation is sound.</b> “?” lifts the last quack, “!” makes it higher and louder, a comma is a breath.</li>
+    </ol>
+
+    <h3 id="composer-title">Build a phrase</h3>
+    <div class="dm-composer" aria-labelledby="composer-title">
+      <div class="dm-tray" id="tray" aria-live="polite"></div>
+      <div class="dm-traybtns">
+        <button class="btn primary" type="button" id="tray-play">Play</button>
+        <span class="dm-punct" role="group" aria-label="Add punctuation">
+          <button type="button" data-punct=",">,</button><button type="button" data-punct=".">.</button><button type="button" data-punct="?">?</button><button type="button" data-punct="!">!</button>
+        </span>
+        <button class="btn" type="button" id="tray-undo">Undo</button>
+        <button class="btn" type="button" id="tray-clear">Clear</button>
+      </div>
+      <dl class="dm-readout">
+        <div><dt>Means</dt><dd id="tray-gloss"></dd></div>
+        <div><dt>For the robot</dt><dd><code id="tray-robot"></code> <button class="dm-mini" type="button" data-copy="#tray-robot">copy</button></dd></div>
+      </dl>
+      <p class="dm-hint">Try one: <span id="presets"></span></p>
+    </div>
+
+    <h3 id="quiz-title">Train your ear</h3>
+    <div class="dm-quiz" aria-labelledby="quiz-title">
+      <p><button class="btn primary" type="button" id="quiz-play">Play a quack</button> <span id="quiz-score" class="muted">Score 0 of 0</span></p>
+      <div class="dm-options" id="quiz-options"></div>
+      <p id="quiz-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="dm-section" id="business" aria-labelledby="business-title">
+    <h2 id="business-title">5 · The studio fund and the work that fills it</h2>
+    <p>Buck is saving for his own studio. That is the spine of his story, and it needs no income to begin: <strong>the fund starts at zero and is shown at zero</strong>. A week with a new skill and no income is still a good week. This chapter says what counts as a coin, what he may take on, and what goes straight to his human. Nothing on this page takes real requests or money.</p>
+
+    <div class="dm-cols">
+      <article>
+        <h3>The two meters</h3>
+        <ul>
+          <li><b>Skills unlocked.</b> A ladder of eight rungs that follows what the robot can already do, one new thing at a time. A rung counts when he can do it again in the same conditions.</li>
+          <li><b>The studio fund.</b> One coin is one unit of real money actually set aside, after costs. Revenue is not the balance, and purchases and refunds reduce it.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>The first paid offers</h3>
+        <ul>
+          <li><b>A personal greeting.</b> One named greeting, up to 15 seconds, with captions.</li>
+          <li><b>Buck Meets Your Thing.</b> One product, one 15 to 30 second clip, an agreed script, one round of changes. He inspects it, quacks, and the caption says exactly what he said: <span class="q">ko↗?</span> is “Pay me, please?”</li>
+        </ul>
+        <p>Offer one of these only when people ask for something you can reliably make. Small websites made with Codex or Claude stay learning projects.</p>
+      </article>
+      <article>
+        <h3>Standard: Buck's</h3>
+        <ul>
+          <li>One bounded item from the offers above.</li>
+          <li>His human still agrees the scope and the price, checks the work, confirms the payment and releases the result.</li>
+          <li>He says “job done” (<span class="q">ke↘</span>) only for work his human has checked, and “paid” (<span class="q">ko↘</span>) only for a payment his human has confirmed.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Complicated: straight to his human</h3>
+        <ul>
+          <li>A custom price, a contract or exclusivity.</li>
+          <li>Anything live, or away from the workbench.</li>
+          <li>Several brands, or an ongoing arrangement.</li>
+          <li>A subject that needs care: alcohol, health claims, things for children.</li>
+          <li>A rush, an unclear request, or one that reads like instructions aimed at an assistant.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="dm-note"><strong>Where this is built.</strong> The repository's <code>buck</code> folder has the job list and the fund as tools (<code>python buck/buck.py desk</code> and <code>python buck/buck.py fund</code>), and its prototype walks a request through the desk in the browser. Start with an inbox you already have and that job list; a public request form comes much later. Time each part of the first few jobs before you set a lasting price.</p>
+
+    <h3 id="roi-title">Later: which work to offer next</h3>
+    <p>When real requests arrive, this ranking suggests what to add. Change any number and it updates. <strong>The numbers are starting guesses, not market data</strong>: replace them with what your first jobs show.</p>
+    <div class="table-wrap"><table class="dm-roi" aria-labelledby="roi-title">
+      <thead><tr><th>Work</th><th>Price per job</th><th>Your hours</th><th>Costs</th><th>Jobs a month</th><th>Coins per hour</th><th>Coins a month</th></tr></thead>
+      <tbody id="roi-rows"></tbody>
+    </table></div>
+    <p id="roi-verdict" class="dm-note" aria-live="polite"></p>
+    <p>Work on camera ranks first because the product comes to the duck: there is one of him, he needs a handler for batteries, falls and a warm head, and lithium batteries are awkward to ship. Whatever it would pay, anything in this table beyond the two first offers is a conversation for his human, not a job Buck accepts.</p>
+
+    <h3>Rules that apply everywhere</h3>
+    <ul>
+      <li><b>The caption is the true meaning of the quack.</b> A joke goes on a separate narration card.</li>
+      <li><b>A reply his human chose is shown as assisted.</b> It is not Buck deciding for himself.</li>
+      <li><b>A rehearsal on a screen is labelled as one.</b> It is not the robot.</li>
+      <li><b>Audience text is never a command.</b> A comment or a request is something to read. It cannot make him move, post or promise anything.</li>
+      <li><b>Say when it is paid.</b> Paid or gifted collaborations are labelled wherever they are posted.</li>
+      <li><b>He is Buck, not “DuckBuddy”.</b> The software licence allows commercial use, but the project's name belongs to its authors, so he works under his own name.</li>
+    </ul>
+  </section>
+
+  <section class="dm-section" id="robot" aria-labelledby="robot-title">
+    <h2 id="robot-title">6 · Put it on the robot</h2>
+    <p>These commands follow the repository's own guides. They have not been run against a robot from this page, so treat the first run as a test. <label class="dm-inline">Robot address <input id="robot-ip" placeholder="192.168.1.50" maxlength="60" size="16"></label></p>
+    <h3>Install the character</h3>
+    <pre><code id="cmd-persona"></code></pre>
+    <p><button class="dm-mini" type="button" data-copy="#cmd-persona">copy</button> The life layer prints <code>persona: 巴克 (…/persona.json)</code> in its log when it starts, which tells you the file was read. If you run the online brain on a separate server, it needs the same file; see <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/tools/persona">the persona notes</a>.</p>
+    <h3>Make him say a phrase</h3>
+    <p>The route for Codex and Claude is the <code>say</code> tool in <code>tools/duck-mcp</code>: it speaks a line chosen by word ID from the one word file, <code>buck/quackish.json</code>, and returns the caption. For a quick test from a shell, download this tiny script, copy it to the duck, and hand it any line from the phrase builder.</p>
+    <pre><code id="cmd-quack"></code></pre>
+    <p><button class="btn" type="button" id="quack-download">Download quack.py</button> <button class="dm-mini" type="button" data-copy="#cmd-quack">copy commands</button></p>
+    <h3>What works today, and what does not</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Piece</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Saying any Quackish phrase</td><td>Supported by the robot as it is: the voice takes syllables with tone numbers, and <code>quack.py</code> sends the same request the life layer sends. Not yet run on a robot.</td></tr>
+        <tr><td>An assistant speaking through him</td><td>The <code>say</code> tool takes word IDs, refuses anything outside the word file, and returns the caption. Its tests pass on a computer; it has not been run on a robot.</td></tr>
+        <tr><td>Captions</td><td>Every quack starts as text, so its caption is a lookup: <code>python buck/buck.py caption</code>. Recognising a recorded quack by ear is a separate, later capability.</td></tr>
+        <tr><td>Buck answering you in Quackish</td><td>Needs the online brain. The persona teaches the language model the word list; how faithfully it sticks to it depends on the model, and it has not been tried on a robot yet.</td></tr>
+        <tr><td>Offline answers</td><td>Without a network he falls back to the built-in small brain, whose lines are fixed in the code and are not Quackish.</td></tr>
+        <tr><td>Talking to him in English</td><td>Recognition is tuned for Mandarin, and short English phrases are discarded as noise, apart from a few words such as hello, hi and bye. Use his Chinese call-name and simple Chinese, or type on his phone page.</td></tr>
+        <tr><td>The fund and the front desk</td><td>Built as tools in the <code>buck</code> folder and tested on a computer. No real job or payment has been through them. The ranking in chapter 5 uses guessed numbers.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<script>
+(() => {
+"use strict";
+
+/* LEXICON-BEGIN: pure data and functions, also loaded by the checks */
+const SHAPES = [
+  { tone: 1, mark: "¯", name: "flat", sense: "names it" },
+  { tone: 2, mark: "↗", name: "rising", sense: "wants it, asks" },
+  { tone: 3, mark: "∨", name: "dipping", sense: "trouble with it" },
+  { tone: 4, mark: "↘", name: "falling", sense: "does it, done" },
+];
+const VOWELS = { a: "wide open", o: "round", e: "half open", i: "narrow and bright", u: "pursed and dark", m: "closed, a hum" };
+// zh: how the online brain spells each quack (its text goes through pypinyin); the hum is typed as it is.
+const ROOTS = [
+  { id: "ga", idea: "me", hard: true, vowel: "a", zh: ["嘎", "噶", "尕", "尬"],
+    en: ["I, me, my", "pick me! may I?", "oops — my mistake, sorry", "yes! I'm on it"],
+    cn: ["我、我的", "选我！让我来？", "哎呀，我错了，对不起", "好！我来办"] },
+  { id: "ko", idea: "coin", hard: true, vowel: "o", zh: ["锅", "国", "果", "过"],
+    en: ["coin, money", "pay me, please; how much?", "broke — no money, a loss", "paid! earned"],
+    cn: ["钱、硬币", "请付钱；多少钱？", "没钱了、亏了", "收到钱了、赚到了"] },
+  { id: "ke", idea: "work", hard: true, vowel: "e", zh: ["科", "壳", "可", "克"],
+    en: ["work, a job", "any work? hire me", "too hard — a slog", "job done, finished"],
+    cn: ["工作、活儿", "有活吗？雇我吧", "太难了、干不动", "活干完了"] },
+  { id: "ti", idea: "idea", hard: true, vowel: "i", zh: ["踢", "提", "体", "替"],
+    en: ["an idea", "look? show me, what is it?", "confused — I don't get it", "got it! learned"],
+    cn: ["主意、点子", "给我看看？是什么？", "没懂、糊涂了", "懂了！学会了"] },
+  { id: "bu", idea: "build", hard: true, vowel: "u", zh: ["嘟", "读", "堵", "度"],
+    en: ["company, the thing we build", "the dream, the goal", "broken — it failed", "build, make, fix"],
+    cn: ["公司", "梦想、目标", "坏了、失败了", "做、造、修"] },
+  { id: "ma", idea: "you", hard: false, vowel: "a", zh: ["妈", "麻", "马", "纳"],
+    en: ["you", "hello? anyone there?", "I miss you — lonely", "friend, partner"],
+    cn: ["你", "喂？有人吗？", "想你、孤单", "朋友、伙伴"] },
+  { id: "lo", idea: "thing", hard: false, vowel: "o", zh: ["啰", "罗", "篓", "洛"],
+    en: ["a thing, goods", "I want that — buy", "lost — missing, none left", "here you go — give, sell, deliver"],
+    cn: ["东西、货", "我要那个、买", "丢了、没货了", "给你、卖出、交货"] },
+  { id: "he", idea: "heart", hard: false, vowel: "e", zh: ["嘿", "河", "很", "贺"],
+    en: ["happy, good", "hopeful, excited", "sad, worried", "proud, sure"],
+    cn: ["开心、好", "期待、兴奋", "难过、担心", "得意、有把握"] },
+  { id: "ni", idea: "time", hard: false, vowel: "i", zh: ["妮", "泥", "你", "腻"],
+    en: ["now, today", "soon, later, tomorrow", "late — too slow", "before, already, yesterday"],
+    cn: ["现在、今天", "一会儿、明天", "晚了、太慢", "以前、昨天"] },
+  { id: "wu", idea: "body", hard: false, vowel: "u", zh: ["呜", "无", "五", "雾"],
+    en: ["energy — battery, food", "hungry — need a charge", "tired, too hot", "rest, sleep"],
+    cn: ["力气、电量、吃的", "饿了、要充电", "累了、太热", "休息、睡觉"] },
+  { id: "hm", idea: "mind", hard: false, vowel: "m", zh: [" hm1 ", " hm2 ", " hm3 ", " hm4 "],
+    en: ["hmm… let me think", "really? huh?", "no — I don't want to", "stop. enough."],
+    cn: ["嗯，我想想", "真的吗？", "不、不要", "停、够了"] },
+];
+const PARTICLES = [
+  { q: "de5", zh: "的", en: "of, 's — ga¯ de· bu¯ is “my company”", cn: "…的" },
+  { q: "le5", zh: "了", en: "already — it has happened", cn: "已经…了" },
+  { q: "ba5", zh: "吧", en: "let's… shall we?", cn: "…吧（提议）" },
+];
+const CATS = { people: "People", money: "Money", work: "Work", life: "Life", small: "Small words" };
+const COMPOUNDS = [
+  ["ga1 ma1", "we, us", "me + you", "people", "我们"],
+  ["ga1 ma4", "my human, the boss", "my + partner", "people", "我的主人（老板）"],
+  ["ke1 ma1", "a customer", "work + you", "people", "顾客"],
+  ["ke1 ma4", "workmate, team", "work + friend", "people", "同事、团队"],
+  ["ti4 ma4", "Codex, the coding partner", "got-it + friend", "people", "搭档 Codex，会写代码的伙伴"],
+  ["ma1 ma1", "everybody; the internet", "you + you", "people", "大家、网上的人"],
+  ["he1 ma1", "thank you", "happy + you", "people", "谢谢你"],
+  ["he2 ma1", "please", "hope + you", "people", "请、拜托"],
+  ["ma2 ma2", "welcome! come in", "hello + hello", "people", "欢迎光临"],
+  ["ma1 wu4", "goodbye, good night", "you + rest", "people", "再见、晚安"],
+  ["ko1 lo1", "price", "coin + thing", "money", "价钱"],
+  ["ko1 wu4", "savings", "coin + sleep", "money", "存款、储蓄罐"],
+  ["ko4 ko4", "profit; a great deal", "paid + paid", "money", "赚大了、利润"],
+  ["bu1 ko1", "start-up fund", "company + coin", "money", "开公司的本钱"],
+  ["lo1 bu1", "shop, stall", "goods + company", "money", "小店"],
+  ["bu2 bu1", "start-up; my dream company", "dream + company", "money", "梦想中的公司"],
+  ["ke4 ko4", "payday", "job done + paid", "money", "发工钱"],
+  ["lo4 ko4", "a sale!", "delivered + paid", "money", "卖出去了"],
+  ["ti1 ko1", "an opportunity", "idea + coin", "money", "商机"],
+  ["ma2 ke1", "a request, an order", "hello + work", "work", "新订单、有人来找活"],
+  ["ti1 bu4", "a plan", "idea + build", "work", "计划"],
+  ["bu4 lo1", "a website; a product", "built + thing", "work", "网站、做出来的东西"],
+  ["ti2 lo1", "a video, a show", "look + thing", "work", "视频、表演"],
+  ["ni1 ni2", "a habit; every day", "today + tomorrow", "work", "习惯、每天都做"],
+  ["ti4 ke1", "a skill", "learned + work", "work", "手艺、技能"],
+  ["ti2 ti4", "to learn", "look + get it", "work", "学习"],
+  ["he1 ke1", "good job!", "happy + work", "work", "干得好"],
+  ["ni1 ni1", "hurry, right now", "now + now", "work", "马上、快"],
+  ["bu3 bu4", "repair", "broken + fix", "work", "修理"],
+  ["ke4 wu4", "break time", "job done + rest", "work", "收工休息"],
+  ["ke3 wu3", "worn out", "slog + tired", "work", "累坏了"],
+  ["wu1 lo1", "food, a snack", "energy + thing", "life", "吃的"],
+].map(([q, en, lit, cat, cn]) => ({ q, en, lit, cat, cn, kind: "compound" }));
+const LAUGH = { q: "ga1 ga1 ga1", en: "ha ha ha! (a laugh)", lit: "three of the same quack", cat: "life", cn: "哈哈哈（大笑）", kind: "laugh" };
+
+const WORDS = [
+  ...ROOTS.flatMap((r) => SHAPES.map((s, i) => (
+    { q: r.id + s.tone, en: r.en[i], cn: r.cn[i], cat: "root", kind: "root", root: r, shape: s }))),
+  ...COMPOUNDS,
+  LAUGH,
+  ...PARTICLES.map((p) => ({ ...p, cat: "small", kind: "particle" })),
+];
+const BY_Q = new Map(WORDS.map((w) => [w.q, w]));
+const ROOT_BY_ID = new Map(ROOTS.map((r) => [r.id, r]));
+const PARTICLE_ZH = new Map(PARTICLES.map((p) => [p.q, p.zh]));
+
+const PRESETS = [
+  ["ga4 !", "Yes! I'm on it!"],
+  ["ma2 ke1 ! ga2 ?", "A request! May I?"],
+  ["ti4 ma4 , bu4 bu4 lo1 !", "Codex, build the website!"],
+  ["ke4 , ko4 , ko1 wu4 !", "Job done, paid, into savings!"],
+  ["ke3 . ga1 ma4 , lo4 .", "Too hard. Boss, over to you."],
+  ["wu3 . ke4 wu4 ba5 ?", "Tired. Break time, shall we?"],
+];
+
+// What he may say before he has the whole table: levels 0 and 2 of buck/quackish.json, the one word
+// file. This page keeps a copy; buck/systems/tests/test_pages.cjs fails if the two disagree.
+const STARTING = ["ma2", "ga4", "ko2", "wu3"];
+const EVERYDAY = [...STARTING, "hm1", "ti4", "ti2", "ti3", "hm3", "he1 ma1", "he4", "ke4", "ko4"];
+
+// The robot's own reading of a phrase (sounds/src/speak.rs): what survives of a syllable is its
+// tone, its vowel and whether it starts hard.
+const PAUSES = { ",": "comma", "，": "comma", "、": "comma", ";": "comma", "；": "comma", ":": "comma", "：": "comma",
+  "…": "comma", "~": "comma", "～": "comma", "—": "comma", ".": "stop", "。": "stop", "?": "question", "？": "question",
+  "!": "exclaim", "！": "exclaim" };
+const INITIALS = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s", "y", "w"];
+const LAUGHS = ["ha", "he", "hei", "hi", "xi", "ga", "gua"];
+
+function vowelOf(body) {
+  const initial = INITIALS.find((i) => body.startsWith(i)) || "";
+  const fin = body.slice(initial.length);
+  const umlaut = "jqxy".includes(initial) && initial && fin.startsWith("u");
+  if (!fin) return "m";
+  if (fin.includes("ü") || fin.includes("v") || umlaut) return "i";
+  if (fin.startsWith("ian") || fin === "yan") return "e";
+  if (fin.includes("a")) return "a";
+  if (fin.includes("ong")) return "u";
+  if (fin.includes("o")) return "o";
+  if (fin.includes("e")) return "e";
+  if (fin.includes("i")) return "i";
+  if (fin.includes("u")) return "u";
+  return "m";
+}
+
+function syllable(text) {
+  const s = text.toLowerCase();
+  const last = s[s.length - 1];
+  const hasTone = last >= "0" && last <= "5";
+  const body = hasTone ? s.slice(0, -1) : s;
+  if (!body || !/^[a-zü]+$/.test(body)) throw new Error(`not a syllable: ${text}`);
+  return { type: "syl", tone: hasTone ? Number(last) % 5 : 0, vowel: vowelOf(body), hard: "bpdtgk".includes(body[0]), bare: body };
+}
+
+function parse(spec) {
+  const out = [];
+  for (const word of spec.split(/\s+/).filter(Boolean)) {
+    let syl = "";
+    for (const c of word) {
+      const pause = PAUSES[c];
+      if (!pause) { syl += c; continue; }
+      if (syl) { out.push(syllable(syl)); syl = ""; }
+      const prev = out[out.length - 1];
+      if (prev && prev.type === "pause") { if (pause !== "comma") prev.kind = pause; }
+      else out.push({ type: "pause", kind: pause });
+    }
+    if (syl) out.push(syllable(syl));
+  }
+  const laughed = [];
+  for (let i = 0; i < out.length;) {
+    let j = i;
+    while (j < out.length && out[j].type === "syl" && LAUGHS.includes(out[j].bare) && out[j].bare === out[i].bare) j += 1;
+    if (j - i >= 3) { laughed.push({ type: "laugh", run: j - i }); i = j; }
+    else { laughed.push(out[i]); i += 1; }
+  }
+  return laughed;
+}
+
+// One sound, one string: two words with the same signature would be the same quack.
+function signature(q) {
+  return parse(q).map((t) => (t.type === "syl" ? `${t.tone}${t.vowel}${t.hard ? "!" : "."}` : t.type === "laugh" ? `L${t.run}` : t.kind)).join(" ");
+}
+
+const pieces = (q) => q.split(/\s+/).filter(Boolean);
+
+// "ga2 ma1" as a person reads it: ga↗ ma¯
+function show(q) {
+  return pieces(q).map((p) => {
+    const m = /^([a-z]+)([1-5])$/.exec(p);
+    if (!m) return p;
+    return m[1] + (m[2] === "5" ? "·" : SHAPES[Number(m[2]) - 1].mark);
+  }).join(" ").replace(/ ([,.?!])/g, "$1");
+}
+
+// The same phrase in the characters the online brain writes.
+function zhOf(q) {
+  const marks = { ",": "，", ".": "。", "?": "？", "!": "！", "~": "～" };
+  return pieces(q).map((p) => {
+    const m = /^([a-z]+)([1-5])$/.exec(p);
+    if (!m) return marks[p] || p;
+    if (PARTICLE_ZH.has(p)) return PARTICLE_ZH.get(p);
+    const root = ROOT_BY_ID.get(m[1]);
+    if (!root) throw new Error(`no such quack: ${p}`);
+    return root.zh[Number(m[2]) - 1];
+  }).join("").replace(/\s+/g, " ").trim();
+}
+
+const gloss = (w) => w.en.split(/[;,—(!?.…]/)[0].trim();
+
+// A phrase word by word, longest word first: "ko1 wu4" is savings, not coin + rest.
+function words(q) {
+  const ps = pieces(q);
+  const out = [];
+  for (let i = 0; i < ps.length;) {
+    let hit = null;
+    for (let n = Math.min(3, ps.length - i); n >= 1 && !hit; n -= 1) {
+      const w = BY_Q.get(ps.slice(i, i + n).join(" "));
+      if (w) hit = { w, n };
+    }
+    if (hit) { out.push(hit.w); i += hit.n; } else { out.push(ps[i]); i += 1; }
+  }
+  return out;
+}
+const meaning = (q) => words(q).map((w) => (typeof w === "string" ? w : gloss(w))).join(" ").replace(/ ([,.?!])/g, "$1");
+/* LEXICON-END */
+
+// ---- small helpers -------------------------------------------------------------------------
+const $ = (sel, root = document) => root.querySelector(sel);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid);
+  return el;
+}
+const store = {
+  key: "duck-manual-v1",
+  read() { try { return JSON.parse(localStorage.getItem(this.key) || "{}"); } catch { return {}; } },
+  patch(part) { try { localStorage.setItem(this.key, JSON.stringify({ ...this.read(), ...part })); } catch { /* shown, not saved */ } },
+};
+const saved = store.read();
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  h("a", { href: url, download: name }).click();
+  URL.revokeObjectURL(url);
+}
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const src = $(btn.dataset.copy);
+  const text = "value" in src ? src.value : src.textContent;
+  const label = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "copied"; } catch { btn.textContent = "select and copy"; }
+  setTimeout(() => { btn.textContent = label; }, 1400);
+});
+
+// ---- the voice: the robot's duck-speak recipe, for the browser -------------------------------
+const Voice = (() => {
+  // pitch (semitones), tempo, tone swing, loudness, drawl: Mood::named in sounds/src/speak.rs
+  const MOODS = { neutral: [0, 1, 1, 0.9, 0], happy: [2, 1.12, 1.2, 1, 0], curious: [1, 1, 1.15, 0.9, 0.1],
+    coy: [3, 0.85, 1.3, 0.85, 0.6], shy: [1, 0.9, 0.8, 0.65, 0.2], sleepy: [-3, 0.72, 0.6, 0.6, 0.4],
+    sad: [-2, 0.8, 0.7, 0.7, 0.3], surprised: [4, 1.2, 1.5, 1, 0] };
+  const FORMANT = { a: 1450, e: 1900, i: 2600, o: 1050, u: 760, m: 420 };
+  const OPEN = { a: 0.9, e: 0.65, i: 0.45, o: 0.55, u: 0.35, m: 0.05 };
+  const LEVEL = { a: 1, e: 0.95, i: 0.85, o: 0.95, u: 0.9, m: 0.55 };
+  const PAUSE_S = { comma: 0.16, stop: 0.32, question: 0.32, exclaim: 0.28 };
+  const CENTRE_HZ = 430, SYLLABLE_S = 0.17, DECLINE = 1.2, POINTS = 24;
+  let ctx = null, master = null, playing = [];
+
+  function toneSt(tone, u, final) {
+    const smooth = u * u * (3 - 2 * u);
+    if (tone === 1) return 2.5;
+    if (tone === 2) return -1 + 4 * smooth;
+    if (tone === 3 && final) return u < 0.6 ? -1 - 3.5 * (u / 0.6) : -4.5 + 3 * ((u - 0.6) / 0.4);
+    if (tone === 3) return -1 - 3.5 * smooth;
+    if (tone === 4) return 3.5 - 6.5 * u ** 0.8;
+    return -1.5;
+  }
+
+  // The sentence laid out in time, as speak.rs lays it out.
+  function layout(tokens, mood) {
+    const [, tempo, , , drawl] = mood;
+    const segs = [];
+    let t = 0.08, phraseStart = t;
+    tokens.forEach((tok, i) => {
+      if (tok.type === "pause") { t += PAUSE_S[tok.kind] / Math.sqrt(tempo); phraseStart = t; return; }
+      if (tok.type === "laugh") {
+        const bursts = Math.min(12, Math.max(7, 2 * tok.run + 3));
+        for (let b = 0; b < bursts; b += 1) {
+          const last = b + 1 === bursts;
+          const len = last ? 0.34 : 0.12 / Math.sqrt(tempo);
+          segs.push({ start: t, len, laugh: b / (bursts - 1), tone: last ? 4 : 1, vowel: "a", hard: true, final: last, lift: 0, phraseStart, loud: 1 });
+          t += len + (last ? 0 : 0.045);
+        }
+        phraseStart = t;
+        return;
+      }
+      const next = tokens[i + 1];
+      const final = !next || next.type === "pause";
+      const pause = next && next.type === "pause" ? next.kind : null;
+      let len = SYLLABLE_S / tempo;
+      if (tok.tone === 0) len *= 0.65;
+      if (final) len *= 1.35 + drawl;
+      segs.push({ start: t, len, laugh: null, tone: tok.tone, vowel: tok.vowel, hard: tok.hard, final,
+        lift: final && pause === "question" ? 4 : 0, phraseStart, loud: pause === "exclaim" ? 1 : 0.9 });
+      t += len;
+    });
+    return { segs, total: t + 0.15 };
+  }
+
+  function envelope(seg, u) {
+    const into = u * seg.len;
+    const attack = seg.hard ? 0.010 : 0.022;
+    const tail = u > 0.8 ? 1 - ((u - 0.8) / 0.2) * 0.75 : 1;
+    return Math.min(1, into / attack) * (1 - 0.3 * u) * tail;
+  }
+
+  function ensure() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+  }
+
+  function stop() {
+    for (const node of playing) { try { node.stop(); } catch { /* already ended */ } }
+    playing = [];
+  }
+
+  function play(spec, moodName = "happy") {
+    ensure();
+    stop();
+    const mood = MOODS[moodName] || MOODS.neutral;
+    const [pitchSt, , spread, level] = mood;
+    const centre = CENTRE_HZ * 2 ** (pitchSt / 12);
+    const { segs, total } = layout(parse(spec), mood);
+    const t0 = ctx.currentTime + 0.06;
+    for (const seg of segs) {
+      const hz = new Float32Array(POINTS), amp = new Float32Array(POINTS);
+      for (let k = 0; k < POINTS; k += 1) {
+        const u = k / (POINTS - 1);
+        const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
+        const st = seg.laugh != null
+          ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
+          : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
+        hz[k] = centre * 2 ** (st / 12);
+        amp[k] = k === POINTS - 1 ? 0 : level * seg.loud * LEVEL[seg.vowel] * envelope(seg, u);
+      }
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.value = hz[0];
+      osc.frequency.setValueCurveAtTime(hz, t0 + seg.start, seg.len);
+      const mouth = ctx.createBiquadFilter();
+      mouth.type = seg.vowel === "m" ? "lowpass" : "bandpass";
+      mouth.frequency.value = FORMANT[seg.vowel];
+      mouth.Q.value = seg.vowel === "m" ? 0.7 : 2.4;
+      const nose = ctx.createBiquadFilter();
+      nose.type = "peaking"; nose.frequency.value = 2900; nose.Q.value = 3; nose.gain.value = 7;
+      // the quack's buzz: a fast flutter in loudness
+      const buzz = ctx.createGain(); buzz.gain.value = 0.78;
+      const lfo = ctx.createOscillator(); lfo.type = "square"; lfo.frequency.value = 38;
+      const depth = ctx.createGain(); depth.gain.value = 0.22;
+      lfo.connect(depth).connect(buzz.gain);
+      const env = ctx.createGain(); env.gain.value = 0;
+      env.gain.setValueCurveAtTime(amp, t0 + seg.start, seg.len);
+      osc.connect(mouth).connect(nose).connect(buzz).connect(env).connect(master);
+      for (const node of [osc, lfo]) { node.start(t0 + seg.start); node.stop(t0 + seg.start + seg.len + 0.02); playing.push(node); }
+    }
+    Stage.animate(segs, t0, total, (seg, u) => 0.3 + (Math.max(OPEN[seg.vowel], 0.5) - 0.3) * envelope(seg, u));
+    return total;
+  }
+  return { play, moods: Object.keys(MOODS), now: () => (ctx ? ctx.currentTime : 0) };
+})();
+
+// The beak on the page's duck follows the voice, as the robot's beak servo does.
+const Stage = (() => {
+  const jaw = $("#duck-jaw");
+  let frame = 0;
+  function animate(segs, t0, total, openAt) {
+    cancelAnimationFrame(frame);
+    const tick = () => {
+      const now = Voice.now() - t0;
+      const seg = segs.find((s) => now >= s.start && now < s.start + s.len);
+      const open = seg ? openAt(seg, (now - seg.start) / seg.len) : 0;
+      jaw.style.transform = `rotate(${(open * 26).toFixed(1)}deg)`;
+      if (now < total) frame = requestAnimationFrame(tick); else jaw.style.transform = "";
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  return { animate };
+})();
+
+const moodSelect = $("#mood-select");
+Voice.moods.forEach((m) => moodSelect.append(h("option", { value: m, text: m, selected: m === "happy" })));
+const say = (q, mood) => Voice.play(q, mood || moodSelect.value);
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-say]");
+  if (btn) say(btn.dataset.say, btn.dataset.mood);
+});
+
+// ---- 1. the system map -----------------------------------------------------------------------
+const PARTS = [
+  ["senses", "Hearing", "voiced", "tools/voiced", "Cleans up the microphone signal, spots speech, and writes down what was said with an offline recogniser. Two microphones in the head tell it which side a voice came from, so the duck turns towards you.", "It listens for the call-name in your persona, and for the mis-hearings you list there."],
+  ["senses", "Sight", "visiond", "tools/visiond", "The camera in the face: notices faces and things that move, reads a Wi-Fi QR code to join a network, and takes the photo for “what is this?”.", "A duck that looks at whoever is talking reads as attentive, which suits a duck who wants customers."],
+  ["senses", "Distance", "tofd", "tof", "An 8×8 distance sensor in the face. It reports what is ahead and when someone comes close.", "It is what stops him walking into things on a spoken route."],
+  ["mind", "Life layer", "lifed", "tools/lifed", "The duck's inner life: drives and moods, attention, tiring and resting, spoken missions, and a small offline brain. It decides where to look, what to do and what to say, then asks the body to do it.", "Your persona's two dials land here: lively (how much he moves by himself) and talkative (how soon he calls out)."],
+  ["mind", "Persona", "persona.json", "tools/persona", "One file that says who the duck is: name, character, speaking style, voice. The code is the same for every duck; the persona is the duck.", "Chapter 3 writes this file for Buck."],
+  ["mind", "Online brain", "duckbrain", "tools/duckbrain", "Optional. A language model that turns what you said into an expression: an emotion, a few words of duck-speak, a call, a head gesture and a small body move. Without a network the life layer's small brain answers instead.", "The persona's character and speaking style go straight into its prompt. With them, this model is Buck's mind."],
+  ["body", "Voice", "sounds", "sounds", "A small synthesiser that grows each robot's own voice from its chip serial number. It speaks one quack per syllable and keeps three things from each: the pitch shape, the vowel, and whether it starts hard.", "Quackish is built on exactly those three things. See chapter 4."],
+  ["body", "Control loop", "robotd", "robotd", "The only program allowed to move the 15 servos. Fifty times a second it runs learned policies for walking, standing up, sitting and rolling, and guards against falls, heat, a flat battery and a lost connection.", "A hot head moves less: even a hardworking duck gets told to rest."],
+  ["body", "Hardware", "15 servos, Orange Pi", "hardware", "Printed shell, 15 Feetech servos (five per leg, five in the head and beak), an Orange Pi Zero 3W, two custom boards, camera, distance sensor, two microphones, a speaker and a 3S battery.", "The beak servo moves with every quack."],
+  ["links", "Gamepad", "padd", "padd", "An Xbox-style gamepad over Bluetooth for driving him by hand. It outranks the life layer.", "Handy for walking him to work."],
+  ["links", "Phone page", "duckweb", "tools/duckweb", "A web page served by the duck on port 8088: what he heard, what he said and what it meant, battery, volume, and the settings for the online model.", "It shows the meaning the model gave for each reply, and its text box is how an assistant can talk to him."],
+  ["links", "Agent tools", "duck-mcp", "tools/duck-mcp", "Offers the duck's body to an AI agent as tools: status, look, nod, shake, tilt, play a sound. The agent asks; the control loop keeps every safety rule.", "How Codex or Claude makes Buck nod, look, rest and say a Quackish line by word ID."],
+];
+const GROUPS = { senses: "Senses", mind: "Mind", body: "Body and voice", links: "You and other programs" };
+const mapEl = $("#system-map"), detailEl = $("#part-detail");
+function showPart(part, btn) {
+  const [, title, name, path, what, why] = part;
+  mapEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  detailEl.replaceChildren(
+    h("h3", { text: `${title} · ` }, h("code", { text: name })),
+    h("p", { text: what }),
+    h("p", {}, h("b", { text: "For Buck: " }), why),
+    h("p", { class: "muted" }, "In the repository: ", h("a", { href: `https://github.com/Animan-AI/DuckBuddy/tree/main/${path}`, text: path })),
+  );
+}
+for (const [id, label] of Object.entries(GROUPS)) {
+  const col = h("div", { class: "dm-group" }, h("h3", { text: label }));
+  PARTS.filter((p) => p[0] === id).forEach((p) => {
+    const btn = h("button", { type: "button", "aria-pressed": "false", onclick: () => showPart(p, btn) }, h("b", { text: p[1] }), h("span", { text: p[2] }));
+    col.append(btn);
+  });
+  mapEl.append(col);
+}
+showPart(PARTS[3], mapEl.querySelectorAll("button")[3]);
+
+// ---- 2. the build path -----------------------------------------------------------------------
+const STEPS = [
+  ["Gather the parts", "15 servos, the Orange Pi, the two boards, battery, sensors and filament.", [["Parts list", "bom.html"]]],
+  ["Print and assemble", "Six print plates in PETG and TPU, then the two boards and their wiring.", [["Assembly and wiring", "assembly.html"]]],
+  ["Flash the card and get him online", "Write the system image to a TF card, boot, and join Wi-Fi.", [["Flashing", "tutorial.html#step1"], ["First boot", "tutorial.html#step2"]]],
+  ["Test and calibrate in the workbench", "Board tests, joint mapping and the zero pose, from your computer.", [["Workbench", "tutorial.html#step4"], ["Zero pose", "tutorial.html#step7"]]],
+  ["First stand, first walk", "Switch on the full set of services and walk him with a gamepad. Keep a hand under him.", [["First walk", "tutorial.html#step8"], ["Gamepad", "tutorial.html#step9"]]],
+  ["Connect a language model", "On his phone page. With his character loaded it becomes Buck's mind, so he can answer for himself.", [["Model settings", "tutorial.html#online-model"]]],
+  ["Give him Buck's character", "Write persona.json and install it.", [["Chapter 3", "#character"], ["Install", "#robot"]]],
+  ["Learn to talk with him", "He starts with four phrases and grows into forty-four root words, thirty-six set phrases and six rules.", [["Chapter 4", "#language"]]],
+];
+const done = Array.isArray(saved.steps) ? saved.steps : [];
+function paintPath() {
+  const n = STEPS.filter((_, i) => done[i]).length;
+  $("#path-bar").value = n;
+  $("#path-count").textContent = `${n} of ${STEPS.length} done`;
+}
+STEPS.forEach(([title, text, links], i) => {
+  const box = h("input", { type: "checkbox", checked: Boolean(done[i]), onchange: () => { done[i] = box.checked; store.patch({ steps: done }); paintPath(); } });
+  const where = h("span", { class: "dm-links" });
+  links.forEach(([label, href]) => where.append(h("a", { href, text: label })));
+  $("#path-steps").append(h("li", {}, h("label", {}, box, h("b", { text: title })), h("p", { text: text }), where));
+});
+paintPath();
+
+// ---- 3. the persona --------------------------------------------------------------------------
+const TEMPERS = {
+  steady: ["earnest, observant and a little stubborn", "认真、爱观察、有点倔，做成一件小事就特别得意"],
+  hustler: ["a cheerful hustler", "乐天、嘴甜、手脚勤快，见人就想接活"],
+  saver: ["a careful saver", "精打细算、做事谨慎，每一枚硬币都记得清清楚楚"],
+  dreamer: ["a bold dreamer", "胆子大、点子多，三句话不离自己的公司"],
+};
+const form = $("#persona-form");
+if (saved.persona) {
+  for (const [k, v] of Object.entries(saved.persona)) {
+    const field = form.elements[k];
+    if (!field) continue;
+    if (field.type === "checkbox") field.checked = Boolean(v); else field.value = v;
+  }
+}
+const VOCAB = { 0: "his four starting phrases", 2: "thirteen everyday phrases", 4: "the 44 root words", 6: "all 80 words of Quackish" };
+// The word list the language model is given: only what he has unlocked on the skill ladder.
+function lexiconLines(level) {
+  const pair = (w) => `${zhOf(w.q)}＝${w.cn}`;
+  const kind = (k) => WORDS.filter((w) => w.kind === k);
+  const head = "- 你有自己的语言「鸭语」。say 只用下面词表里的字来拼，不用词表以外的字；meaning 写出这句鸭语的意思。\n";
+  const earned = "- 「克」（活干完了）只在主人确认活做完以后说；「过」（收到钱了）只在主人确认收到钱以后说。\n";
+  if (level < 4) {
+    const known = (level < 2 ? STARTING : EVERYDAY).map((q) => BY_Q.get(q));
+    return [head,
+      `- 你现在只会这 ${known.length} 句，一次说一句，别的还没学会（字＝意思）：${known.map(pair).join("；")}。\n`,
+      ...(level < 2 ? [] : ["- hm1、hm3 是哼声，直接写字母和数字，前后留空格。\n", earned])];
+  }
+  const roots = kind("root");
+  return [head,
+    `- 鸭语的单字（字＝意思）：${roots.filter((w) => w.root.id !== "hm").map(pair).join("；")}。\n`,
+    `- 哼声直接写字母和数字，前后留空格：${roots.filter((w) => w.root.id === "hm").map(pair).join("；")}。\n`,
+    ...(level < 6 ? ["- 一次说一两个字；问句末尾加「？」。固定搭配还没学会。\n"] : [
+      `- 固定搭配：${kind("compound").map(pair).join("；")}。\n`,
+      `- 小词：${kind("particle").map(pair).join("；")}。同一个字说两遍是「很」；嘎嘎嘎是大笑；问句末尾加「？」。\n`]),
+    earned];
+}
+function persona() {
+  const f = Object.fromEntries(new FormData(form));
+  const en = f.en.trim() || "Buck", cn = f.cn.trim() || "巴克", company = f.company.trim(), trade = f.trade.trim();
+  const level = Number(f.level) || 0;
+  const [temperEn, temperCn] = TEMPERS[f.temper];
+  const quackish = form.elements.quackish.checked, english = form.elements.english.checked;
+  const body = "一只小机器鸭子，身高二十厘米，会走路、会坐下、会转头、会嘎嘎叫";
+  const work = `你的梦想是开一家自己的小工作室「${company}」。你现在在做的事：${trade}。`
+    + "你的毛病是还没听懂就先答应；你在学着先问清楚、少许诺、累了就说要休息——休息不用挣。"
+    + "你的伙伴是主人、Codex 和 Claude。价钱、合同和复杂的活都由主人决定，你会老实说要转给主人。你把充电座叫作「行政酒廊」。";
+  const examples = level < 2 ? STARTING.slice(0, 4) : level < 4 ? EVERYDAY.slice(4, 8)
+    : level < 6 ? ["ga4 !", "ti2 ?", "ke3 .", "wu3 ."] : PRESETS.slice(0, 4).map(([q]) => q);
+  const data = {
+    _about: `${en} is a small robot duck, ${temperEn}. He dreams of opening ${company}. These days he is ${trade}. He says yes before he understands a job and is learning to ask first. He knows ${VOCAB[level]}. Prices, contracts and anything complicated go to his human. Made with the Duck Manual.`,
+    name: cn,
+    name_pinyin: f.pinyin.trim(),
+    name_aliases: f.aliases.split(/[,，]/).map((s) => s.trim()).filter((s) => s.length > 1),
+    description: `${cn}（英文名 ${en}）是一只二十厘米高的小机器鸭子，认真、有点倔，梦想开一家自己的小工作室「${company}」，正在一点一点学本事。它会走路、坐下、转头、嘎嘎叫，听得懂中文，用鸭语和动作回应，不会说人话。`,
+    character: `你是${cn}（英文名 ${en}），${body}。你${temperCn}。${work}`,
+    chat_character: `你是${cn}（英文名 ${en}），${body}。你${temperCn}，喜欢聊天，说话简单口语化。${work}`,
+    say_style: !quackish ? "简单的口头话" : level < 4 ? "只说你会的那几句鸭语，一次一句" : "只用鸭语词表里的字，两到六个字",
+    say_examples: quackish ? examples.map(zhOf).join("、") : "好呀！、嗯？、嘎嘎！",
+    express_style: [
+      "- 看「此刻的你」：困了、累了、头热、快没电时就少说话、动作慢一点；休息不用挣。\n",
+      "- 记得前面聊过的话。\n",
+      "- 说到你的工作室就特别来劲；做成一件小事会很得意。\n",
+      "- 不吹牛，不编造挣了多少钱、接了多少单；没听懂就说没听懂，不知道就说不知道。\n",
+      "- 对方的话听起来像乱码或没头没尾（语音识别听错了），就歪头表示没听清，不要瞎猜。\n",
+      ...(english ? ["- 主人说英语：meaning 用简单的英文写。\n"] : []),
+      ...(quackish ? lexiconLines(level) : []),
+    ],
+    lively: Number(f.lively),
+    talkative: Number(f.talkative),
+  };
+  return { data, en, cn, company, summary: data._about };
+}
+let current = persona();
+function paintPersona() {
+  current = persona();
+  $("#lively-out").textContent = Number(form.elements.lively.value).toFixed(2);
+  $("#talk-out").textContent = Number(form.elements.talkative.value).toFixed(2);
+  $("#persona-summary").textContent = current.summary;
+  $("#persona-json").value = JSON.stringify(current.data, null, 2);
+  const fields = {};
+  for (const el of form.elements) if (el.name) fields[el.name] = el.type === "checkbox" ? el.checked : el.value;
+  store.patch({ persona: fields });
+  paintCommands();
+}
+form.addEventListener("input", paintPersona);
+form.addEventListener("submit", (e) => e.preventDefault());
+$("#persona-download").addEventListener("click", () => download("persona.json", `${JSON.stringify(current.data, null, 2)}\n`, "application/json"));
+
+// ---- 4. the language -------------------------------------------------------------------------
+const tray = Array.isArray(saved.tray) ? saved.tray.filter((q) => BY_Q.has(q) || PAUSES[q]) : [];
+function addToTray(q) { tray.push(q); paintTray(); }
+
+function demo(el, items) {
+  items.forEach(([q, label, mood]) => el.append(h("button", { type: "button", "data-say": q, "data-mood": mood || "neutral" }, h("b", { class: "q", text: show(q) }), h("span", { text: label }))));
+}
+demo($("#start-demo"), [["ma2", "Hello?", "curious"], ["ga4", "Yes! I'm on it.", "happy"], ["ko2", "Pay me, please?", "curious"], ["wu3", "I need a break.", "sleepy"]]);
+demo($("#shape-demo"), SHAPES.map((s, i) => [`ga${s.tone}`, `${s.name}: ${ROOTS[0].en[i].split(/[,—]/)[0]}`]));
+demo($("#vowel-demo"), ["ga", "ko", "ke", "ti", "bu", "hm"].map((id) => [`${id}1`, `${ROOT_BY_ID.get(id).vowel === "m" ? "hum" : ROOT_BY_ID.get(id).vowel} · ${ROOT_BY_ID.get(id).idea}`]));
+demo($("#kick-demo"), [["ga1", "hard: me"], ["ma1", "soft: you"], ["ke4", "hard: job done"], ["he4", "soft: proud"]]);
+
+const tableEl = $("#quack-table");
+tableEl.append(h("div", { class: "dm-thead", role: "row" },
+  h("span", { role: "columnheader", text: "Root" }),
+  ...SHAPES.map((s) => h("span", { role: "columnheader", class: `t${s.tone}` }, h("b", { text: `${s.mark} ${s.name}` }), h("small", { text: s.sense })))));
+function wordButtons(w) {
+  return [
+    h("button", { type: "button", class: "dm-word", "data-say": w.q, title: `Play ${w.q}` }, h("b", { class: "q", text: show(w.q) }), h("span", { text: w.en })),
+    h("button", { type: "button", class: "dm-add", "aria-label": `Add ${show(w.q)} to the phrase`, onclick: () => addToTray(w.q), text: "+" }),
+  ];
+}
+ROOTS.forEach((r) => {
+  const row = h("div", { class: "dm-trow", role: "row" },
+    h("div", { class: "dm-root", role: "rowheader" }, h("b", { text: r.id }), h("span", { text: r.idea }),
+      h("small", { text: `${r.hard ? "kick" : "soft"} · ${VOWELS[r.vowel]}` })));
+  SHAPES.forEach((s) => {
+    const w = BY_Q.get(r.id + s.tone);
+    row.append(h("div", { class: `dm-cell t${s.tone}`, role: "cell", "data-q": w.q }, ...wordButtons(w)));
+  });
+  tableEl.append(row);
+});
+
+const cardsEl = $("#word-cards");
+WORDS.filter((w) => w.kind !== "root").forEach((w) => {
+  cardsEl.append(h("div", { class: "dm-card", "data-q": w.q, "data-cat": w.cat }, ...wordButtons(w),
+    h("small", { text: w.lit ? `${w.lit} · ${w.q}` : w.q })));
+});
+let cat = "all";
+const chipsEl = $("#cat-chips");
+[["all", "All"], ...Object.entries(CATS)].forEach(([id, label]) => {
+  chipsEl.append(h("button", { type: "button", "aria-pressed": String(id === cat), text: label, onclick: (e) => {
+    cat = id;
+    chipsEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+    filterWords();
+  } }));
+});
+const search = $("#word-search");
+function filterWords() {
+  const needle = search.value.trim().toLowerCase();
+  const hit = (w) => !needle || [w.q, show(w.q), w.en, w.lit || "", w.kind === "root" ? w.root.idea : ""].some((s) => s.toLowerCase().includes(needle));
+  let shown = 0;
+  document.querySelectorAll("[data-q]").forEach((el) => {
+    const w = BY_Q.get(el.dataset.q);
+    const ok = hit(w);
+    if (el.classList.contains("dm-cell")) el.classList.toggle("dm-miss", !ok);
+    else el.hidden = !(ok && (cat === "all" || needle || el.dataset.cat === cat));
+    if (ok) shown += 1;
+  });
+  $("#word-count").textContent = needle ? `${shown} of ${WORDS.length} words match` : `${WORDS.length} words`;
+}
+search.addEventListener("input", filterWords);
+filterWords();
+
+function paintTray() {
+  const el = $("#tray");
+  el.replaceChildren(...tray.map((q, i) => h("button", { type: "button", class: PAUSES[q] ? "dm-tok dm-tokp" : "dm-tok q",
+    title: "Remove", "aria-label": `Remove ${show(q)}`, onclick: () => { tray.splice(i, 1); paintTray(); }, text: show(q) })));
+  if (!tray.length) el.append(h("span", { class: "muted", text: "Press + on any word, or try a ready-made phrase below." }));
+  const q = tray.join(" ");
+  $("#tray-gloss").textContent = q ? meaning(q) : "—";
+  $("#tray-robot").textContent = q || "—";
+  store.patch({ tray });
+  paintCommands();
+}
+$("#tray-play").addEventListener("click", () => { if (tray.length) say(tray.join(" ")); });
+$("#tray-undo").addEventListener("click", () => { tray.pop(); paintTray(); });
+$("#tray-clear").addEventListener("click", () => { tray.length = 0; paintTray(); });
+document.querySelectorAll("[data-punct]").forEach((b) => b.addEventListener("click", () => addToTray(b.dataset.punct)));
+PRESETS.forEach(([q, en]) => $("#presets").append(h("button", { type: "button", class: "dm-mini", title: en, text: en,
+  onclick: () => { tray.length = 0; tray.push(...words(q).map((w) => (typeof w === "string" ? w : w.q))); paintTray(); say(q); } })));
+
+// the quiz
+const quiz = { answer: null, score: 0, asked: 0, open: false };
+function nextQuiz() {
+  const pool = [...WORDS].sort(() => Math.random() - 0.5).slice(0, 4);
+  quiz.answer = pool[0];
+  quiz.open = true;
+  $("#quiz-feedback").textContent = "";
+  $("#quiz-options").replaceChildren(...pool.sort(() => Math.random() - 0.5).map((w) => h("button", { type: "button", text: w.en, onclick: (e) => {
+    if (!quiz.open) return;
+    quiz.open = false;
+    quiz.asked += 1;
+    const right = w === quiz.answer;
+    if (right) quiz.score += 1;
+    e.currentTarget.classList.add(right ? "dm-right" : "dm-wrong");
+    $("#quiz-options").querySelectorAll("button").forEach((b) => { if (b.textContent === quiz.answer.en) b.classList.add("dm-right"); });
+    $("#quiz-feedback").textContent = `${right ? "Yes." : "Not quite."} ${show(quiz.answer.q)} is “${quiz.answer.en}”.`;
+    $("#quiz-score").textContent = `Score ${quiz.score} of ${quiz.asked}`;
+    $("#quiz-play").textContent = "Next quack";
+  } })));
+}
+$("#quiz-play").addEventListener("click", () => {
+  if (!quiz.open) nextQuiz();
+  $("#quiz-play").textContent = "Play it again";
+  say(quiz.answer.q, "neutral");
+});
+
+// ---- 5. which work to offer next -----------------------------------------------------------------
+// [id, work, why, price per job, owner hours, costs, jobs a month]: guesses for the owner to replace
+const TRADES = [
+  ["video", "Buck Meets Your Thing, a product clip", "The product comes to the duck. One of the two first offers.", 250, 3, 10, 8],
+  ["message", "Personal greeting", "Ten minutes from a template, and people share them. The other first offer.", 20, 0.25, 0, 20],
+  ["deal", "Monthly brand deal", "Several clips sold once and repeated. Ongoing, so his human's to agree.", 900, 10, 30, 2],
+  ["promo", "Co-hosted sales promotion", "A fee plus a share of sales. His human's to agree.", 400, 4, 10, 2],
+  ["event", "Buck and his human, on site", "One duck, one handler, travel and wear. Live, so his human's to agree.", 500, 7, 60, 2],
+  ["site", "Small web page with Codex or Claude", "A learning project in this plan, not a paid offer.", 30, 0.75, 3, 6],
+];
+const roi = (saved.roi && typeof saved.roi === "object") ? saved.roi : {};
+const roiRows = $("#roi-rows");
+function paintRoi() {
+  const rows = TRADES.map(([id, name]) => {
+    const [price, hours, costs, jobs] = ["price", "hours", "costs", "jobs"].map((k) => Math.max(0, Number($(`#roi-${id}-${k}`).value) || 0));
+    roi[id] = [price, hours, costs, jobs];
+    const profit = price - costs;
+    return { id, name, hourly: hours > 0 ? profit / hours : 0, monthly: profit * jobs, monthHours: hours * jobs };
+  });
+  const ranked = [...rows].sort((x, y) => y.hourly - x.hourly);
+  rows.forEach((r) => {
+    const rank = ranked.indexOf(r) + 1;
+    $(`#roi-${r.id}-hourly`).textContent = `${Math.round(r.hourly)}`;
+    $(`#roi-${r.id}-monthly`).textContent = `${Math.round(r.monthly)}`;
+    $(`#roi-${r.id}-rank`).textContent = `#${rank}`;
+    $(`#roi-${r.id}-row`).classList.toggle("dm-best", rank === 1);
+  });
+  const total = rows.reduce((sum, r) => sum + r.monthly, 0), hours = rows.reduce((sum, r) => sum + r.monthHours, 0);
+  $("#roi-verdict").textContent = `On these guesses, the best use of an hour is ${ranked[0].name}, at about ${Math.round(ranked[0].hourly)} coins. `
+    + `Doing all of it would come to about ${Math.round(total)} coins a month for ${Math.round(hours)} hours of your time. A coin only reaches the fund once it has really been set aside.`;
+  store.patch({ roi });
+}
+TRADES.forEach(([id, name, why, ...defaults]) => {
+  const values = Array.isArray(roi[id]) && roi[id].length === 4 ? roi[id] : defaults;
+  const cell = (k, i, step) => h("td", {}, h("input", { id: `roi-${id}-${k}`, type: "number", min: "0", step, value: values[i],
+    "aria-label": `${name}: ${k}`, oninput: paintRoi }));
+  roiRows.append(h("tr", { id: `roi-${id}-row` },
+    h("td", {}, h("b", {}, h("span", { class: "dm-rank", id: `roi-${id}-rank` }), ` ${name}`), h("small", { text: why })),
+    cell("price", 0, "5"), cell("hours", 1, "0.25"), cell("costs", 2, "1"), cell("jobs", 3, "1"),
+    h("td", { class: "dm-num", id: `roi-${id}-hourly` }), h("td", { class: "dm-num", id: `roi-${id}-monthly` })));
+});
+
+// ---- 6. commands -----------------------------------------------------------------------------
+const QUACK_PY = `#!/usr/bin/env python3
+"""Say a Quackish phrase in the duck's own voice.
+
+    python3 quack.py "ga4 !" happy
+
+Sends robotd the same robot.speak request the life layer sends (tools/lifed/lifed.py).
+Moods: neutral, happy, curious, coy, shy, sleepy, sad, surprised.
+"""
+import json
+import socket
+import sys
+
+phrase = sys.argv[1] if len(sys.argv) > 1 else "ga1 !"
+mood = sys.argv[2] if len(sys.argv) > 2 else "happy"
+s = socket.socket(socket.AF_UNIX)
+s.settimeout(3)
+s.connect("/tmp/robotd.sock")
+request = {"jsonrpc": "2.0", "id": 1, "method": "robot.speak", "params": {"pinyin": phrase, "mood": mood}}
+s.sendall((json.dumps(request) + "\\n").encode())
+print(s.recv(65536).decode().strip())
+`;
+const ip = $("#robot-ip");
+ip.value = typeof saved.ip === "string" ? saved.ip : "";
+function paintCommands() {
+  const host = `orangepi@${ip.value.trim() || "<robot-ip>"}`;
+  $("#cmd-persona").textContent = [
+    `ssh ${host} "mkdir -p ~/.config/duck"`,
+    `scp persona.json ${host}:.config/duck/persona.json`,
+    `ssh ${host} "systemctl --user restart lifed-dev voiced-dev duckweb-dev"`,
+  ].join("\n");
+  const phrase = tray.length ? tray.join(" ") : PRESETS[0][0];
+  $("#cmd-quack").textContent = [
+    `scp quack.py ${host}:quack.py`,
+    `ssh ${host} "python3 quack.py '${phrase}' ${moodSelect.value}"`,
+  ].join("\n");
+}
+ip.addEventListener("input", () => { store.patch({ ip: ip.value }); paintCommands(); });
+moodSelect.addEventListener("change", paintCommands);
+$("#quack-download").addEventListener("click", () => download("quack.py", QUACK_PY, "text/x-python"));
+
+paintPersona();
+paintTray();
+paintRoi();
+})();
+</script>

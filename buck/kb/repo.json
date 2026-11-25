@@ -1,0 +1,2825 @@
+[
+  {
+    "id": "duckbuddy-robot",
+    "title": "DuckBuddy, the robot and its two versions",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "DuckBuddy is an open-source robot duck about twenty centimetres tall that walks, hears, sees and answers in quacks. It is built on Pollen Robotics' Microduck and comes in a 3S version (the main one) and a cheaper 2S version.",
+    "details": [
+      "The 3S version uses 15 Feetech HL-2915 servos and a 3-cell lithium battery. Walking, standing up and sitting down are all trained for it, and the README lists it as in daily use.",
+      "The 2S version uses 15 Feetech HD-1910 servos and a 2-cell battery. The servos are cheaper and it can walk, but it has no sit-down move yet. The README marks it as in progress.",
+      "Apart from the servos, the battery and two soldering changes, the parts are the same for both versions.",
+      "Everything runs on the robot itself: an Orange Pi Zero 3W in the head runs all the services. A phone or the cloud is optional.",
+      "Compared with the original Microduck it adds two microphones, a camera, an 8x8 distance sensor, its own two circuit boards, retrained walking policies and a life layer that decides behaviour.",
+      "The walking policy was trained for a robot weighing about 806 g (the HD-1910 notes). A noticeably heavier shell or battery leaves less margin for standing and walking.",
+      "Still in progress according to the README: the forward roll and cloth pick-up on the real robot, vision-guided gaze, walking a spoken route, and the 2S version."
+    ],
+    "use": [
+      {
+        "do": "Read the overview and the verified hardware combinations",
+        "cmd": "README-EN.md",
+        "where": "computer"
+      },
+      {
+        "do": "Decide between the 3S and 2S version before buying parts",
+        "cmd": "site/content/bom.md",
+        "where": "computer"
+      },
+      {
+        "do": "On a 2S robot, tell the software which servos it has (once, after first login)",
+        "cmd": "duck-model hd1910",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "English README",
+        "href": "README-EN.md"
+      },
+      {
+        "label": "Parts list (Chinese)",
+        "href": "site/content/bom.md"
+      },
+      {
+        "label": "Beginner tutorial with the HD-1910 notes (Chinese)",
+        "href": "site/content/tutorial.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README lists Orange Pi Zero 3W + 15 HL-2915 + 3S battery as in daily use and the HD-1910 build as still being assembled; nothing was run on a robot in this session.",
+    "for_buck": "This is Buck's body: every skill on his ladder is something this robot can already do or is listed as being tested.",
+    "related": [
+      "orange-pi",
+      "servos-joints",
+      "battery-charging",
+      "software-architecture",
+      "doc-bom"
+    ]
+  },
+  {
+    "id": "orange-pi",
+    "title": "Orange Pi Zero 3W, the computer in the head",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The robot's main board is an Orange Pi Zero 3W with 4 GB of memory. It sits in the head under the HAT board and runs every service.",
+    "details": [
+      "Chip: Allwinner A733 (2 A76 cores and 6 A55 cores) with a 3 TOPS neural processing unit. The board is 65 x 30 mm.",
+      "It boots from a TF (microSD) card of 16 GB or more; the system image is about 9.5 GB. An A1-rated card is recommended.",
+      "It gets its 5 V from the HAT board, which steps the battery voltage down. Its own USB port does not charge the battery.",
+      "It talks to the servos over UART7 (/dev/ttyS7) at 500 kbps. Set to 1 Mbps this UART really runs at about 750 kbps, which is why the whole bus uses 500k.",
+      "It has no real-time clock. The life layer only trusts the wall clock after network time has set it.",
+      "It needs the small fan glued to its side. The robot-tests notes record an overheated board and many bus errors when the fan was missing.",
+      "Default login is user orangepi with password orangepi on every robot; the tutorial says to change it with passwd straight after first login."
+    ],
+    "use": [
+      {
+        "do": "Log in to the robot",
+        "cmd": "ssh orangepi@duck-XXXX.local",
+        "where": "computer"
+      },
+      {
+        "do": "Change the default password",
+        "cmd": "passwd",
+        "where": "robot"
+      },
+      {
+        "do": "Show the robot's IP address",
+        "cmd": "ip -4 a show wlan0",
+        "where": "robot"
+      },
+      {
+        "do": "Join another Wi-Fi network by hand",
+        "cmd": "sudo nmtui",
+        "where": "robot"
+      },
+      {
+        "do": "Shut down before unplugging the battery",
+        "cmd": "sudo poweroff",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Board interface notes: 40-pin header signals (Chinese)",
+        "href": "docs/hardware/INTERFACE-CN.md"
+      },
+      {
+        "label": "Beginner tutorial: first boot and login (Chinese)",
+        "href": "site/content/tutorial.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The repo documents this board as the one in daily use; nothing was run on a robot in this session.",
+    "for_buck": "Buck's mind, voice and hearing all run here, so its heat and its Wi-Fi address are the two things you check before a recording.",
+    "related": [
+      "hat-board",
+      "image-first-boot",
+      "duckbuddy-robot",
+      "duck-services"
+    ]
+  },
+  {
+    "id": "hat-board",
+    "title": "HAT board, in the head",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The HAT is DuckBuddy's own board that stacks on the Orange Pi. It supplies 5 V, handles sound in and out, connects the distance sensor and puts the Orange Pi on the servo bus.",
+    "details": [
+      "Size 65 x 30 mm, four layers, with the Raspberry Pi Zero mounting hole pattern (58 x 23 mm).",
+      "Power: battery voltage arrives on J2 with reverse-polarity protection and soft start, a 3 A fuse, then an LMR51450 buck converter makes 5 V for the Orange Pi.",
+      "Sound: a TLV320AIC3104 audio codec and a TPA2005D1 amplifier. Two electret microphones solder to J7 (left) and J8 (right); the speaker solders to J6, mono.",
+      "Other sockets: a 2-pin fan socket at the top left, J5 for the 8x8 distance sensor (3V3, GND, SCL, SDA), and the white 3-pin J2 that goes to the PDB board.",
+      "Under-voltage lockout: the 3S board starts at about 8.5 V, the 2S board at about 6.3 V. For a 2S robot, resistor R11 must be changed from 130 kOhm to 91 kOhm (only R11).",
+      "The two board variants look the same; the 2S one is marked on the back. Do not fit a 2S board in a 3S robot, or the lockout no longer protects the battery.",
+      "The 5V PWR light is on whenever the HAT has 5 V. It is powered by the battery, so it can stay lit after the system has shut down.",
+      "The schematics and PCB files are not in the repository. Assembled boards come from the maintainer, or you can design a compatible board from the interface notes."
+    ],
+    "use": [
+      {
+        "do": "Find each socket on the photo before plugging anything in",
+        "cmd": "site/content/assembly.md",
+        "where": "computer"
+      },
+      {
+        "do": "Check the pin functions if you design or debug a board",
+        "cmd": "docs/hardware/INTERFACE-CN.md",
+        "where": "computer"
+      },
+      {
+        "do": "After connecting the battery, confirm the 5V PWR light comes on",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Assembly guide: HAT sockets and photos (Chinese)",
+        "href": "site/content/assembly.md"
+      },
+      {
+        "label": "Board interface notes (Chinese)",
+        "href": "docs/hardware/INTERFACE-CN.md"
+      },
+      {
+        "label": "Audio device-tree and codec setup files",
+        "href": "deploy/audio"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README says the HAT (revision R3E) was fabricated and assembled in 2026-09 and is in daily use; nothing was run on a robot in this session.",
+    "for_buck": "Buck's quacks leave through this board's amplifier and what viewers say reaches him through its two microphones.",
+    "related": [
+      "orange-pi",
+      "pdb-imu-board",
+      "pdb-hat-cable",
+      "sensors-audio"
+    ]
+  },
+  {
+    "id": "pdb-imu-board",
+    "title": "PDB/IMU board, in the body",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The PDB is the power distribution board in the torso. It splits the battery three ways (left leg, right leg, head) and carries the motion sensor (IMU) that tells the robot which way is up.",
+    "details": [
+      "Size 55 x 28 mm, two layers. J1 is the battery, J4 the left leg, J6 the right leg, J5 goes to the HAT in the head, and J2 is the programming header for the IMU.",
+      "Protection: a TVS diode, a 4 A fuse on each of the three branches, and a 1 A fuse for the board's own 3.3 V. The servos receive raw battery voltage.",
+      "The IMU is an STM32G031 chip reading an LSM6DSV16X sensor. It pretends to be a Feetech device on the servo bus with ID 200, so the control loop reads it in the same pass as the 15 servos.",
+      "Mounting: four holes. The two large ones take silicone damping rings and 2.6 x 8 x 6 self-tapping screws; the two small ones take M1.8 x 8 screws with a printed washer behind. Stop tightening when snug so the silicone can still damp.",
+      "Connect the servo cables before mounting the board; the sockets are hard to reach afterwards.",
+      "Orientation matters: mount it as in the photos, not reversed or turned 90 degrees, or the attitude estimate is wrong.",
+      "For the 2S version the J4/J6 servo sockets must be soldered reversed, because the HD-1910's cable has the opposite pin order. Clean flux off with isopropyl alcohol afterwards: residue conducts and causes bus errors."
+    ],
+    "use": [
+      {
+        "do": "Follow the mounting steps and photos",
+        "cmd": "site/content/assembly.md",
+        "where": "computer"
+      },
+      {
+        "do": "Flash the IMU firmware if the board has never been flashed",
+        "cmd": "probe-rs run --chip STM32G031F8Px target/thumbv6m-none-eabi/release/imu-feetech",
+        "where": "computer"
+      },
+      {
+        "do": "Check that the IMU answers, in the workbench's whole-robot test tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Assembly guide: mounting the PDB (Chinese)",
+        "href": "site/content/assembly.md"
+      },
+      {
+        "label": "Board interface notes (Chinese)",
+        "href": "docs/hardware/INTERFACE-CN.md"
+      },
+      {
+        "label": "IMU firmware notes (Chinese)",
+        "href": "firmware/imu-feetech/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README says the PDB/IMU (revision R2f) was fabricated and assembled in 2026-09; nothing was run on a robot in this session.",
+    "for_buck": "Without a working IMU Buck cannot stand, and a duck who cannot stand cannot nod, which is rung 2 of his ladder.",
+    "related": [
+      "hat-board",
+      "pdb-hat-cable",
+      "imu-firmware",
+      "servos-joints",
+      "battery-charging"
+    ]
+  },
+  {
+    "id": "servos-joints",
+    "title": "The 15 servos and joints",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The robot has 15 Feetech bus servos: five in each leg and five for the neck, head and beak. They share one wire with the IMU and are driven only by robotd.",
+    "details": [
+      "3S version: Feetech HL-2915-C001, 34 x 20 x 23 mm, 27.8 g, 1.39 N.m at 12 V, reference price about 150 yuan each. It has the same shape and holes as the original Dynamixel XL330, so the printed parts fit with M2 x 6 self-tapping screws.",
+      "2S version: Feetech HD-1910. It ships in mode 4 and must go through the workbench's new-servo wizard first (ID, 500k baud, mode 0, unload condition); a servo with only its ID changed will misbehave.",
+      "Joint order used by the software: left hip yaw, hip roll, hip pitch, knee, ankle; neck, head pitch, head yaw, head roll, mouth; then the right leg in the same order.",
+      "Bus: single-wire half-duplex TTL, Feetech protocol, 500 kbps. Factory servos are all ID 1 at 1 Mbps, so IDs and baud rate are set with a Feetech USB debug board before assembly.",
+      "Heat is the main limit. The repo's measurements: a servo holding any load warms about 13 C a minute and cools about 4 C a minute when limp. robotd stops walking at 70 C and the robot rests until it cools.",
+      "HD-1910 only: a joint pushed past its 0/4095 point reads below 0 or above 4095 (a multi-turn count). Only unplugging the battery clears it, and it must be cleared before powering the joints.",
+      "Feetech HLS servos stay still while their target current and speed registers are 0. robotd writes them at start-up; your own test scripts must set them too."
+    ],
+    "use": [
+      {
+        "do": "Configure new servos one at a time with the wizard in the workbench's servo tab",
+        "cmd": "python tools/bringup/app.py --host orangepi@duck-XXXX.local --com COM11",
+        "where": "computer"
+      },
+      {
+        "do": "Copy tools/robot-tests/ping_all.py to the robot, then ping all 15 servos and the IMU and read voltage and temperature (robotd must be stopped)",
+        "cmd": "python3 ping_all.py",
+        "where": "robot"
+      },
+      {
+        "do": "See which servo ID sits on which joint",
+        "cmd": "deploy/robots/opi-hl2915-rev-a.toml",
+        "where": "computer"
+      },
+      {
+        "do": "If servos move wildly, get hot or smell burnt: press the red 'release all' button in the workbench header, then unplug the battery",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Parts list: servos (Chinese)",
+        "href": "site/content/bom.md"
+      },
+      {
+        "label": "Example robot configuration with joint IDs, signs and offsets",
+        "href": "deploy/robots/opi-hl2915-rev-a.toml"
+      },
+      {
+        "label": "Chain setup script for new servo IDs (Chinese comments)",
+        "href": "tools/servo/setup_ids.py"
+      },
+      {
+        "label": "Workbench notes: servo tab and safety rules (Chinese)",
+        "href": "tools/bringup/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The HL-2915 driver and policies are described as in daily use; the HD-1910 path is marked in progress; nothing was run on a robot in this session.",
+    "for_buck": "The beak servo moves with every quack and the head servos do his nods and tilts, and their heat is why Buck sometimes has to stop and rest mid-episode.",
+    "related": [
+      "robotd",
+      "bringup-workbench",
+      "calibration",
+      "pdb-imu-board",
+      "lifed"
+    ]
+  },
+  {
+    "id": "sensors-audio",
+    "title": "Camera, distance sensor, microphones and speaker",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The head carries an IMX219 camera, an 8x8 time-of-flight distance sensor, two microphones and a small speaker. Together they are how the robot sees, measures, hears and quacks.",
+    "details": [
+      "Camera: IMX219 module on the Orange Pi's MIPI ribbon, mounted in the face. Used for faces, moving things, Wi-Fi QR codes and the photo behind 'what is this?'.",
+      "Distance sensor: VL53L5CX 8x8 module on the HAT's J5 (the original VL53L8CX also works). It reports how far things are in a grid of 64 zones.",
+      "Microphones: two electret capsules, one on each side of the head shell, soldered to J7 (left) and J8 (right). Having two is what lets the robot tell which side a voice came from. Twisted-pair wire reduces noise.",
+      "Speaker: about 8 g, fits a space of roughly 35 x 25 x 7 mm in the head, soldered to J6, mono.",
+      "Workbench pass marks: microphones both non-silent with no clipping; speaker tone at least 15 dB above quiet and audible to you; distance sensor at 10 Hz or more with at least 32 of 64 zones valid; camera at 10 fps or more with a normal picture.",
+      "The camera test never calls v4l2-ctl --list-ctrls because that command hangs the board. If visiond is running it holds the camera and the test reports it as busy."
+    ],
+    "use": [
+      {
+        "do": "Run the six checks in the workbench's whole-robot test tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      },
+      {
+        "do": "Free the camera for a test",
+        "cmd": "systemctl --user stop visiond-dev",
+        "where": "robot"
+      },
+      {
+        "do": "Load the camera driver if it is missing",
+        "cmd": "sudo modprobe -a vin_io imx219 vin_v4l2",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Parts list: sensors and sound (Chinese)",
+        "href": "site/content/bom.md"
+      },
+      {
+        "label": "Workbench notes: test pass criteria (Chinese)",
+        "href": "tools/bringup/README.md"
+      },
+      {
+        "label": "Assembly guide: HAT sockets (Chinese)",
+        "href": "site/content/assembly.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The tutorial gives pass criteria for all four; nothing was run on a robot in this session.",
+    "for_buck": "These are Buck's senses: the microphones for 'answers to his name', the camera for 'looks at a thing and reacts', the speaker for every quack.",
+    "related": [
+      "voiced",
+      "visiond",
+      "tofd",
+      "hat-board",
+      "bringup-workbench"
+    ]
+  },
+  {
+    "id": "battery-charging",
+    "title": "Battery, charging and shutting down",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The robot runs on a lithium pack that plugs into the PDB board: 3 cells for the HL-2915 version, 2 cells for the HD-1910 version. It is charged off the robot with a balance charger, and the robot should be shut down before the pack is pulled.",
+    "details": [
+      "3S version: 3S LiPo of 1300 to 1500 mAh, 35C or more. The project uses a Lion Power 1500 mAh pack (72 x 35 x 25.5 mm, 123 g). The tray takes packs up to 40 mm wide. One 1500 mAh pack lasts about half an hour, so two are recommended.",
+      "Full-charge voltages: 2S LiPo 8.40 V; 3S LiPo 12.60 V; 3S LiHV 13.05 V, and that last figure only for packs explicitly rated 4.35 V per cell.",
+      "Never use a 2S LiHV pack (8.7 V full, above the HD-1910's 8.4 V rating) and never plug a 3S pack into a 2S robot: it destroys the servos and software cannot stop it. Use different plugs for 2S and 3S.",
+      "robotd identifies the pack at start-up (cell count, LiPo or LiHV) and refuses to power the servos if it does not match the configuration, saying why.",
+      "Shut down first: steady the robot, hold Select (or Back) on the gamepad for about 2 seconds or run sudo poweroff, wait until it stops responding plus about 10 seconds, then unplug.",
+      "Charging: take the pack out and let it cool, connect both the main plug and the balance plug, select the mode from the pack's label, charge on a heatproof surface and stay nearby. Stop using a swollen, damaged or hot pack.",
+      "On the 2S version, do not ask it to stand up below about 30% charge: the voltage sag can reset the whole robot.",
+      "The phone page shows the battery percentage at the top."
+    ],
+    "use": [
+      {
+        "do": "Check the battery level on the phone page",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      },
+      {
+        "do": "Shut the robot down before removing the pack",
+        "cmd": "sudo poweroff",
+        "where": "robot"
+      },
+      {
+        "do": "Read the battery from a script (works without a robot in demo mode)",
+        "cmd": "python tools/duckweb/examples/battery_check.py --demo",
+        "where": "computer"
+      },
+      {
+        "do": "Pick the charger mode from the table in the getting-started guide",
+        "cmd": "docs/robot/GETTING-STARTED-CN.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Getting-started guide: charging and shutdown (Chinese)",
+        "href": "docs/robot/GETTING-STARTED-CN.md"
+      },
+      {
+        "label": "Parts list: battery and charger (Chinese)",
+        "href": "site/content/bom.md"
+      },
+      {
+        "label": "Charger manual with the battery voltage table (the one the guide cites)",
+        "href": "https://www.skyrc.com/download/100189_T400Q_Manual.pdf"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README lists 3S LiPo 1500 mAh and 3S LiHV 2800 mAh as in daily use; nothing was run on a robot in this session.",
+    "for_buck": "Buck calls the charging dock the Executive Lounge, and half an hour per pack is the real length of a recording session.",
+    "related": [
+      "pdb-imu-board",
+      "robotd",
+      "duckweb",
+      "padd-gamepad"
+    ]
+  },
+  {
+    "id": "printed-parts",
+    "title": "3D-printed parts",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "The shell and structure are 3D printed from ready-made Bambu Studio projects, one per servo model. The parts come from Microduck with a reworked face and head shell.",
+    "details": [
+      "Download DuckBuddy_2915.3mf for the HL-2915 (3S) version or DuckBuddy_1910.3mf for the HD-1910 (2S) version.",
+      "Material: PETG, with TPU for the soft parts (soles, soft beak). Settings are saved in the project: 0.2 mm layers, 2 walls, 30% infill, supports on. Printed on a Bambu Lab P1S with a 0.4 mm nozzle.",
+      "Changes from Microduck: the face plate now mounts the 8x8 distance sensor and the IMX219 camera; the top head shell has cooling vents and two microphone holes.",
+      "The older DuckBuddy.3mf project has six plates. Plate 6 is a 120 x 20 x 3 mm arm used only for measuring servo behaviour (BAM); you do not need it to build the robot.",
+      "Other slicers (OrcaSlicer, PrusaSlicer) open the 3MF files too.",
+      "Also needed: eleven 16 x 22 x 4 mm bearings (6706ZZ), three 10 x 15 x 3 mm bearings, M2 self-tapping screws, and printed washers and standoffs for the boards.",
+      "Licence: the parts derive from Microduck (Apache-2.0) and the changes are released under Apache-2.0 too."
+    ],
+    "use": [
+      {
+        "do": "Open the project for your servo model in Bambu Studio and print",
+        "cmd": "hardware/print/DuckBuddy_2915.3mf",
+        "where": "computer"
+      },
+      {
+        "do": "Check the settings and the list of changed parts",
+        "cmd": "hardware/print/README.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Print notes (Chinese, with an English summary)",
+        "href": "hardware/print/README.md"
+      },
+      {
+        "label": "Print project for the HL-2915 version",
+        "href": "hardware/print/DuckBuddy_2915.3mf"
+      },
+      {
+        "label": "Print project for the HD-1910 version",
+        "href": "hardware/print/DuckBuddy_1910.3mf"
+      },
+      {
+        "label": "Parts list: mechanical parts (Chinese)",
+        "href": "site/content/bom.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README marks the print project as done; nothing was printed or run in this session.",
+    "for_buck": "This is Buck's look on camera; any costume or sign has to respect the cooling vents and microphone holes in his head shell.",
+    "related": [
+      "duckbuddy-robot",
+      "sensors-audio",
+      "ext-microduck"
+    ]
+  },
+  {
+    "id": "pdb-hat-cable",
+    "title": "The cable between the PDB and the HAT",
+    "area": "robot-body",
+    "kind": "hardware",
+    "summary": "One three-wire cable joins PDB socket J5 in the body to HAT socket J2 in the head. It carries ground, battery voltage and servo data, you have to buy it yourself, and the new kit needs a reversed cable.",
+    "details": [
+      "New XH kit (both sockets are XH three-pin): buy a reversed XH2.54 3P double-ended cable. With both plugs held the same way up, wire 1 goes to 3, 2 to 2, and 3 to 1.",
+      "Earlier PH2.0 kit: buy a straight PH2.0 3P double-ended cable (1 to 1, 2 to 2, 3 to 3). Some early XH kits also used a straight cable.",
+      "What must end up true on the boards: GND to GND, VBAT to VBAT, DATA to DATA. PDB J5 is 1 GND, 2 VBAT, 3 DATA; on the new HAT J2 the order is 1 DATA, 2 VBAT, 3 GND.",
+      "Check with a multimeter before connecting the battery: unplug the battery, take the cable off both boards, and test each wire for continuity. The word 'reversed' on a shop page and the wire colours are only a first guess.",
+      "The PDB has another socket named J2, which is for flashing the IMU. Do not confuse it with the HAT's J2.",
+      "The HL-2915 version also uses three straight PH1.25-to-AMP2.0 3P adapter cables, which come with the boards.",
+      "A wrong cable shows up in the workbench as every servo ID answering 'ff ff 00'."
+    ],
+    "use": [
+      {
+        "do": "Identify which kit you have from the sockets, then pick the cable",
+        "cmd": "site/content/assembly.md",
+        "where": "computer"
+      },
+      {
+        "do": "Buzz out all three wires with a multimeter before the first power-on",
+        "where": "robot"
+      },
+      {
+        "do": "If every servo answers ff ff 00 in the bus test, recheck this cable first",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Assembly guide: wiring diagram for the two boards (Chinese)",
+        "href": "site/content/assembly.md"
+      },
+      {
+        "label": "Board interface notes (Chinese)",
+        "href": "docs/hardware/INTERFACE-CN.md"
+      },
+      {
+        "label": "JST XH connector specification",
+        "href": "https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/xh-connector/"
+      },
+      {
+        "label": "JST PH connector specification",
+        "href": "https://www.jst.com/products/crimp-style-connectors-wire-to-board-type/ph-connector/"
+      }
+    ],
+    "status": "exists",
+    "tested": "The most recent commit in the repo illustrates the reversed cable for the new XH kit; nothing was wired or run in this session.",
+    "for_buck": "It is the cheapest part in the build and the one most likely to stop Buck from ever saying hello.",
+    "related": [
+      "hat-board",
+      "pdb-imu-board",
+      "doc-assembly",
+      "bringup-workbench"
+    ]
+  },
+  {
+    "id": "software-architecture",
+    "title": "How the software fits together",
+    "area": "robot-software",
+    "kind": "concept",
+    "summary": "Each job is its own small program on the Orange Pi. The senses report events to the life layer, the life layer decides what to do, and one control loop moves the body.",
+    "details": [
+      "Senses: voiced (hearing), visiond (camera) and tofd (distance) send events to lifed.",
+      "lifed, the life layer, decides where to look, what to do and what to say, and asks robotd to do it.",
+      "robotd is the only process that drives the servos. The gamepad service padd outranks lifed.",
+      "Online, lifed asks a brain (a language model) for the reply; offline, its own small brain answers from fixed lines.",
+      "The services talk JSON-RPC over local Unix sockets, one JSON object per line.",
+      "The persona file is read by voiced, lifed, duckweb and the brain, so the same code can be a different duck.",
+      "Languages: robotd, tofd and padd are Rust; lifed, voiced, visiond, duckweb and duckbrain are Python."
+    ],
+    "use": [
+      {
+        "do": "Read the architecture section and diagram",
+        "cmd": "README-EN.md",
+        "where": "computer"
+      },
+      {
+        "do": "See which services are running on the robot",
+        "cmd": "duck-services status",
+        "where": "robot"
+      },
+      {
+        "do": "Read a service's log (swap robotd for lifed, voiced or padd)",
+        "cmd": "tail -n 30 ~/robot/recs/robotd-service.log",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "English README: architecture and software stack",
+        "href": "README-EN.md"
+      },
+      {
+        "label": "Architecture design document (from Microduck)",
+        "href": "docs/design/architecture.md"
+      },
+      {
+        "label": "Software architecture picture",
+        "href": "docs/media/arch-software-en.png"
+      }
+    ],
+    "status": "exists",
+    "tested": "Described in the README as the running system; nothing was run on a robot in this session.",
+    "for_buck": "It tells you where each part of Buck lives: his character in the persona, his decisions in lifed, his voice and body in robotd.",
+    "related": [
+      "robotd",
+      "lifed",
+      "voiced",
+      "visiond",
+      "tofd",
+      "padd-gamepad",
+      "ipc-sockets",
+      "persona-file"
+    ]
+  },
+  {
+    "id": "robotd",
+    "title": "robotd, the control loop",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "robotd is the Rust program that moves the robot. Fifty times a second it runs learned movement policies, drives the 15 servos and enforces every safety rule.",
+    "details": [
+      "It runs ONNX policies for walking, standing up, sitting and standing, and a forward roll, and reads the servos and the IMU in one bus pass per tick.",
+      "Safety lives here and nowhere else: fall detection, the heat guard (walking stops at 70 C), battery identification and low-battery protection, and a deadman that stops the robot 0.5 s after the last movement command.",
+      "It never powers the joints by itself at start. Start on the gamepad, or an explicit command, does that.",
+      "It also owns the voice: the bank of quack sounds, duck-speak sentences (robot.speak), and the beak movement that follows any sound.",
+      "On the dev image it runs as the user service robotd-dev, reads ~/robot/active.toml and listens on /tmp/robotd.sock. It is not restarted after a crash on purpose: a restart cuts torque and would drop a standing robot.",
+      "While robotd runs it owns the servo bus, so the workbench's servo and bus tests refuse to run until it is stopped. Stopping robotd does not release the joints.",
+      "The configuration holds the joint IDs, signs and zero offsets from calibration, the battery cell count and the policy files."
+    ],
+    "use": [
+      {
+        "do": "Restart it after a configuration change",
+        "cmd": "systemctl --user restart robotd-dev",
+        "where": "robot"
+      },
+      {
+        "do": "Read its log",
+        "cmd": "tail -n 30 ~/robot/recs/robotd-service.log",
+        "where": "robot"
+      },
+      {
+        "do": "Start or stop it from the workbench overview tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      },
+      {
+        "do": "Switch which configuration it runs",
+        "cmd": "ln -sfn other.toml ~/robot/active.toml && systemctl --user restart robotd-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "robotd source",
+        "href": "robotd"
+      },
+      {
+        "label": "Control loop design document (from Microduck)",
+        "href": "docs/design/robotd-design.md"
+      },
+      {
+        "label": "Dev service notes for the Orange Pi",
+        "href": "deploy/opi-dev/README.md"
+      },
+      {
+        "label": "Example robot configuration",
+        "href": "deploy/robots/opi-hl2915-rev-a.toml"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README describes it as the running control loop on the HL-2915 robot; nothing was run on a robot in this session.",
+    "for_buck": "Whatever an assistant or the audience asks of Buck, robotd has the last word on whether his body does it.",
+    "related": [
+      "lifed",
+      "ipc-sockets",
+      "servos-joints",
+      "duck-speak",
+      "padd-gamepad",
+      "calibration"
+    ]
+  },
+  {
+    "id": "lifed",
+    "title": "lifed, the life layer",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "lifed is the duck's inner life: energy, drives, moods, attention and conversation. It decides what the duck does by itself and only ever asks robotd to carry it out.",
+    "details": [
+      "Order of who decides: robotd's safety reflexes, then body needs (heat, battery, falls), then what the user explicitly asks, then what the duck does on its own.",
+      "Energy is a heat budget: the seconds of standing or walking left before the 70 C guard, with a fully cool duck at about 150 s. Below 0.2 energy while standing still it asks to rest. Battery under 15% counts as tired.",
+      "The head pays for every move: head activity fades from 60 C and stops at 68 C, so a hot head moves less.",
+      "It tracks social need, curiosity, arousal and valence, which become a mood that colours replies and head movement. The persona's lively and talkative values (0 to 1) set how much it moves and how soon it calls out.",
+      "Conversation: what voiced heard goes to the online brain. If no answer arrives within 3.5 s the offline small brain answers from fixed lines, and the network is not tried again for 60 s.",
+      "With a gamepad in use the gamepad leads: lifed moves nothing and voice commands wait.",
+      "It keeps the dialogue shown on the phone page: your words as heard, the duck-speak, and its meaning.",
+      "It listens on /tmp/lifed.sock. lifectl is its command-line client: state, watch, pretend senses (touch, call, person, sound), say and cmd."
+    ],
+    "use": [
+      {
+        "do": "See the inner state once",
+        "cmd": "python3 ~/lifed/lifectl.py state",
+        "where": "robot"
+      },
+      {
+        "do": "Watch energy, temperatures and mood live",
+        "cmd": "ssh orangepi@<robot-ip> python3 ~/lifed/lifectl.py watch",
+        "where": "computer"
+      },
+      {
+        "do": "Send it words as if they had been heard",
+        "cmd": "python3 ~/lifed/lifectl.py say 晚安",
+        "where": "robot"
+      },
+      {
+        "do": "Give a direct command",
+        "cmd": "python3 ~/lifed/lifectl.py cmd rest",
+        "where": "robot"
+      },
+      {
+        "do": "Restart it after changing the persona",
+        "cmd": "systemctl --user restart lifed-dev voiced-dev duckweb-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Life layer decisions (pure logic, testable on a PC)",
+        "href": "tools/lifed/core.py"
+      },
+      {
+        "label": "Life layer service",
+        "href": "tools/lifed/lifed.py"
+      },
+      {
+        "label": "lifectl, its command-line client",
+        "href": "tools/lifed/lifectl.py"
+      },
+      {
+        "label": "Offline small brain",
+        "href": "tools/lifed/smallbrain.py"
+      },
+      {
+        "label": "Attention: where the duck looks",
+        "href": "tools/lifed/attention.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README dates the life layer to 2026-10-14 and lists vision-guided attention as still being tested on the robot; nothing was run on a robot in this session.",
+    "for_buck": "Buck's rule that rest never has to be earned is already enforced here, and his persona's two dials land in this layer.",
+    "related": [
+      "robotd",
+      "missions",
+      "voiced",
+      "duckbrain",
+      "persona-file",
+      "duckweb"
+    ]
+  },
+  {
+    "id": "missions",
+    "title": "Missions: a spoken string of moves",
+    "area": "robot-software",
+    "kind": "concept",
+    "summary": "The mission layer inside lifed turns a spoken route such as 'two steps forward, turn around, sit down' into steps and does them one at a time, checking each before the next.",
+    "details": [
+      "The route is parsed offline with no network. Anything it cannot read for certain becomes a question back, not a guess.",
+      "Each step counts only once verified against the odometry: the robot must have settled, then be within 0.15 m of a walk target or 8 degrees of a turn target. A short step is tried once more; anything else stops the mission.",
+      "A single step is limited to 1.5 m.",
+      "On the real robot the walk moves at roughly half the commanded speed, and commands under about 0.1 m/s read as standing still.",
+      "There is a dry-run mode that uses a simulated robot. The phone page switches missions between dry and real.",
+      "The README lists 'walking a spoken route on the robot' as in progress, and AprilTag localisation for the mission layer as planned."
+    ],
+    "use": [
+      {
+        "do": "Say a route to the robot in Chinese with its name first, for example 「豆豆，往前走一米，左转，最后坐下」 (Doudou, walk forward one metre, turn left, then sit down)",
+        "where": "robot"
+      },
+      {
+        "do": "Switch missions to dry run or real on the phone page",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      },
+      {
+        "do": "Run the mission tests on a computer",
+        "cmd": "python tools/lifed/test_mission.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Mission layer source",
+        "href": "tools/lifed/mission.py"
+      },
+      {
+        "label": "Mission tests",
+        "href": "tools/lifed/test_mission.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The demo video in the README shows a spoken string of moves recorded 2026-10-17; walking a spoken route is listed as still being tested; nothing was run on a robot in this session.",
+    "for_buck": "This is rung 6 of Buck's skill ladder, 'walks a short spoken route', and the repo itself says it is not finished.",
+    "related": [
+      "lifed",
+      "robotd",
+      "duckweb"
+    ]
+  },
+  {
+    "id": "voiced",
+    "title": "voiced, the hearing service",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "voiced listens all the time with no wake word. It cuts speech out of the microphone stream, transcribes it offline and sends the text to lifed, along with the direction it came from.",
+    "details": [
+      "Pipeline: noise reduction, voice activity detection (silero VAD), then the SenseVoice-Small speech recogniser running on the Orange Pi's CPU through sherpa-onnx. No network is needed.",
+      "The duck's name in a sentence counts as a call: it turns and answers, and a conversation opens in which later sentences do not need the name.",
+      "It also matches the persona's name_aliases, the wrong spellings the recogniser produces for the name.",
+      "Two microphones give the direction of a voice, so the duck can turn towards whoever spoke.",
+      "Transcripts that look like noise are dropped before lifed sees them; see the entry on recognition limits.",
+      "It runs as the user service voiced-dev and logs to ~/robot/recs/voiced-service.log. Every ten minutes it logs how many utterances were quiet, noise or heard.",
+      "The README lists a wake word, noisy rooms and two-microphone beamforming as planned."
+    ],
+    "use": [
+      {
+        "do": "See what it heard when you said the name",
+        "cmd": "tail -n 30 ~/robot/recs/voiced-service.log",
+        "where": "robot"
+      },
+      {
+        "do": "Transcribe one 16 kHz recording and exit",
+        "cmd": "~/voiced/.venv/bin/python hearing.py --wav test.wav",
+        "where": "robot"
+      },
+      {
+        "do": "Restart it after changing the persona",
+        "cmd": "systemctl --user restart voiced-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Hearing service source",
+        "href": "tools/voiced/hearing.py"
+      },
+      {
+        "label": "Sound direction from two microphones",
+        "href": "tools/voiced/doa.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README dates offline recognition to 2026-10-15 and sound direction to 2026-10-18; nothing was run on a robot in this session.",
+    "for_buck": "Rung 3 of Buck's ladder, 'answers to his name', depends entirely on this service recognising his call-name.",
+    "related": [
+      "speech-recognition-limits",
+      "lifed",
+      "persona-file",
+      "sensors-audio"
+    ]
+  },
+  {
+    "id": "visiond",
+    "title": "visiond, the camera service",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "visiond runs the camera. It reads Wi-Fi QR codes to join a network, notices faces and movement so the duck can look at them, and takes the photo for 'what is this?'.",
+    "details": [
+      "Wi-Fi by QR code: when lifed hears the connect command, visiond scans for a Wi-Fi share code and joins that network through NetworkManager. The password is never logged or sent anywhere.",
+      "A network joined this way is saved at a lower priority than the home network, so at home the duck goes back home.",
+      "Faces are found with the YuNet detector (OpenCV, MIT licence) and movement with a simple motion detector. Both are reported to lifed as angles so the head can turn.",
+      "'What is this?' needs the online brain: the photo is sent to a multimodal model, which answers.",
+      "It listens on /tmp/visiond.sock and runs as the user service visiond-dev. While it runs it holds the camera.",
+      "The README lists noticing faces and motion as being tested on the robot, and object detection on the neural processor as planned."
+    ],
+    "use": [
+      {
+        "do": "Join Wi-Fi: say 「豆豆，扫码」 (Doudou, scan the code) and hold the phone's Wi-Fi share QR code 20 to 30 cm from the camera",
+        "where": "robot"
+      },
+      {
+        "do": "Run one QR scan from the command line without joining",
+        "cmd": "python3 visiond.py --scan 30 --no-join",
+        "where": "robot"
+      },
+      {
+        "do": "Take a photo of what the camera sees from the phone page",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      },
+      {
+        "do": "Stop it to free the camera for a workbench test",
+        "cmd": "systemctl --user stop visiond-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Camera service source",
+        "href": "tools/visiond/visiond.py"
+      },
+      {
+        "label": "Face detector model notes",
+        "href": "tools/visiond/models/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README dates Wi-Fi by QR code to 2026-10-17 and marks face and motion attention as being tested; nothing was run on a robot in this session.",
+    "for_buck": "This is rung 5, 'looks at a thing and reacts', which is the core of a product video where Buck inspects an item.",
+    "related": [
+      "lifed",
+      "sensors-audio",
+      "duckbrain",
+      "duckweb",
+      "image-first-boot"
+    ]
+  },
+  {
+    "id": "tofd",
+    "title": "tofd, the distance sensor service",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "tofd owns the 8x8 distance sensor in the face and publishes its frames. It reports how far away things are and when someone comes close.",
+    "details": [
+      "It is its own program so that a sensor fault cannot take down motor control. Starting the sensor uploads about 90 KB of firmware over I2C, which takes seconds.",
+      "Frames are a stream: nothing is stored, and a subscriber that stops reading is dropped.",
+      "On the dev image it runs as tofd-dev on /dev/i2c-2 with its socket at /tmp/tofd.sock.",
+      "Workbench pass mark: at least 10 Hz with at least 32 of the 64 zones valid. Zero frames usually means the plug is not seated.",
+      "A robot with no sensor fitted still runs it; it just says so in one log line.",
+      "robotd can turn the sensor into a 'theremin': the distance of a hand in front of the beak becomes a pitch."
+    ],
+    "use": [
+      {
+        "do": "Test the sensor in the workbench's whole-robot test tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      },
+      {
+        "do": "Serve fake frames on a computer with no sensor",
+        "cmd": "cargo run -p tof --bin tofd -- --fake",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "tofd source",
+        "href": "tof"
+      },
+      {
+        "label": "Its service unit on the dev image",
+        "href": "deploy/opi-dev/tofd-dev.service"
+      }
+    ],
+    "status": "exists",
+    "tested": "CONTRIBUTING says tofd builds and serves fake frames off the board; nothing was run on a robot in this session. The exact fake-mode command line was not run here; check its --help.",
+    "for_buck": "It is what will stop Buck walking into the product he is supposed to be reviewing.",
+    "related": [
+      "sensors-audio",
+      "lifed",
+      "missions",
+      "ipc-sockets"
+    ]
+  },
+  {
+    "id": "padd-gamepad",
+    "title": "padd and the gamepad",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "padd reads an Xbox-style Bluetooth gamepad and turns sticks and buttons into commands for robotd. The gamepad outranks the life layer, so it is how a person drives the duck by hand.",
+    "details": [
+      "Daily buttons (tutorial): Start toggles walking control and may power the joints and stand the robot, so hold the robot first. Left stick walks (up to 0.2 m/s), right stick turns. Hold Select for 2 seconds to shut down.",
+      "Do not use: holding D-pad up for 3 seconds switches to roll mode.",
+      "More mappings from the source: Y head mode, B body-pose mode, A ground pick, LB and RB kicks, D-pad down sit or stand, the triggers open the mouth and quack.",
+      "The sticks only send while held. A pad lying on the table sends nothing, and robotd stops the robot 0.5 s after the last movement command.",
+      "Pairing: put the pad in Xbox mode with its light flashing fast, then click 'pair a new gamepad' in the workbench overview, or pair by hand with bluetoothctl using 'transport bredr'. After that, press Home to reconnect at each boot.",
+      "Images r3 and newer try to pair during the first 90 seconds of the first boot. The tutorial says automatic pairing and reconnect after reboot still need checking on a real robot.",
+      "Scripted walking trials need padd stopped.",
+      "The r9 preview image adds a beak pick-up on the A button, HL-2915 only."
+    ],
+    "use": [
+      {
+        "do": "Pair a new gamepad from the workbench overview tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      },
+      {
+        "do": "Pair by hand",
+        "cmd": "bluetoothctl",
+        "where": "robot"
+      },
+      {
+        "do": "Hold the robot, press Start, set it on flat non-slip ground, then push the left stick gently",
+        "where": "robot"
+      },
+      {
+        "do": "Stop padd before a scripted trial",
+        "cmd": "systemctl --user stop padd-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "padd source with the full button mapping",
+        "href": "padd/src/main.rs"
+      },
+      {
+        "label": "Beginner tutorial: pairing and buttons (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "Pairing a gamepad (Microduck's guide)",
+        "href": "docs/robot/pair-a-gamepad.md"
+      },
+      {
+        "label": "Pairing service for the Orange Pi image",
+        "href": "deploy/opi-image/duck-gamepad-pair.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README dates the Bluetooth gamepad to 2026-10-13; nothing was run on a robot in this session.",
+    "for_buck": "The gamepad is how you walk Buck onto his mark for a shot, and Select held for 2 seconds is the clean way to end the day.",
+    "related": [
+      "robotd",
+      "lifed",
+      "bringup-workbench",
+      "battery-charging"
+    ]
+  },
+  {
+    "id": "duckweb",
+    "title": "duckweb, the phone page",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "duckweb is a web page the robot serves on port 8088 of the local network. It shows what the duck heard, what it said and what that meant, plus battery and state, and lets you type to it.",
+    "details": [
+      "Open http://<robot-ip>:8088/ on a phone or computer on the same Wi-Fi. Android phones mostly do not resolve .local names, so use the IP. If the browser switches to HTTPS, change it back to http://.",
+      "It only asks lifed and visiond over their sockets and never talks to robotd.",
+      "Endpoints in the repository's source: GET /api/state (life state, vision state, network); POST /api/say with {text} (up to 100 characters, treated as said with the duck's name); POST /api/scan (start a Wi-Fi QR scan); POST /api/volume with {value} from 20 to 100; POST /api/missions with {mode} dry or real; POST /api/photo and GET /api/photo.jpg.",
+      "Each reply in the conversation carries a meaning line, the brain's plain translation of the duck-speak.",
+      "The page shows the persona's name.",
+      "On the r8 image the page also has a 'model and voice' panel for API keys. The code for that panel is not in tools/duckweb/duckweb.py in this checkout; the shared settings helper is deploy/opi-image/ai_settings.py.",
+      "It uses only the Python standard library and runs as the user service duckweb-dev."
+    ],
+    "use": [
+      {
+        "do": "Open the page",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      },
+      {
+        "do": "Read the state as JSON",
+        "cmd": "curl http://<robot-ip>:8088/api/state",
+        "where": "computer"
+      },
+      {
+        "do": "Type a line to the duck from a script",
+        "cmd": "curl -X POST http://<robot-ip>:8088/api/say -H \"Content-Type: application/json\" -d \"{\\\"text\\\": \\\"你好\\\"}\"",
+        "where": "computer"
+      },
+      {
+        "do": "Restart it after changing the persona",
+        "cmd": "systemctl --user restart duckweb-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Phone page source",
+        "href": "tools/duckweb/duckweb.py"
+      },
+      {
+        "label": "Example script that reads the battery from the page",
+        "href": "tools/duckweb/examples/battery_check.py"
+      },
+      {
+        "label": "Getting-started guide: opening the page (Chinese)",
+        "href": "docs/robot/GETTING-STARTED-CN.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The source dates the page to 2026-10-17; the curl lines above are written from the source and were not run; nothing was run on a robot in this session.",
+    "for_buck": "This page already shows a translation beside every quack, which is the caption source for Buck's videos once a language model is configured.",
+    "related": [
+      "lifed",
+      "duckweb-say-route",
+      "model-voice-settings",
+      "duckbrain",
+      "battery-charging"
+    ]
+  },
+  {
+    "id": "duckbrain",
+    "title": "duckbrain, the online brain",
+    "area": "robot-software",
+    "kind": "service",
+    "summary": "duckbrain is an optional server that turns what you said into the duck's 'expression': an emotion, a few words of duck-speak, a call, a head gesture, a small body move and a plain-language meaning.",
+    "details": [
+      "POST /express takes {text, context, session} and returns emotion, say, pinyin, pre, gesture, body, action, meaning and end.",
+      "emotion is one of seven Chinese tags: 开心 happy, 好奇 curious, 撒娇 coy, 害羞 shy, 困 sleepy, 难过 sad, 惊讶 surprised.",
+      "say is the duck-speak text. The prompt asks for at most eight characters and the server cuts it at twelve. It is converted to pinyin with tone numbers by pypinyin, and that pinyin is what the robot voices.",
+      "pre is a call before speaking (greet, inquire, coo, chirp, peck, none). gesture is a head move (nod, shake, tilt, look_up, droop, nuzzle, none). body is bounce, lean_in, shrink or none. action is none, sit, stand, rest, sleep or wake, used only when explicitly asked.",
+      "meaning is one natural sentence in the first person, the translation shown to the owner; the server cuts it at 60 characters (90 for a picture).",
+      "Nothing checks say or meaning against a word list. say is whatever the model wrote and meaning is the model's own sentence. Keeping Buck inside Quackish, with a caption looked up in his word file and not written by the model, is work still to do here.",
+      "end is true when the model hears a farewell, and lifed then closes the conversation.",
+      "The persona's character, speaking style, examples and express_style go straight into the prompt.",
+      "As written, it expects an OpenAI-compatible model server next to it and listens on 127.0.0.1:8210; the robot reaches it through an frp tunnel. Other endpoints: /chat, /talk (spoken voice, off by default), /judge and /health."
+    ],
+    "use": [
+      {
+        "do": "Check that it is up",
+        "cmd": "curl http://127.0.0.1:8210/health",
+        "where": "computer"
+      },
+      {
+        "do": "Point it at a model server",
+        "cmd": "DUCKBRAIN_LLM=http://127.0.0.1:8203/v1/chat/completions",
+        "where": "computer"
+      },
+      {
+        "do": "Read the prompt to see exactly how the persona is used",
+        "cmd": "tools/duckbrain/server.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Brain server source",
+        "href": "tools/duckbrain/server.py"
+      },
+      {
+        "label": "Typed judgments helper",
+        "href": "tools/duckbrain/judge.py"
+      },
+      {
+        "label": "Tunnel and brain deployment files",
+        "href": "deploy/duckbrain"
+      }
+    ],
+    "status": "exists",
+    "tested": "The source records answers in 0.6 to 1.0 s through the tunnel on 2026-10-16; the curl line was not run; nothing was run on a robot in this session.",
+    "for_buck": "This is where Buck would learn Quackish: his word list goes into the persona, and the eight-character limit on say is the length limit on anything he says.",
+    "related": [
+      "lifed",
+      "persona-file",
+      "duck-speak",
+      "model-voice-settings",
+      "duckweb"
+    ]
+  },
+  {
+    "id": "model-voice-settings",
+    "title": "Language model and voice settings (r8 image)",
+    "area": "robot-software",
+    "kind": "concept",
+    "summary": "On the r8 system image you choose the language model and the speaking voice from the robot's phone page, and switch between a human voice and duck-speak. You supply your own API key.",
+    "details": [
+      "Open http://<robot-ip>:8088/ and expand the panel 「大模型与声音」 (model and voice).",
+      "Model providers offered: Zhipu GLM (default GLM-4.6V-Flash), Alibaba Qwen, Volcano Ark, DeepSeek, OpenRouter, or any compatible endpoint.",
+      "Voice providers offered: Microsoft Edge TTS (default voice Xiaoxiao), Zhipu GLM-TTS, SiliconFlow, or a compatible endpoint.",
+      "Switch the voice on the page, or say 「豆豆，切换到人声」 (Doudou, switch to human voice) or 「豆豆，切换到鸭语」 (Doudou, switch to duck-speak). The human voice streams as it is generated and moves the beak.",
+      "Keys are saved on the robot per provider and endpoint, and restored when you switch back. The public image ships with no key.",
+      "Being on Wi-Fi and being authenticated with the model are separate. An HTTP 401 means the provider or key is wrong; a 429 means the provider's rate or usage limit.",
+      "The provider presets live in deploy/opi-image/ai_settings.py. The page code for the panel is part of the image, not of tools/duckweb in this checkout.",
+      "The image notes say r8 passed file-system, default-configuration and key-switching checks, while whole-card boot and movement on both models were still to be verified on a robot."
+    ],
+    "use": [
+      {
+        "do": "Open the settings panel and save your API key",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      },
+      {
+        "do": "Ask the duck one question to confirm the model answers",
+        "where": "robot"
+      },
+      {
+        "do": "Switch to duck-speak by voice: 「豆豆，切换到鸭语」",
+        "where": "robot"
+      },
+      {
+        "do": "Read the provider presets",
+        "cmd": "deploy/opi-image/ai_settings.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "r8 image notes (Chinese)",
+        "href": "deploy/opi-image/README-CN.md"
+      },
+      {
+        "label": "Provider presets and saved-key handling",
+        "href": "deploy/opi-image/ai_settings.py"
+      },
+      {
+        "label": "Beginner tutorial: model and voice section (Chinese)",
+        "href": "site/content/tutorial.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The image notes say key switching was regression-checked and on-robot verification was still pending; nothing was run on a robot in this session.",
+    "for_buck": "Buck has to be set to duck-speak, not the human voice, and his mind is whichever model you configure here.",
+    "related": [
+      "duckweb",
+      "duckbrain",
+      "duck-speak",
+      "image-first-boot"
+    ]
+  },
+  {
+    "id": "ipc-sockets",
+    "title": "How the services talk: JSON-RPC over sockets",
+    "area": "robot-software",
+    "kind": "concept",
+    "summary": "Every service exposes a local Unix socket and speaks JSON-RPC 2.0, one JSON object per line. Any program on the robot can ask robotd or lifed for something the same way the built-in services do.",
+    "details": [
+      "The wire contract is the Rust crate duck-ipc-proto, which lists every method name with its documentation.",
+      "On the dev image the sockets are /tmp/robotd.sock, /tmp/lifed.sock, /tmp/visiond.sock, /tmp/tofd.sock and the gamepad tap at /tmp/padd/tap.sock. The crate's defaults for a release install are under /run, for example /run/robotd.sock.",
+      "Useful robotd methods: robot.health, robot.subscribe (a stream of robot.state frames), robot.head, robot.look, robot.sound, robot.speak, robot.rest, robot.move, robot.relax.",
+      "robot.speak takes {pinyin, mood} and answers {accepted, reason, duration_s}. An empty pinyin hushes whatever is being said.",
+      "robot.sound takes {tag}. The duck-mcp server offers the tags chirp, greet, inquire, coo, alarm and peck.",
+      "lifed methods: life.state and life.event. An event has a type such as say, command, touch, call, person, sound, volume or missions_mode.",
+      "A request has an id and gets an answer; a notification has no id and gets none. Head poses are streamed as notifications at 25 Hz.",
+      "There is no authentication on the dev sockets: anything running as the robot's user can send commands."
+    ],
+    "use": [
+      {
+        "do": "Make the duck say a duck-speak line directly",
+        "cmd": "printf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"robot.speak\",\"params\":{\"pinyin\":\"hao3 ya5 !\",\"mood\":\"happy\"}}' | nc -U /tmp/robotd.sock",
+        "where": "robot"
+      },
+      {
+        "do": "Ask lifed for its state",
+        "cmd": "python3 ~/lifed/lifectl.py state",
+        "where": "robot"
+      },
+      {
+        "do": "Look up a method's exact meaning",
+        "cmd": "duck-ipc-proto/src/lib.rs",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The wire contract with every method documented",
+        "href": "duck-ipc-proto/src/lib.rs"
+      },
+      {
+        "label": "A small Python client used by the robot tests",
+        "href": "tools/robot-tests/rpc.py"
+      },
+      {
+        "label": "Dev service units showing the socket paths",
+        "href": "deploy/opi-dev"
+      }
+    ],
+    "status": "exists",
+    "tested": "The method names and socket paths are read from the source; the nc line was not run and assumes nc with -U is installed; nothing was run on a robot in this session.",
+    "for_buck": "robot.speak is the one call that turns a line of Quackish text into Buck's voice, and its text is what gets captioned.",
+    "related": [
+      "robotd",
+      "lifed",
+      "duck-speak",
+      "duck-mcp",
+      "tofd"
+    ]
+  },
+  {
+    "id": "duck-services",
+    "title": "duck-services and duck-model commands",
+    "area": "robot-software",
+    "kind": "tool",
+    "summary": "Two helper commands on the system image. duck-services turns the whole set of robot services on or off; duck-model tells the software which servo model the robot has.",
+    "details": [
+      "A fresh card starts with the services off. They are turned on only after calibration, and then start at every boot.",
+      "duck-services on enables servo control, gamepad, life layer, voice, vision, distance sensor and phone page. duck-services off returns to the calibration state; lay the robot down first.",
+      "duck-services status shows whether the seven services are running and whether the walking policy is configured.",
+      "The workbench's overview tab has an 'enable whole-robot services' button that does the same and adds the walking policy for the current model.",
+      "duck-model with no argument prints the current model. duck-model hd1910 backs up the configuration, then switches current units, battery (2S, 8.4 V maximum), walking policy and joint directions to the HD-1910.",
+      "These commands are part of the image. Their source is not in this checkout; the workbench agent only looks for duck-services on the robot.",
+      "Individual services are ordinary systemd user units with a -dev suffix: robotd-dev, lifed-dev, voiced-dev, visiond-dev, tofd-dev, padd-dev, duckweb-dev."
+    ],
+    "use": [
+      {
+        "do": "Check what is running",
+        "cmd": "duck-services status",
+        "where": "robot"
+      },
+      {
+        "do": "Turn everything on after calibration (hold the robot)",
+        "cmd": "duck-services on",
+        "where": "robot"
+      },
+      {
+        "do": "Go back to the calibration state (lay the robot down first)",
+        "cmd": "duck-services off",
+        "where": "robot"
+      },
+      {
+        "do": "Show or switch the servo model",
+        "cmd": "duck-model",
+        "where": "robot"
+      },
+      {
+        "do": "Restart three services after a persona change",
+        "cmd": "systemctl --user restart lifed-dev voiced-dev duckweb-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Beginner tutorial: enabling services and the command appendix (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "Service unit files for the dev image",
+        "href": "deploy/opi-dev"
+      },
+      {
+        "label": "Workbench agent, which calls duck-services",
+        "href": "tools/bringup/agent.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "Documented in the tutorial for the released images; nothing was run on a robot in this session.",
+    "for_buck": "duck-services on is the moment a calibrated robot becomes a duck that listens and answers.",
+    "related": [
+      "robotd",
+      "lifed",
+      "calibration",
+      "image-first-boot",
+      "bringup-workbench"
+    ]
+  },
+  {
+    "id": "duck-speak",
+    "title": "Duck-speak, the quacking voice",
+    "area": "voice-language",
+    "kind": "concept",
+    "summary": "Duck-speak is how the robot talks: every syllable of a sentence becomes one quack in the robot's own voice. Only the pitch shape, the vowel and whether the syllable starts hard survive, plus the punctuation and a mood.",
+    "details": [
+      "Input is pinyin with tone numbers, for example 'kai1 xin1 ya5 !'. Tones 1 to 4 become a level, rising, dipping or falling pitch; 0 or 5 is a neutral tone, said shorter.",
+      "The vowel opens the beak and colours the sound. There are six classes: ah, oh, eh, ee, oo and a closed hum.",
+      "A syllable starting with b, p, d, t, g or k gets a sharper attack, the 'k' in a quack. All other consonants are lost, so two syllables that differ only by consonant sound the same.",
+      "Punctuation is sound: a comma is a 0.16 s breath, a full stop 0.32 s, a question mark lifts the last syllable, an exclamation mark makes it higher and louder.",
+      "Eight moods set register, tempo, tone swing, loudness and drawl: neutral, happy, curious, coy, shy, sleepy, sad, surprised. The Chinese emotion tags are accepted too.",
+      "Three or more of the same laughing syllable in a row (ha, he, hei, hi, xi, ga, gua) are not read out but laughed: a string of short bursts tumbling down in pitch.",
+      "The same code runs in two places: the 'sounds speak' command line on any computer with Rust, and robotd's robot.speak on the robot.",
+      "Command-line flags: the pinyin as the first argument, then --mood, --out (write a wav instead of playing), --mouth (write the beak opening per 20 ms), --seed, --variant and --device. Off the robot you need --seed, because the voice is otherwise derived from the robot's chip."
+    ],
+    "use": [
+      {
+        "do": "Render a line to a sound file on a computer (needs the Rust toolchain)",
+        "cmd": "cargo run -p sounds -- speak \"hao3 ya5 !\" --mood happy --seed 1 --out line.wav",
+        "where": "computer"
+      },
+      {
+        "do": "List the flags before the first run",
+        "cmd": "cargo run -p sounds -- speak --help",
+        "where": "computer"
+      },
+      {
+        "do": "Say a line on the robot through robotd",
+        "cmd": "printf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"robot.speak\",\"params\":{\"pinyin\":\"hao3 ya5 !\",\"mood\":\"happy\"}}' | nc -U /tmp/robotd.sock",
+        "where": "robot"
+      },
+      {
+        "do": "Read the rules at the top of the source",
+        "cmd": "sounds/src/speak.rs",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Duck-speak synthesiser source, with the rules in its header",
+        "href": "sounds/src/speak.rs"
+      },
+      {
+        "label": "The sounds command line",
+        "href": "sounds/src/main.rs"
+      },
+      {
+        "label": "robot.speak in the wire contract",
+        "href": "duck-ipc-proto/src/lib.rs"
+      }
+    ],
+    "status": "exists",
+    "tested": "The source has unit tests for the laugh rule and the README dates duck-speak replies to 2026-10-15; cargo is not installed on this computer, so no command here was run, and nothing was run on a robot.",
+    "for_buck": "Quackish is designed on exactly the three things this voice keeps, so every Quackish word is a distinct sound the robot can already make.",
+    "related": [
+      "voice-bank",
+      "robotd",
+      "ipc-sockets",
+      "duckbrain",
+      "model-voice-settings"
+    ]
+  },
+  {
+    "id": "voice-bank",
+    "title": "The sound bank and each robot's own voice",
+    "area": "voice-language",
+    "kind": "tool",
+    "summary": "Every robot has its own voice, grown from a number (a seed) derived from its chip's serial number. The 'sounds' program renders a bank of ready-made quacks from that seed and can audition any voice on a computer.",
+    "details": [
+      "The seed is the SoC serial number hashed to a 32-bit number, so it survives reflashing. /etc/machine-id is the fallback.",
+      "On first boot the image names the robot duck-XXXX from the chip serial and generates its calls. The log is /var/lib/duck/firstboot.log.",
+      "The bank is a folder of wav files per sound tag, by default /var/lib/robot/sounds, with a marker recording the seed and bank version. 'ensure-bank' renders it only if missing or out of date.",
+      "Sound tags played through robot.sound include chirp, greet, inquire, coo, alarm and peck.",
+      "Subcommands: show (print the personality behind a seed), render and render-all (write wavs), play, theremin, speak, chorale, ensure-bank.",
+      "Pass --seed on a computer; without it the program looks for a hardware id and fails on an ordinary PC.",
+      "robotd refuses robot.speak with the reason 'this robot has no voice to speak in' when there is no seed, and refuses robot.sound when audio is disabled or no bank is rendered."
+    ],
+    "use": [
+      {
+        "do": "Print the voice traits behind a seed",
+        "cmd": "cargo run -p sounds -- show --seed 1",
+        "where": "computer"
+      },
+      {
+        "do": "Render one sound to a file",
+        "cmd": "cargo run -p sounds -- render greet greet.wav --seed 1",
+        "where": "computer"
+      },
+      {
+        "do": "Check that first boot generated the name and the calls",
+        "cmd": "cat /var/lib/duck/firstboot.log",
+        "where": "robot"
+      },
+      {
+        "do": "Play a sound from the bank through robotd",
+        "cmd": "printf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"robot.sound\",\"params\":{\"tag\":\"greet\"}}' | nc -U /tmp/robotd.sock",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "The sounds command line and its subcommands",
+        "href": "sounds/src/main.rs"
+      },
+      {
+        "label": "Seed derivation and the bank",
+        "href": "sounds/src/lib.rs"
+      },
+      {
+        "label": "How a seed becomes a voice",
+        "href": "sounds/src/personality.rs"
+      }
+    ],
+    "status": "exists",
+    "tested": "Read from the source; cargo is not installed on this computer, so the commands were not run, and nothing was run on a robot.",
+    "for_buck": "Buck's real voice depends on which robot he is built on, so pick one --seed for computer rehearsals and say on screen that it is a rehearsal voice.",
+    "related": [
+      "duck-speak",
+      "robotd",
+      "image-first-boot"
+    ]
+  },
+  {
+    "id": "speech-recognition-limits",
+    "title": "What the robot can and cannot hear",
+    "area": "voice-language",
+    "kind": "concept",
+    "summary": "The robot's hearing is tuned for Mandarin. It needs a Chinese name to answer to, and it throws away short transcripts that contain no Chinese characters as noise.",
+    "details": [
+      "The recogniser is SenseVoice-Small, run offline. The name it listens for is the persona's name, plus the persona's list of mis-hearings.",
+      "The noise filter is noise_text in tools/voiced/hearing.py. A transcript is dropped when, after removing punctuation, it is empty, is a filler word, or has no Chinese character and is eight characters or fewer.",
+      "Filler words that are dropped include 嗯, 啊, 哦 and English ones such as ok, okay, yeah, yes, no, hmm, um, the, so.",
+      "A small keep-list survives the filter: 88, 886, bye, byebye, hello and hi.",
+      "A transcript containing the duck's name is never dropped as noise.",
+      "Consequence: a short English sentence said to the robot is likely to be discarded unless it contains the Chinese name. Longer English may get through but the recogniser is not tuned for it.",
+      "To teach it a name: leave name_aliases empty, call the name a few times, read the voiced log to see what it wrote, then add those whole words. The tutorial says not to add single characters.",
+      "Text typed on the phone page skips hearing altogether and is treated as addressed to the duck."
+    ],
+    "use": [
+      {
+        "do": "See what the recogniser wrote when you called the name",
+        "cmd": "tail -n 30 ~/robot/recs/voiced-service.log",
+        "where": "robot"
+      },
+      {
+        "do": "Read the exact filter rule",
+        "cmd": "tools/voiced/hearing.py",
+        "where": "computer"
+      },
+      {
+        "do": "Type instead of speaking when recognition is the problem",
+        "cmd": "http://<robot-ip>:8088/",
+        "where": "phone"
+      }
+    ],
+    "links": [
+      {
+        "label": "Hearing service source: noise_text and the keep-list",
+        "href": "tools/voiced/hearing.py"
+      },
+      {
+        "label": "Beginner tutorial: naming the duck (Chinese)",
+        "href": "site/content/tutorial.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The rule is read from the source at tools/voiced/hearing.py, function noise_text; nothing was run on a robot in this session.",
+    "for_buck": "This is why Buck needs the Chinese call-name 巴克 on the robot, and why typed questions are the reliable route for an English-speaking audience.",
+    "related": [
+      "voiced",
+      "persona-file",
+      "duckweb-say-route"
+    ]
+  },
+  {
+    "id": "persona-file",
+    "title": "The persona file: who the duck is",
+    "area": "character",
+    "kind": "data",
+    "summary": "One JSON file holds the duck's name, character, speaking style and two behaviour dials. The code is the same for every duck; swapping this file gives you a different duck.",
+    "details": [
+      "Lookup order: the file named by the DUCK_PERSONA environment variable, then ~/.config/duck/persona.json, then the example beside the loader. Your file is laid over the example, so you write only what differs.",
+      "Fields: name, name_pinyin, name_aliases, description (third person), character (first person, opens the brain's prompt), chat_character, say_style, say_examples, express_style, lively and talkative (0 to 1), tts_instruct, tts_voice_prompt, tts_level.",
+      "An unknown key is an error, not a silent fallback. Keys starting with an underscore are ignored, which is how you add notes.",
+      "A text field may be a list of strings; they are joined with nothing between them, so write \\n where a line should break.",
+      "Who reads it: voiced (the name and its mis-hearings), lifed (name, lively, talkative, the offline brain's line that says its name), duckweb (the name on the page), duckbrain (who you are, how you talk).",
+      "The shipped example is a duck called 豆豆 (Doudou) with name_pinyin 'dou4 dou5', gentle and curious, lively 0.5 and talkative 0.5.",
+      "Known bug in the loader: every list value is joined into one string before name_aliases is turned into a tuple, so the aliases end up as single characters. With the example file the robot would treat any one of those characters as its name. Until it is fixed, leave name_aliases empty.",
+      "Deploy the persona folder before updating the services: the newer duckbrain and lifed do not start without a persona directory beside them."
+    ],
+    "use": [
+      {
+        "do": "Create the folders on the robot",
+        "cmd": "ssh <robot> 'mkdir -p ~/persona ~/.config/duck'",
+        "where": "computer"
+      },
+      {
+        "do": "Copy the loader and example, then your own persona",
+        "cmd": "scp tools/persona/persona.py tools/persona/example.json <robot>:persona/ && scp my-duck.json <robot>:.config/duck/persona.json",
+        "where": "computer"
+      },
+      {
+        "do": "Restart the three services so it takes effect",
+        "cmd": "systemctl --user restart lifed-dev voiced-dev duckweb-dev",
+        "where": "robot"
+      },
+      {
+        "do": "Confirm which persona lifed loaded (it logs 'persona: <name> (<file>)')",
+        "cmd": "tail -n 30 ~/robot/recs/lifed-service.log",
+        "where": "robot"
+      },
+      {
+        "do": "Run the loader's tests on a computer",
+        "cmd": "python tools/persona/test_persona.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Persona notes (Chinese)",
+        "href": "tools/persona/README.md"
+      },
+      {
+        "label": "Loader, with the field descriptions",
+        "href": "tools/persona/persona.py"
+      },
+      {
+        "label": "Example persona",
+        "href": "tools/persona/example.json"
+      },
+      {
+        "label": "Loader tests",
+        "href": "tools/persona/test_persona.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The alias bug was found by reading the loader and by loading a generated persona earlier in this project; the deploy steps are from the persona notes and were not run on a robot.",
+    "for_buck": "This file is Buck: his name, his earnest character and the Quackish word list the language model must keep to all go here.",
+    "related": [
+      "duckbrain",
+      "voiced",
+      "lifed",
+      "speech-recognition-limits",
+      "duckweb"
+    ]
+  },
+  {
+    "id": "duck-mcp",
+    "title": "duck-mcp, the duck's body as tools for an AI assistant",
+    "area": "assistants",
+    "kind": "tool",
+    "summary": "duck-mcp is a small server that offers the robot's body to an AI assistant as tools, using the Model Context Protocol. The assistant asks; robotd keeps every safety rule.",
+    "details": [
+      "Tools in the source: status, look(yaw_deg, pitch_deg), nod(times), shake_head(times), tilt_head(direction), play_sound(tag), rest(deep), wake, phrasebook and say(ids, mood).",
+      "Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. They need buck/quackish.json copied beside the server. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.",
+      "Deliberately absent: nothing turns the motors on or off, starts a policy or walks. A person does those.",
+      "Head gestures are allowed only while the robot stands under its own balance, or while it is resting seated. They are refused when it has fallen, when a servo is at 67 C or more, or when the battery is under 10.8 V. Each refusal says why in plain words the assistant can repeat.",
+      "look is limited to 70 degrees left or right and 35 degrees up or down. nod and shake_head take 1 to 4 repeats. play_sound accepts chirp, greet, inquire, coo, alarm and peck.",
+      "status also reports energy from 0 to 1 and activity_left_s, the seconds of standing or walking left before the robot must rest.",
+      "It runs on the robot and is started by the client over ssh, using standard input and output. Install needs mcp 1.10.1 and pydantic below 2.12; the wheels are downloaded on a PC because the robot's downloads from the package host are very slow.",
+      "The README says a .mcp.json at the repository root starts it for Claude Code. That file is not in this checkout."
+    ],
+    "use": [
+      {
+        "do": "Download the wheels on a PC",
+        "cmd": "pip download --dest wheels --platform manylinux2014_aarch64 --platform manylinux_2_17_aarch64 --platform manylinux_2_28_aarch64 --platform any --python-version 3.13 --implementation cp --only-binary=:all: \"mcp==1.10.1\" \"pydantic>=2.11,<2.12\"",
+        "where": "computer"
+      },
+      {
+        "do": "Copy the wheels and the server to the robot",
+        "cmd": "scp -r wheels tools/duck-mcp/server.py buck/quackish.json orangepi@<robot-ip>:duck-mcp/",
+        "where": "computer"
+      },
+      {
+        "do": "Install into a virtual environment on the robot",
+        "cmd": "ssh orangepi@<robot-ip> 'cd ~/duck-mcp && python3 -m venv .venv && .venv/bin/pip install --no-index --find-links wheels \"mcp==1.10.1\" \"pydantic>=2.11,<2.12\"'",
+        "where": "computer"
+      },
+      {
+        "do": "The command an assistant's MCP client runs to start it",
+        "cmd": "ssh orangepi@<robot-ip> \"~/duck-mcp/.venv/bin/python -W ignore ~/duck-mcp/server.py\"",
+        "where": "computer"
+      },
+      {
+        "do": "Have the assistant call status before it promises any movement",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "duck-mcp notes",
+        "href": "tools/duck-mcp/README.md"
+      },
+      {
+        "label": "Server source with every tool and safety gate",
+        "href": "tools/duck-mcp/server.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README dates version 0 to 2026-10-12; the install steps are copied from it and were not run; nothing was run on a robot in this session. The say tool's tests pass on a computer with a stand-in for the robot.",
+    "for_buck": "This is the existing route for Codex and Claude to make Buck nod, tilt and look, and the place where a 'say' tool for Quackish would be added.",
+    "related": [
+      "ipc-sockets",
+      "robotd",
+      "duckweb-say-route",
+      "ai-agent-first-task",
+      "duck-speak"
+    ]
+  },
+  {
+    "id": "ai-agent-first-task",
+    "title": "First task for an AI coding agent",
+    "area": "assistants",
+    "kind": "doc",
+    "summary": "The getting-started guide has a short exercise for an AI coding agent such as Codex or Claude Code: add a progress bar to a battery read-out, tested on your computer with demo data and no robot.",
+    "details": [
+      "The agent opens the repository folder as its working directory and reads tools/duckweb/examples/battery_check.py.",
+      "Running the script with --demo prints the battery as 78% from built-in demo data, so the exercise works with the robot switched off.",
+      "The task: add a ten-segment text progress bar beside the percentage, keep --demo, --url and the 'no battery reading' message, and show the output before and after.",
+      "With a real robot, the same script reads the phone page's /api/state through --url.",
+      "The guide's advice for later exercises: anything that moves servos is checked in simulation first, then on the real robot with a person holding it, keeping the original configuration so it can be restored.",
+      "It also says to hide the Wi-Fi password and API key before sharing logs."
+    ],
+    "use": [
+      {
+        "do": "Run the example with demo data",
+        "cmd": "python tools/duckweb/examples/battery_check.py --demo",
+        "where": "computer"
+      },
+      {
+        "do": "Run it against a real robot",
+        "cmd": "python tools/duckweb/examples/battery_check.py --url http://192.168.1.50:8088",
+        "where": "computer"
+      },
+      {
+        "do": "Copy the ready-made prompt for the agent from the guide's AI section",
+        "cmd": "docs/robot/GETTING-STARTED-CN.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Getting-started guide: the AI agent section (Chinese)",
+        "href": "docs/robot/GETTING-STARTED-CN.md"
+      },
+      {
+        "label": "The example script",
+        "href": "tools/duckweb/examples/battery_check.py"
+      },
+      {
+        "label": "Claude Code quickstart (linked from the guide)",
+        "href": "https://code.claude.com/docs/en/quickstart"
+      }
+    ],
+    "status": "exists",
+    "tested": "The guide states the before and after output for demo mode; the script was not run in this session and nothing was run on a robot.",
+    "for_buck": "It is a ready-made 'One Small Job' episode: Buck's partners improve his battery read-out while he watches.",
+    "related": [
+      "duckweb",
+      "duck-mcp",
+      "doc-tutorial"
+    ]
+  },
+  {
+    "id": "duckweb-say-route",
+    "title": "Typing to the duck from a program",
+    "area": "assistants",
+    "kind": "concept",
+    "summary": "The phone page accepts a typed line at /api/say and shows the duck's reply with its meaning in /api/state. Together they let a program hold a text conversation with the duck, with no microphone involved.",
+    "details": [
+      "POST /api/say with a JSON body {\"text\": \"...\"}. The text is cut at 100 characters and an empty text is refused with reason 'empty'.",
+      "The line goes to lifed as a say event marked addressed and named, so it is handled exactly as if someone had said it with the duck's name.",
+      "The answer to the POST is only {ok: true or false}: whether lifed took the event. It is not the duck's reply.",
+      "To read the reply, poll GET /api/state and look at life.dialog, the last 20 exchanges: each entry has who ('you' or 'duck'), the text, and for the duck a meaning and an emotion.",
+      "A reply with a real meaning needs a language model configured; without one the offline small brain answers from fixed lines.",
+      "There is no login on this page. Anyone on the same network can type to the duck, so keep the robot off shared or public Wi-Fi.",
+      "lifectl say does the same thing from a shell on the robot, without the addressed and named marks."
+    ],
+    "use": [
+      {
+        "do": "Send a line",
+        "cmd": "curl -X POST http://<robot-ip>:8088/api/say -H \"Content-Type: application/json\" -d \"{\\\"text\\\": \\\"你好\\\"}\"",
+        "where": "computer"
+      },
+      {
+        "do": "Read the conversation and state",
+        "cmd": "curl http://<robot-ip>:8088/api/state",
+        "where": "computer"
+      },
+      {
+        "do": "Send words from a shell on the robot instead",
+        "cmd": "python3 ~/lifed/lifectl.py say 你好",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Phone page source: the /api/say handler",
+        "href": "tools/duckweb/duckweb.py"
+      },
+      {
+        "label": "lifectl",
+        "href": "tools/lifed/lifectl.py"
+      },
+      {
+        "label": "Where lifed records the dialogue",
+        "href": "tools/lifed/core.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "Read from the source; the curl lines were not run and nothing was run on a robot in this session.",
+    "for_buck": "It is the second existing route for an assistant: ask Buck a question as text and read back his quack with its meaning.",
+    "related": [
+      "duckweb",
+      "duck-mcp",
+      "lifed",
+      "speech-recognition-limits"
+    ]
+  },
+  {
+    "id": "image-first-boot",
+    "title": "System image r8: flashing, first boot, Wi-Fi and login",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "The robot's software comes as one ready-made system image that you write to a TF card. On first boot the robot names itself, joins Wi-Fi from a QR code and can then be reached over ssh.",
+    "details": [
+      "Download the r8 .7z and its .img.sha256 from GitHub Releases, unpack with 7-Zip, and compare the SHA-256 before flashing. The image is about 9.5 GB and is based on Debian 13.",
+      "Flash with balenaEtcher to a card of 16 GB or more. It takes 10 to 15 minutes. When Windows offers to format the card afterwards, click Cancel.",
+      "One card belongs to one duck: it stores that robot's calibration and name.",
+      "First boot takes 2 to 3 minutes and may restart once. It grows the partition, names the robot duck-XXXX from the chip serial, and generates its calls.",
+      "Wi-Fi on r4 or newer: say 「豆豆，扫码」 (Doudou, scan the code) and hold the phone's Wi-Fi share QR code 20 to 30 cm from the camera. It reads out its IP address digit by digit. Use a 2.4 GHz network.",
+      "Fallback: a mini HDMI screen and USB keyboard (or a USB serial adapter at 115200 baud), log in as orangepi / orangepi and run sudo nmtui.",
+      "Set up key-based ssh from your computer once per computer and robot; the workbench needs it because it cannot ask for a password.",
+      "Everything the robot needs is already in the image. The services stay off until calibration is done."
+    ],
+    "use": [
+      {
+        "do": "Check the download is intact",
+        "cmd": "Get-FileHash .\\DuckBuddy-opizero3w-trixie-*.img -Algorithm SHA256",
+        "where": "computer"
+      },
+      {
+        "do": "Find the robot on the network",
+        "cmd": "ping duck-XXXX.local",
+        "where": "computer"
+      },
+      {
+        "do": "Create an ssh key if you have none",
+        "cmd": "ssh-keygen -t ed25519",
+        "where": "computer"
+      },
+      {
+        "do": "Install your key on the robot (asks for the password once)",
+        "cmd": "Get-Content \"$env:USERPROFILE\\.ssh\\id_ed25519.pub\" | ssh orangepi@duck-XXXX.local 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys'",
+        "where": "computer"
+      },
+      {
+        "do": "Confirm login works without a password",
+        "cmd": "ssh -o BatchMode=yes orangepi@duck-XXXX.local hostname",
+        "where": "computer"
+      },
+      {
+        "do": "After reflashing, clear the old host key if ssh complains",
+        "cmd": "ssh-keygen -R <robot-ip>",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Beginner tutorial: steps 1 to 3 (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "r8 image notes (Chinese)",
+        "href": "deploy/opi-image/README-CN.md"
+      },
+      {
+        "label": "r8 image download",
+        "href": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8"
+      },
+      {
+        "label": "balenaEtcher",
+        "href": "https://etcher.balena.io"
+      }
+    ],
+    "status": "exists",
+    "tested": "The image notes say r8 passed file-system and configuration checks while whole-card boot was still to be verified on a robot; nothing was flashed or run in this session.",
+    "for_buck": "This is the step where a box of parts first gets a name and a voice, before any of Buck's character is loaded.",
+    "related": [
+      "orange-pi",
+      "bringup-workbench",
+      "duck-services",
+      "visiond",
+      "voice-bank",
+      "ext-image-releases",
+      "ext-balena-etcher"
+    ]
+  },
+  {
+    "id": "bringup-workbench",
+    "title": "The bring-up workbench",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "The workbench is a web tool that runs on your computer and directs the robot over ssh. It tests every part of a newly built robot, sets up servos, calibrates joints and flashes the IMU.",
+    "details": [
+      "Tabs: overview (connection, start and stop robotd, pair a gamepad, enable services), whole-robot test, servos, zero calibration, IMU firmware. Each tab has a fold-out illustrated guide in Chinese.",
+      "Whole-robot test, all six must pass: servo bus (all 15 answer, error rate 0.5% or less, no multi-turn readings), IMU (90 to 150 Hz, gyro noise under 1 dps at rest), microphones, speaker (1 kHz tone at least 15 dB above quiet and audible), distance sensor (10 Hz or more, 32 of 64 zones), camera (10 fps or more).",
+      "Servo tab: a wizard that configures new servos one by one over a Feetech USB debug board, a joint-mapping card, single-servo operations, and 'set current position as centre'.",
+      "The red 'release all' button in the header works at any time and makes every joint go limp, so support the robot first.",
+      "Safety built in: servo and bus operations are refused while robotd runs; anything that moves or powers a servo asks you to confirm the robot is supported; a wiggle test cuts torque above 1.5 A or 15 degrees off.",
+      "Nothing is installed on the robot: the helper script is sent over ssh each time. The robot needs python3 and python3-serial; your computer needs pyserial, and mujoco, numpy and Pillow for the calibration tab.",
+      "After writing a joint mapping, close and reopen the workbench before calibrating, or the calibration tab writes old values back.",
+      "Export the test report as JSON when everything passes, to compare against during later repairs."
+    ],
+    "use": [
+      {
+        "do": "Install what it needs on your computer",
+        "cmd": "pip install pyserial mujoco numpy Pillow",
+        "where": "computer"
+      },
+      {
+        "do": "Start it",
+        "cmd": "python tools/bringup/app.py --host orangepi@duck-XXXX.local",
+        "where": "computer"
+      },
+      {
+        "do": "Start it with a Feetech USB debug board as well",
+        "cmd": "python tools/bringup/app.py --host orangepi@192.168.1.50 --com COM11",
+        "where": "computer"
+      },
+      {
+        "do": "Open it",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      },
+      {
+        "do": "Click Refresh on the overview tab and check the header shows duck-XXXX",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Workbench notes: tabs, safety rules, pass criteria (Chinese)",
+        "href": "tools/bringup/README.md"
+      },
+      {
+        "label": "Beginner tutorial: steps 4 and 5 (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "Workbench source",
+        "href": "tools/bringup/app.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README marks the workbench as done; its notes record 'set current position as centre' as bench-tested on the HL-2915 and untested on the HD-1910; nothing was run in this session.",
+    "for_buck": "A robot that passes all six checks here is the minimum for Buck to speak, hear and move on camera.",
+    "related": [
+      "calibration",
+      "imu-firmware",
+      "servos-joints",
+      "sensors-audio",
+      "image-first-boot",
+      "duck-services"
+    ]
+  },
+  {
+    "id": "calibration",
+    "title": "Joint mapping and zero calibration",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "Two one-off steps teach the software about this particular robot: which servo sits on which joint, and where each joint's zero position and positive direction are. They decide whether the robot can stand.",
+    "details": [
+      "Joint mapping takes about 10 minutes. With the robot on its back and robotd stopped, the tool wiggles one servo at a time by 8 degrees and you click the joint that moved, the beak included. Then run the left-right comparison to catch swapped sides.",
+      "Choose 'keep IDs, write configuration': it backs up, then writes joint_ids into ~/robot/duck.toml. Renumbering all the servos also works but rewrites their memory.",
+      "Zero calibration takes 30 to 60 minutes. Restart the workbench first, start robotd, then press 'start calibration', which makes the whole body go limp.",
+      "Directions: for each joint, move the real joint in the direction drawn; the on-screen model must follow and the reading must rise. If not, click 'reverse'. Move left and right pairs together.",
+      "Zero: pose the robot as in the reference picture (legs straight, head level, beak fully closed), click 'set all to zero', then 'write configuration'.",
+      "If a joint's zero reading is close to 0 or 4095, stop robotd and use 'set current position as centre' on that servo, then redo that joint.",
+      "Fine tuning: hold the robot, click 'write and go home', set it down and check flat feet, near-zero trunk tilt, level head, toes forward and symmetry. Nudge joints by 0.5 degrees and repeat.",
+      "The calibration page is tools/joint_align embedded in the workbench; it renders the training model in the same pose as the real robot. It can also run alone, with a --demo mode that needs no robot."
+    ],
+    "use": [
+      {
+        "do": "Open the workbench and use the servo tab's joint-mapping card",
+        "cmd": "python tools/bringup/app.py --host orangepi@duck-XXXX.local",
+        "where": "computer"
+      },
+      {
+        "do": "Look at the calibration page with no robot",
+        "cmd": "python tools/joint_align/server.py --demo",
+        "where": "computer"
+      },
+      {
+        "do": "After calibration, enable all services",
+        "cmd": "duck-services on",
+        "where": "robot"
+      },
+      {
+        "do": "To recalibrate later: lay the robot down, turn services off, then use the workbench",
+        "cmd": "duck-services off",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Beginner tutorial: steps 6 and 7 (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "Calibration tool source and notes (Chinese)",
+        "href": "tools/joint_align/server.py"
+      },
+      {
+        "label": "Example of a calibrated configuration",
+        "href": "deploy/robots/opi-hl2915-rev-a.toml"
+      }
+    ],
+    "status": "exists",
+    "tested": "The tutorial describes this as the required procedure for every new robot; nothing was calibrated or run in this session.",
+    "for_buck": "This hour of patience is what makes Buck stand straight; a badly zeroed duck falls over before he can nod.",
+    "related": [
+      "bringup-workbench",
+      "servos-joints",
+      "robotd",
+      "duck-services",
+      "training"
+    ]
+  },
+  {
+    "id": "imu-firmware",
+    "title": "Flashing the IMU firmware",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "The motion sensor on the PDB board runs a small firmware that makes it answer on the servo bus as device 200. A board that has never been flashed needs this done once with an ST-Link programmer.",
+    "details": [
+      "You only need this when the board is new and unflashed. The sign is that the IMU alone does not answer in the workbench's test while the servos do.",
+      "The ST-Link connects to the PDB's J2 header: 1 SWDIO, 2 SWCLK, 3 GND, 4 3V3. The 3V3 wire can be left off if the board has its own power.",
+      "The workbench's IMU firmware tab builds and flashes it for you, then reads device 200 over the bus to confirm. It needs cargo and probe-rs on your computer.",
+      "What the firmware sends each cycle: gyroscope x, y, z, an orientation from the chip's own sensor fusion, a sample counter and two status flags.",
+      "The robot's configuration must have imu = true under [bus] for robotd to read it.",
+      "The mounting direction is set in the configuration (imu_axes) and should be checked on the robot by tilting it.",
+      "The protocol logic has a test that runs on a computer with no hardware."
+    ],
+    "use": [
+      {
+        "do": "Add the build target once",
+        "cmd": "rustup target add thumbv6m-none-eabi",
+        "where": "computer"
+      },
+      {
+        "do": "Install the flashing tool once",
+        "cmd": "cargo install probe-rs-tools --locked",
+        "where": "computer"
+      },
+      {
+        "do": "Build, inside firmware/imu-feetech",
+        "cmd": "cargo build --release",
+        "where": "computer"
+      },
+      {
+        "do": "Flash through the ST-Link",
+        "cmd": "probe-rs run --chip STM32G031F8Px target/thumbv6m-none-eabi/release/imu-feetech",
+        "where": "computer"
+      },
+      {
+        "do": "Or use the workbench's IMU firmware tab",
+        "cmd": "http://localhost:8780",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "IMU firmware notes (Chinese)",
+        "href": "firmware/imu-feetech/README.md"
+      },
+      {
+        "label": "Workbench notes (Chinese)",
+        "href": "tools/bringup/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The README marks IMU flashing as done; cargo is not installed on this computer and nothing was flashed or run in this session.",
+    "for_buck": "Boards bought assembled are usually flashed already, so for Buck this is a repair step, not a first step.",
+    "related": [
+      "pdb-imu-board",
+      "bringup-workbench",
+      "contributing-build-test"
+    ]
+  },
+  {
+    "id": "project-site",
+    "title": "The project website and its build script",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "The folder site/ holds a small static website: the parts list, assembly guide and beginner tutorial, plus the two English pages added in this checkout. One Python script builds it.",
+    "details": [
+      "Each file in site/content is a page: a short header block (title, lead, optional lang) followed by Markdown or plain HTML. Every page goes through template.html.",
+      "Markdown pages get a table of contents from their second-level headings, and tables are wrapped so they scroll sideways on a phone.",
+      "The tutorial page pulls in docs/robot/GETTING-STARTED-CN.md at the placeholder {{GETTING_STARTED_GUIDE}}, so the daily-use guide lives in one place.",
+      "Pictures come from docs/media, shared with the README.",
+      "The navigation is a list at the top of build.py. In this checkout it adds one page for Buck, the Duck Manual (duck-builder). The earlier Pip workshop (duck-workshop) is still built but is not in the navigation; the Duck Manual links to it.",
+      "Output goes to site/_site. The upstream project publishes it with GitHub Pages through a workflow on every push to main.",
+      "This working copy has uncommitted changes to build.py, the template, the stylesheet and the index page."
+    ],
+    "use": [
+      {
+        "do": "Install the two packages it needs",
+        "cmd": "pip install markdown==3.7 pymdown-extensions==10.16",
+        "where": "computer"
+      },
+      {
+        "do": "Build the site",
+        "cmd": "python site/build.py",
+        "where": "computer"
+      },
+      {
+        "do": "Serve it locally",
+        "cmd": "python -m http.server -d site/_site 8000",
+        "where": "computer"
+      },
+      {
+        "do": "Open it",
+        "cmd": "http://localhost:8000",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Build script",
+        "href": "site/build.py"
+      },
+      {
+        "label": "Page sources",
+        "href": "site/content"
+      },
+      {
+        "label": "Page template",
+        "href": "site/template.html"
+      },
+      {
+        "label": "The published project page (Chinese)",
+        "href": "https://animan-ai.github.io/DuckBuddy/"
+      }
+    ],
+    "status": "exists",
+    "tested": "The site was built and viewed in a browser earlier in this project with these two package versions.",
+    "for_buck": "The duck manual, with its Quackish table and playable quacks, is a page of this site.",
+    "related": [
+      "doc-tutorial",
+      "doc-bom",
+      "doc-assembly",
+      "ext-duckbuddy-github"
+    ]
+  },
+  {
+    "id": "training",
+    "title": "Training: how the walking policies are made",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "The folder training/ holds what was used to teach the robot to walk, stand up and sit with the HL-2915 servos: task definitions, servo measurements, evaluation scripts and the trained policy files.",
+    "details": [
+      "A policy is a small neural network saved as an ONNX file. robotd loads it directly; each takes 61 observations and gives 14 joint actions.",
+      "You do not need to train anything to build a robot. Trained policies ship in the repository and in the image.",
+      "training/hl2915 has the task definitions; training/bam has servo identification (measuring how the real servo behaves, using the BAM method) and many evaluation and stress-test scripts.",
+      "The policy notes are a dated log of versions and what happened to each in simulation and on the robot. Many entries end 'awaiting robot test'.",
+      "Policies were trained in simulation on a GPU with randomised stiffness, friction, head mass and gear backlash so that they survive the real robot.",
+      "From version 4 the checkpoint is chosen by a sweep, because checkpoints from one training run drift left or right by very different amounts.",
+      "The README lists the forward roll and cloth pick-up as trained in simulation with the robot test still to come."
+    ],
+    "use": [
+      {
+        "do": "Read which policy is which and its status",
+        "cmd": "training/policies/README.md",
+        "where": "computer"
+      },
+      {
+        "do": "Re-run the stress test on two policies in simulation (needs the training environment)",
+        "cmd": "python training/bam/stress_hl2915.py training/policies/hl2915_walk_v2_3999.onnx training/policies/hl2915_walk_v2bl_3999.onnx",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Policy notes (Chinese)",
+        "href": "training/policies/README.md"
+      },
+      {
+        "label": "HL-2915 task definitions",
+        "href": "training/hl2915"
+      },
+      {
+        "label": "Servo identification and evaluation scripts",
+        "href": "training/bam"
+      },
+      {
+        "label": "BAM, the servo identification method",
+        "href": "https://github.com/Rhoban/bam"
+      }
+    ],
+    "status": "exists",
+    "tested": "The policy notes record simulation results and mark several policies as awaiting a robot test; nothing was trained or run in this session.",
+    "for_buck": "Buck's walk is one of these files; a new movement skill for him would start here, in simulation, long before it reaches the robot.",
+    "related": [
+      "robotd",
+      "calibration",
+      "robot-tests",
+      "servos-joints"
+    ]
+  },
+  {
+    "id": "robot-tests",
+    "title": "Robot test scripts",
+    "area": "build-tools",
+    "kind": "tool",
+    "summary": "A folder of small scripts for trying things on the real robot in a repeatable way: start robotd by hand, send single commands, run a timed walking trial, and measure how fast the servos heat up.",
+    "details": [
+      "Copy the scripts to ~/robot on the robot. rpc.py must be copied to /tmp after each boot because /tmp is cleared at power-off. Recordings go to ~/robot/recs.",
+      "rpc.py sends single commands to robotd: init, enable, disable, relax, health, watch, record, move.",
+      "trial.sh runs one walking trial with gates: CPU under 80 C and servos under 65 C, wait for the standing policy, check the robot is steady, then walk 0.2 m/s for 4 s by default.",
+      "ping_all.py checks all 15 servos and the IMU and reads voltage, temperature and status. Never run it while robotd is running: both would fight over the bus.",
+      "thermal_run.sh walks or stands for up to 180 s while recording temperatures; thermal_stats.py (run on a computer) reports the heating rate per servo.",
+      "Stop the gamepad service before a scripted trial.",
+      "When judging a trial, count a fall as a body tilt over 30 degrees.",
+      "Without the head fan the Orange Pi overheated and the bus threw many errors; use a desk fan until the head fan is fitted."
+    ],
+    "use": [
+      {
+        "do": "Copy the scripts to the robot",
+        "cmd": "scp start.sh trial.sh thermal_run.sh settle_hold.py rpc.py orangepi@<ip>:robot/",
+        "where": "computer"
+      },
+      {
+        "do": "After each boot, put the client where the scripts expect it",
+        "cmd": "cp ~/robot/rpc.py /tmp/rpc.py",
+        "where": "robot"
+      },
+      {
+        "do": "Stop the gamepad service before a trial",
+        "cmd": "systemctl --user stop padd-dev",
+        "where": "robot"
+      },
+      {
+        "do": "Run one walking trial (hold your hands near the robot)",
+        "cmd": "./trial.sh test1 0.2 4",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Robot test notes (Chinese)",
+        "href": "tools/robot-tests/README.md"
+      },
+      {
+        "label": "Dev service notes",
+        "href": "deploy/opi-dev/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The notes record results from tests in 2026-10; nothing was run on a robot in this session.",
+    "for_buck": "The thermal scripts tell you how long Buck can stand and perform before he has to rest, which sets the length of a take.",
+    "related": [
+      "robotd",
+      "servos-joints",
+      "training",
+      "padd-gamepad",
+      "ipc-sockets"
+    ]
+  },
+  {
+    "id": "contributing-build-test",
+    "title": "Building and testing the code",
+    "area": "build-tools",
+    "kind": "doc",
+    "summary": "CONTRIBUTING.md explains how to build and test the Rust programs on your own computer with no robot, how the repository is laid out, and the project's conventions.",
+    "details": [
+      "It needs Rust 1.89 or newer. One command runs all tests with no hardware, network or Docker.",
+      "On Linux, install the libudev and GStreamer development packages first. On macOS nothing extra is needed. The document does not describe building on Windows.",
+      "The Python services have their own unittest files beside them, for example tools/lifed/test_core.py and tools/persona/test_persona.py.",
+      "To try a change on a real robot without publishing it, scripts/dev-push.sh builds on your machine and installs on the board as an ordinary update.",
+      "Conventions: comments say why, not what; every non-obvious decision gets a test; commit trailers use 'Assisted-by:' for AI assistance, not 'Co-Authored-By:'.",
+      "It includes a map of every folder: the daemons, the libraries they use, the tools, deploy, policies, hooks, scripts and docs."
+    ],
+    "use": [
+      {
+        "do": "Run every Rust test",
+        "cmd": "cargo test --workspace",
+        "where": "computer"
+      },
+      {
+        "do": "Run one crate's tests",
+        "cmd": "cargo test -p sounds",
+        "where": "computer"
+      },
+      {
+        "do": "Format the code",
+        "cmd": "cargo fmt --all",
+        "where": "computer"
+      },
+      {
+        "do": "Run the life layer's tests",
+        "cmd": "python -m unittest tools/lifed/test_core.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "CONTRIBUTING.md",
+        "href": "CONTRIBUTING.md"
+      },
+      {
+        "label": "Dev push guide",
+        "href": "docs/robot/dev-push.md"
+      },
+      {
+        "label": "Life layer tests",
+        "href": "tools/lifed/test_core.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "CONTRIBUTING states 942 tests passing on macOS; cargo is not installed on this computer and no tests were run in this session.",
+    "for_buck": "Any change to Buck's body tools, such as a new assistant tool, should come with a test and follow these conventions.",
+    "related": [
+      "doc-docs-folder",
+      "imu-firmware",
+      "duck-speak",
+      "ext-duckbuddy-github"
+    ]
+  },
+  {
+    "id": "doc-readme-en",
+    "title": "README-EN.md, the project overview in English",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "The English front page of the repository. It says what DuckBuddy is, shows how the hardware and software fit together, lists what works today and gives the build steps in order.",
+    "details": [
+      "Sections: what makes it special, architecture, hardware and software, verified platforms, progress, build your own, parts list, FAQ, community, repository layout.",
+      "The 'verified platforms' and 'progress' tables are the honest status: what is in daily use, what is in progress and what is only planned.",
+      "'Build your own' lists nine steps from parts to character, each with a link and a status.",
+      "It contains the two architecture diagrams as pictures and as editable Mermaid source.",
+      "The short FAQ covers 2S or 3S, servos that have power but do not move, the robot ignoring the stick when hot, and whether the original Microduck runs this software.",
+      "In this working copy the file has an uncommitted section, 'Create a duck character', which introduces Buck and Quackish and points to the buck folder, the Duck Manual and the final concept. Its project-page line also links to a duck-builder page on the upstream project's site, which only exists there if upstream publishes it.",
+      "README.md is the Chinese version."
+    ],
+    "use": [
+      {
+        "do": "Read it first if you are new to the project",
+        "cmd": "README-EN.md",
+        "where": "computer"
+      },
+      {
+        "do": "Check a feature's real status in the progress tables before planning an episode around it",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "README-EN.md",
+        "href": "README-EN.md"
+      },
+      {
+        "label": "README.md (Chinese)",
+        "href": "README.md"
+      },
+      {
+        "label": "Hardware architecture picture",
+        "href": "docs/media/arch-hardware-en.png"
+      }
+    ],
+    "status": "exists",
+    "tested": "A document; read in full in this session.",
+    "for_buck": "Its progress tables are the source for Buck's skill ladder: each rung is something listed here as working or being tested.",
+    "related": [
+      "duckbuddy-robot",
+      "software-architecture",
+      "doc-tutorial",
+      "doc-bom"
+    ]
+  },
+  {
+    "id": "doc-tutorial",
+    "title": "Beginner tutorial and getting-started guide (Chinese)",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "The step-by-step guide for a first robot, in Chinese: daily use first (power on, charge, chat, walk with the gamepad, a first AI-agent task), then the nine set-up steps from flashing the card to naming the duck.",
+    "details": [
+      "It is two files. site/content/tutorial.md has the set-up steps; docs/robot/GETTING-STARTED-CN.md has the daily-use part and is inserted at the top when the site is built.",
+      "Set-up steps: 1 flash the card, 2 first boot and Wi-Fi, 3 password-free ssh, 4 open the workbench, 5 board-level test, 6 joint mapping, 7 zero calibration, 8 enable services and first walk, 9 gamepad and name.",
+      "Further sections: configuring the language model and voice on r8, what is different on the HD-1910 version, a troubleshooting table, and an appendix of common commands.",
+      "Safety rules it insists on: flat non-slip ground with a metre of clear space and never near a table edge; crouch beside the robot with hands ready for the first stand and walk; on trouble press 'release all', then unplug the battery.",
+      "It tells you the default login (orangepi / orangepi) and to change it immediately.",
+      "Voice commands in it use the example name 豆豆 (Doudou): 「豆豆，站起来」 stand up, 「豆豆，坐下」 sit down, 「豆豆，睡觉」 sleep, 「豆豆，扫码」 scan the code, 「豆豆，IP 是多少」 what is your IP.",
+      "It is written for Windows 10 or 11 with PowerShell."
+    ],
+    "use": [
+      {
+        "do": "Follow it from step 1 with a new robot",
+        "cmd": "site/content/tutorial.md",
+        "where": "computer"
+      },
+      {
+        "do": "Read the built page in a browser after building the site",
+        "cmd": "site/_site/tutorial.html",
+        "where": "browser"
+      },
+      {
+        "do": "Look up a symptom in the troubleshooting table near the end",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Set-up steps (Chinese)",
+        "href": "site/content/tutorial.md"
+      },
+      {
+        "label": "Daily use and the AI-agent exercise (Chinese)",
+        "href": "docs/robot/GETTING-STARTED-CN.md"
+      },
+      {
+        "label": "The published tutorial page (Chinese)",
+        "href": "https://animan-ai.github.io/DuckBuddy/tutorial.html"
+      }
+    ],
+    "status": "exists",
+    "tested": "A document; read in full in this session. The steps were not carried out.",
+    "for_buck": "Everything between 'a box of parts' and 'Buck says hello on the robot' is a step in this document.",
+    "related": [
+      "image-first-boot",
+      "bringup-workbench",
+      "calibration",
+      "duck-services",
+      "ai-agent-first-task",
+      "doc-assembly"
+    ]
+  },
+  {
+    "id": "doc-bom",
+    "title": "Parts list (Chinese)",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "Everything needed to make one DuckBuddy: what to buy, what to print and which tools, with quantities for one robot and notes on the two versions.",
+    "details": [
+      "Sections: main board and circuit boards, servos, sensors and sound, battery and charging, mechanical parts, optional items, and what you need on the computer side.",
+      "The only price it gives is the servo reference price: about 150 yuan per HL-2915, fifteen needed.",
+      "The two custom boards are not sold in a shop; the document says to join the community group to ask for assembled ones.",
+      "The cable between the two boards is not included with anything and must be bought separately.",
+      "Optional items: a Bluetooth gamepad in Xbox mode, a mini HDMI cable with screen and keyboard for first boot, a 3.3 V USB serial adapter, an ST-Link, and soldering tools.",
+      "Computer side: Windows 10 or 11, a card reader, balenaEtcher, and Python 3.11 or newer with pyserial, mujoco, numpy and Pillow.",
+      "The README says shop links are still to come."
+    ],
+    "use": [
+      {
+        "do": "Use it as the shopping list, choosing the 3S or 2S column first",
+        "cmd": "site/content/bom.md",
+        "where": "computer"
+      },
+      {
+        "do": "Add up your own cost: only the servo price is given",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Parts list (Chinese)",
+        "href": "site/content/bom.md"
+      },
+      {
+        "label": "The published parts page (Chinese)",
+        "href": "https://animan-ai.github.io/DuckBuddy/bom.html"
+      },
+      {
+        "label": "Print notes",
+        "href": "hardware/print/README.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "A document; read in full in this session. No prices beyond the one stated were checked.",
+    "for_buck": "It is the cost of rung 3 of Buck's start ladder, the real robot: fifteen servos at about 150 yuan each before boards, computer, battery and printing.",
+    "related": [
+      "duckbuddy-robot",
+      "servos-joints",
+      "battery-charging",
+      "printed-parts",
+      "pdb-hat-cable",
+      "doc-assembly"
+    ]
+  },
+  {
+    "id": "doc-assembly",
+    "title": "Assembly guide for the two boards (Chinese)",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "An illustrated guide to fitting the electronics: the PDB/IMU board in the torso, the HAT and Orange Pi in the head, and the cable between them.",
+    "details": [
+      "It covers the circuit boards only. The README says a full illustrated mechanical assembly guide is still to come.",
+      "Sections: parts to prepare, the PDB/IMU board, the HAT and Orange Pi, how the two boards connect, and what to check afterwards.",
+      "It has annotated photos that number each socket on the HAT.",
+      "The wiring section explains the reversed XH cable for the new kit and the straight PH cable for the earlier kit, and insists on a multimeter check before power.",
+      "After assembly: recheck the three wires, confirm the battery cell count matches the servo model, connect the battery and look for the 5V PWR light, then continue with the tutorial.",
+      "The photos show an HD-1910 (2S) robot; the HL-2915 version is fitted the same way with three extra adapter cables."
+    ],
+    "use": [
+      {
+        "do": "Follow it with the boards in front of you",
+        "cmd": "site/content/assembly.md",
+        "where": "computer"
+      },
+      {
+        "do": "Read the built page with photos after building the site",
+        "cmd": "site/_site/assembly.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Assembly guide (Chinese)",
+        "href": "site/content/assembly.md"
+      },
+      {
+        "label": "The published assembly page (Chinese)",
+        "href": "https://animan-ai.github.io/DuckBuddy/assembly.html"
+      },
+      {
+        "label": "Assembly photos",
+        "href": "site/img/assembly"
+      }
+    ],
+    "status": "exists",
+    "tested": "A document; read in full in this session. Nothing was assembled.",
+    "for_buck": "It is the part of the build where one wrong cable costs a board, so it is worth reading twice before Buck gets power.",
+    "related": [
+      "hat-board",
+      "pdb-imu-board",
+      "pdb-hat-cable",
+      "doc-bom",
+      "doc-interface",
+      "doc-tutorial"
+    ]
+  },
+  {
+    "id": "doc-interface",
+    "title": "Board interface notes (Chinese)",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "The technical reference for the two custom boards: every connector, pin, voltage and dimension. It is enough to use the boards or to design compatible ones.",
+    "details": [
+      "It documents the HAT (revision R3E) and the PDB/IMU (revision R2f). Schematics, PCB layouts and production files are not in the repository.",
+      "It gives the 40-pin header signals between the HAT and the Orange Pi: 5 V, I2S audio, I2C, and UART7 for the servo bus.",
+      "It lists the servo bus settings: single-wire half-duplex, Feetech protocol, 500 kbps, 15 servos plus the IMU at ID 200.",
+      "It gives the battery table and the matching robotd settings: cells = [3] and max_volts = 14.0 for the HL-2915 version, cells = [2] and max_volts = 8.4 for the HD-1910 version.",
+      "It describes HAT socket J2 as used with a straight three-wire cable. The newer assembly guide says the new XH kit needs a reversed cable, and calls this document the reference for the earlier boards. Trust the assembly guide and a multimeter.",
+      "Fuses: 3 A on the HAT input, 4 A on each of the three PDB branches, 1 A on the PDB's 3.3 V."
+    ],
+    "use": [
+      {
+        "do": "Look up a pin or voltage when debugging a board",
+        "cmd": "docs/hardware/INTERFACE-CN.md",
+        "where": "computer"
+      },
+      {
+        "do": "Use it as the specification if you design your own compatible board",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Board interface notes (Chinese)",
+        "href": "docs/hardware/INTERFACE-CN.md"
+      },
+      {
+        "label": "Picture of what is new on the two boards",
+        "href": "docs/media/boards-en.png"
+      }
+    ],
+    "status": "exists",
+    "tested": "A document; read in this session. It and the assembly guide disagree on the cable for the new kit, as noted.",
+    "for_buck": "You need it only when something electrical is wrong, or if Buck ever gets a custom board of his own.",
+    "related": [
+      "hat-board",
+      "pdb-imu-board",
+      "pdb-hat-cable",
+      "doc-assembly"
+    ]
+  },
+  {
+    "id": "doc-docs-folder",
+    "title": "The docs folder: design notes inherited from Microduck",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "The folder docs/ holds English design documents and guides. Most were written for the original Microduck and its update system, so they describe a different board and a different install path from the DuckBuddy image.",
+    "details": [
+      "docs/robot is for someone with a robot: the robotctl cheat sheet, pairing a gamepad, the dev push, duckctl (the robot from a laptop over Bluetooth), and installing a dev board. docs/robot/GETTING-STARTED-CN.md is DuckBuddy's own daily-use guide.",
+      "docs/design explains how things work and why: the service split and IPC contract (architecture.md), the control loop (robotd-design.md), the update engine with verification, atomic swap and rollback (updater-design.md), and others.",
+      "docs/project holds dated records: the roadmap, CI set-up, bring-up notes. docs/ideas holds things not designed yet. docs/hardware holds the board interface notes.",
+      "Many of these documents refer to the Radxa Zero 3W and Dynamixel servos, the original hardware. The DuckBuddy image runs the services as systemd user units from the home folder instead.",
+      "robotctl is the command-line tool on the robot: health, monitor, version, update and more. The calibration tool calls 'robotctl robot init'.",
+      "The updater installs signed releases with a health check and automatic rollback. It comes from Microduck; the DuckBuddy tutorial does not use it.",
+      "Several source files cite Chinese design documents under docs/project, such as the duck-life design, that are not present in this checkout."
+    ],
+    "use": [
+      {
+        "do": "Start from the index",
+        "cmd": "docs/README.md",
+        "where": "computer"
+      },
+      {
+        "do": "Read the service split before changing how services talk",
+        "cmd": "docs/design/architecture.md",
+        "where": "computer"
+      },
+      {
+        "do": "Check the robot's health with robotctl, if it is installed on your image",
+        "cmd": "robotctl health",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "Docs index",
+        "href": "docs/README.md"
+      },
+      {
+        "label": "Architecture",
+        "href": "docs/design/architecture.md"
+      },
+      {
+        "label": "robotctl cheat sheet",
+        "href": "docs/robot/cheatsheet.md"
+      },
+      {
+        "label": "Updater design",
+        "href": "docs/design/updater-design.md"
+      },
+      {
+        "label": "Roadmap (Microduck's, dated 2026-08-26)",
+        "href": "docs/project/roadmap.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "Documents; the index and the first parts of several were read in this session. Whether robotctl is on the PATH of the r8 image was not checked.",
+    "for_buck": "Read these when changing the robot's programs; for building and using Buck, the tutorial and the tool notes are the better guides.",
+    "related": [
+      "software-architecture",
+      "robotd",
+      "contributing-build-test",
+      "doc-tutorial",
+      "ext-microduck"
+    ]
+  },
+  {
+    "id": "doc-licence",
+    "title": "Licence, credit and what changed from Microduck",
+    "area": "docs",
+    "kind": "doc",
+    "summary": "Three files say what you may do with the project and where it came from: LICENSE, NOTICE and UPSTREAM-CHANGES.md. The software is Apache-2.0, the documentation CC-BY-4.0, and the names Microduck and Pollen Robotics belong to Pollen Robotics.",
+    "details": [
+      "Software: Apache License 2.0, which allows commercial use, modification and redistribution provided the licence and notices are kept and changes are stated.",
+      "Documentation (docs/ and Markdown files): Creative Commons Attribution 4.0 unless a file says otherwise, so reuse needs credit.",
+      "DuckBuddy is a modified version of Microduck by Pollen Robotics and is an independent project, not affiliated with or endorsed by them. Their names are used only to say where the work comes from.",
+      "Parts under other licences: the audio codec kernel driver in deploy/audio/aic3x-dkms is GPL version 2; the YuNet face detector is MIT; the models in duck-detect/models are Apache-2.0 from Microduck.",
+      "Models downloaded at install time are not in the repository and keep their own licences: SenseVoice, the GTCRN denoiser, and whichever language model you use.",
+      "UPSTREAM-CHANGES.md records the starting point (Microduck commit 590b986bd8c0 of 2026-08-27), 37 modified files and 724 new files.",
+      "The NOTICE file does not address the name 'DuckBuddy' itself. Selling a character under your own name avoids the question.",
+      "This is a summary, not legal advice."
+    ],
+    "use": [
+      {
+        "do": "Read the notice before publishing anything built from the project",
+        "cmd": "NOTICE",
+        "where": "computer"
+      },
+      {
+        "do": "Keep the LICENSE and NOTICE files with any copy of the code you distribute",
+        "where": "computer"
+      },
+      {
+        "do": "Credit the project when reusing its documentation or pictures",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "NOTICE",
+        "href": "NOTICE"
+      },
+      {
+        "label": "LICENSE (Apache-2.0)",
+        "href": "LICENSE"
+      },
+      {
+        "label": "List of files changed from Microduck",
+        "href": "UPSTREAM-CHANGES.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "Documents; NOTICE and UPSTREAM-CHANGES.md were read in full in this session. No legal review was done.",
+    "for_buck": "It is why Buck can earn money on this robot, and why he is presented as Buck and credits DuckBuddy and Microduck without using their names as his own.",
+    "related": [
+      "ext-microduck",
+      "ext-duckbuddy-github",
+      "doc-readme-en"
+    ]
+  },
+  {
+    "id": "ext-duckbuddy-github",
+    "title": "DuckBuddy on GitHub and its project page",
+    "area": "external",
+    "kind": "external",
+    "summary": "The upstream home of the project: the source repository at Animan-AI/DuckBuddy and the published project page with the parts list, assembly guide and tutorial in Chinese.",
+    "details": [
+      "This working copy is a clone of that repository; its git remote 'origin' points there.",
+      "The project page is built from the site/ folder and published with GitHub Pages.",
+      "Issues and pull requests are welcome according to the README. It names four places help is wanted: the HD-1910 driver, object detection on the neural processor, AprilTag localisation, and the build guide and English translations.",
+      "The community chat is a WeChat group whose QR code is in the README and expires weekly; the README says to open an issue if it has lapsed.",
+      "The README's top line of links was edited in this working copy and points to an English 'interactive duck builder' page on the project site. Whether that page exists upstream was not checked.",
+      "Local changes in this working copy are uncommitted and have not been pushed anywhere."
+    ],
+    "use": [
+      {
+        "do": "Open the repository",
+        "cmd": "https://github.com/Animan-AI/DuckBuddy",
+        "where": "browser"
+      },
+      {
+        "do": "Open the project page",
+        "cmd": "https://animan-ai.github.io/DuckBuddy/",
+        "where": "browser"
+      },
+      {
+        "do": "Get a fresh copy",
+        "cmd": "git clone https://github.com/Animan-AI/DuckBuddy.git",
+        "where": "computer"
+      },
+      {
+        "do": "Report a problem or ask for boards",
+        "cmd": "https://github.com/Animan-AI/DuckBuddy/issues",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Animan-AI/DuckBuddy"
+      },
+      {
+        "label": "Project page (Chinese)",
+        "href": "https://animan-ai.github.io/DuckBuddy/"
+      },
+      {
+        "label": "Issues",
+        "href": "https://github.com/Animan-AI/DuckBuddy/issues"
+      }
+    ],
+    "status": "exists",
+    "tested": "The addresses are copied from the README and the git remote; none was opened in this session.",
+    "for_buck": "It is where fixes to the robot arrive, and where a fix made for Buck, such as the persona alias bug, could be offered back.",
+    "related": [
+      "ext-image-releases",
+      "ext-microduck",
+      "project-site",
+      "doc-readme-en",
+      "doc-licence"
+    ]
+  },
+  {
+    "id": "ext-image-releases",
+    "title": "System image downloads",
+    "area": "external",
+    "kind": "external",
+    "summary": "The ready-made system images are published as GitHub releases. r8 is the one for daily use; r9 is a preview that adds a beak pick-up; the older r4 is on a Chinese cloud drive.",
+    "details": [
+      "r8 files: a .7z archive and a .img.sha256. Unpacked, the image is named DuckBuddy-opizero3w-trixie-20261120-r8.img.",
+      "r8 supports both the HL-2915 (3S) and HD-1910 (2S) versions and adds the model and voice settings panel.",
+      "r9 'clothpick preview' is an internal test of picking things up with the beak on the A button. It supports only the HL-2915 version.",
+      "The legacy r4 image is on Baidu Netdisk with the extraction code njvh.",
+      "A card that already works does not have to be replaced. Before swapping the card on a calibrated robot, back up the robot's configuration from the old card.",
+      "If you already hold a verified r7 image, a script in the repository rebuilds r8 from it on Linux or WSL."
+    ],
+    "use": [
+      {
+        "do": "Download r8",
+        "cmd": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8",
+        "where": "browser"
+      },
+      {
+        "do": "Verify the download before flashing",
+        "cmd": "Get-FileHash .\\DuckBuddy-opizero3w-trixie-20261120-r8.img -Algorithm SHA256",
+        "where": "computer"
+      },
+      {
+        "do": "Rebuild r8 from a verified r7 image",
+        "cmd": "sudo bash deploy/opi-image/build-r8-from-r7.sh /path/to/r7.img /path/to/r8.img",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "r8 image release",
+        "href": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8"
+      },
+      {
+        "label": "r9 beak pick-up preview release",
+        "href": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r9-clothpick-preview"
+      },
+      {
+        "label": "Legacy r4 image on Baidu Netdisk (code njvh)",
+        "href": "https://pan.baidu.com/s/14wBtz3ptDRZAbFjLD1jfiQ?pwd=njvh"
+      },
+      {
+        "label": "r8 image notes (Chinese)",
+        "href": "deploy/opi-image/README-CN.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The addresses are copied from the tutorial and the getting-started guide; nothing was downloaded in this session.",
+    "for_buck": "r8 is the image Buck should run, because it is the one where you can choose his language model and keep him in duck-speak.",
+    "related": [
+      "image-first-boot",
+      "model-voice-settings",
+      "ext-duckbuddy-github",
+      "ext-balena-etcher"
+    ]
+  },
+  {
+    "id": "ext-microduck",
+    "title": "Microduck by Pollen Robotics, the original design",
+    "area": "external",
+    "kind": "external",
+    "summary": "Microduck is the open-source robot duck by Pollen Robotics that DuckBuddy is built on. The printed parts, the Rust control software and much of the documentation started there.",
+    "details": [
+      "The original uses a Radxa Zero 3W (1 GB) and 15 Dynamixel XL330 servos on a 2S battery, with Pollen's own board and only an IMU as a sensor.",
+      "DuckBuddy started from Microduck commit 590b986bd8c0 dated 2026-08-27.",
+      "What DuckBuddy changed: the main board, the servos and battery, two new boards, added microphones, camera and distance sensor, retrained policies and the life layer.",
+      "The README says the original Microduck should run this software, since the Dynamixel driver is unchanged, but that this has not been tested.",
+      "DuckBuddy is independent and not affiliated with or endorsed by Pollen Robotics. 'Microduck' is their name for their robot.",
+      "The sound synthesiser was itself ported from a Python project, apirrone/microduck_sounds, according to its Cargo file."
+    ],
+    "use": [
+      {
+        "do": "Open the original project",
+        "cmd": "https://github.com/pollen-robotics/microduck",
+        "where": "browser"
+      },
+      {
+        "do": "See exactly which files differ from it",
+        "cmd": "UPSTREAM-CHANGES.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Microduck repository",
+        "href": "https://github.com/pollen-robotics/microduck"
+      },
+      {
+        "label": "NOTICE: credit and independence statement",
+        "href": "NOTICE"
+      },
+      {
+        "label": "Files changed from Microduck",
+        "href": "UPSTREAM-CHANGES.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The address is copied from the README and NOTICE; it was not opened in this session.",
+    "for_buck": "It is who to credit for Buck's body shape, and a name Buck must not use as his own.",
+    "related": [
+      "doc-licence",
+      "duckbuddy-robot",
+      "printed-parts",
+      "doc-docs-folder"
+    ]
+  },
+  {
+    "id": "ext-balena-etcher",
+    "title": "balenaEtcher, the card-flashing program",
+    "area": "external",
+    "kind": "external",
+    "summary": "balenaEtcher is the free program the tutorial uses to write the system image to the TF card.",
+    "details": [
+      "Three clicks: 'Flash from file' to choose the image, 'Select target' to choose the card, then 'Flash'.",
+      "Check the size when selecting the target so you do not pick an external hard drive by mistake.",
+      "It writes and then verifies. Only 'Flash Complete' counts as success.",
+      "Afterwards Windows may say the disk needs formatting. Click Cancel: the card holds Linux partitions that Windows cannot read, and formatting would erase the flash.",
+      "Flashing takes about 10 to 15 minutes for the roughly 9.5 GB image."
+    ],
+    "use": [
+      {
+        "do": "Download it",
+        "cmd": "https://etcher.balena.io",
+        "where": "browser"
+      },
+      {
+        "do": "Flash the unpacked .img file to a card of 16 GB or more",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "balenaEtcher",
+        "href": "https://etcher.balena.io"
+      },
+      {
+        "label": "Beginner tutorial: step 1 (Chinese)",
+        "href": "site/content/tutorial.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "The address is copied from the tutorial and parts list; nothing was downloaded or flashed in this session.",
+    "for_buck": "It is the first tool you touch on the way to a real robot.",
+    "related": [
+      "image-first-boot",
+      "ext-image-releases"
+    ]
+  }
+]

@@ -13,9 +13,13 @@ it already has, and this layer adds the ones a language model needs on top:
 stdio transport, so a client starts it over ssh:
 
     ssh orangepi@<robot-ip> ~/duck-mcp/.venv/bin/python ~/duck-mcp/server.py
+
+`say` speaks Quackish, the language in buck/quackish.json. It needs that word file copied beside
+this script; without it the body tools still work and `say` explains what is missing.
 """
 import json
 import math
+import os
 import socket
 import time
 
@@ -305,6 +309,114 @@ def wake() -> str:
         eta = rest_state.get("eta_s")
         return "still cooling down" + (f", about {eta:.0f} s left" if eta else "") + "; I will get up by myself"
     return "getting up"
+
+
+# ---- Quackish: speaking by word ID -------------------------------------------------------------
+# The word file is buck/quackish.json, copied beside this script. A line is built only from its IDs,
+# so an assistant cannot invent a quack and every line it says has a caption. The same rules, with
+# the same test cases, are in buck/systems/quackish.py.
+WORDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quackish.json")
+PUNCTUATION = (",", ".", "?", "!")
+MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
+LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")   # three of one in a row: the voice laughs
+EARNED = {"ke4": "job done", "ko4": "paid"}             # said only once his human has confirmed it
+
+
+def _words():
+    with open(WORDS_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _split(line, words):
+    """The line word by word, longest word first: "ko1 wu4" is savings, not coin and rest."""
+    known = {w["tokens"] for w in words["words"]}
+    pieces, out, i = line.split(), [], 0
+    while i < len(pieces):
+        for n in (3, 2, 1):
+            chunk = " ".join(pieces[i:i + n])
+            if chunk in known or n == 1:
+                out.append(chunk)
+                i += n
+                break
+    return out
+
+
+def _line(ids, words):
+    """Phrase IDs, word IDs and punctuation, in order -> (the line robotd speaks, what it means).
+    Raises ValueError on anything that is not in the word file, and on a run the voice would turn
+    into a laugh that is not the laugh word itself."""
+    tokens_of = {w["id"]: w["tokens"] for w in words["words"]}
+    tokens_of.update({p["id"]: p["tokens"] for p in words["phrases"]})
+    unknown = [i for i in ids if i not in PUNCTUATION and i not in tokens_of]
+    if unknown:
+        raise ValueError(f"not in the word file: {', '.join(unknown)}. Call phrasebook for the IDs")
+    if not any(i not in PUNCTUATION for i in ids):
+        raise ValueError("a line needs at least one word")
+    line = " ".join(i if i in PUNCTUATION else tokens_of[i] for i in ids)
+    laugh = next(w["tokens"] for w in words["words"] if w["kind"] == "laugh")
+    pieces, i = line.split(), 0
+    while i < len(pieces):
+        j = i
+        while j < len(pieces) and pieces[j][:-1] in LAUGHS and pieces[j][:-1] == pieces[i][:-1]:
+            j += 1
+        if j - i >= 3 and " ".join(pieces[i:j]) != laugh:
+            raise ValueError(f"'{' '.join(pieces[i:j])}' would come out as a laugh: three of the same quack in a row is one")
+        i = max(j, i + 1)
+    phrase = next((p for p in words["phrases"] if p["tokens"] == line), None)
+    if phrase:
+        return line, phrase["text"]
+    gloss = {w["tokens"]: w["gloss"] for w in words["words"]}
+    caption = " ".join(gloss.get(chunk, chunk) for chunk in _split(line, words))
+    for mark in PUNCTUATION:
+        caption = caption.replace(" " + mark, mark)
+    return line, caption
+
+
+@mcp.tool()
+def phrasebook() -> dict:
+    """The Quackish word file: every named phrase with its ID and meaning, and every word ID with
+    its short meaning. Call this before `say` to choose IDs. The duck's human decides which of
+    these he has unlocked so far; ask if unsure."""
+    try:
+        words = _words()
+    except OSError:
+        return {"error": f"no word file at {WORDS_FILE}; copy buck/quackish.json beside server.py"}
+    return {"version": words["version"],
+            "phrases": {p["id"]: p["text"] for p in words["phrases"]},
+            "words": {w["id"]: w["gloss"] for w in words["words"]}}
+
+
+@mcp.tool()
+def say(ids: list[str], mood: str = "neutral", confirmed_by_human: bool = False) -> dict:
+    """Say one line of Quackish in the duck's own voice. `ids` are phrase or word IDs from
+    `phrasebook`, in order, with , . ? ! allowed between them: ["hello"], ["thanks"],
+    ["ko1_wu4", "!"]. Nothing else can be said, so every line has a caption.
+    mood: neutral, happy, curious, coy, shy, sleepy, sad or surprised.
+    Returns `caption`, the plain-English meaning to show as the subtitle, and `sent`: the robot
+    accepted the line. Sent is not heard: after an unclear result, ask a person before saying it
+    again. The words for "job done" (ke4) and "paid" (ko4) are refused unless
+    `confirmed_by_human` is true: set it only when the duck's human has told you, in this
+    conversation, that the job was checked or the payment arrived."""
+    if mood not in MOODS:
+        return {"sent": False, "why": f"unknown mood; use one of: {', '.join(MOODS)}"}
+    try:
+        words = _words()
+        line, caption = _line(ids, words)
+        earned = [EARNED[w] for w in _split(line, words) if w in EARNED]
+        if earned and not confirmed_by_human:
+            raise ValueError(f"he says '{earned[0]}' only after his human has confirmed it; ask them, then pass "
+                             "confirmed_by_human=true")
+    except OSError:
+        return {"sent": False, "why": f"no word file at {WORDS_FILE}; copy buck/quackish.json beside server.py"}
+    except ValueError as e:
+        return {"sent": False, "why": str(e)}
+    r = _request("robot.speak", {"pinyin": line, "mood": mood})
+    if "error" in r:
+        return {"sent": False, "why": f"robotd refused: {r['error'].get('message')}", "line": line, "caption": caption}
+    res = r.get("result") or {}
+    if not res.get("accepted"):
+        return {"sent": False, "why": res.get("reason") or "robotd did not accept the line", "line": line, "caption": caption}
+    return {"sent": True, "line": line, "caption": caption, "mood": mood}
 
 
 if __name__ == "__main__":

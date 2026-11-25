@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: Buck on screen</title>
+<link rel="icon" href="../web/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/assets/buck.css">
+<link rel="stylesheet" href="assets/studio.css">
+</head>
+<body>
+<header class="mat bar" id="bar" data-page="prototype"></header>
+
+<div class="page">
+  <header>
+    <h1>Prototype: Buck on screen</h1>
+    <p>The whole product in a browser tab: someone speaks, Buck answers in Quackish, the caption says what he meant, and the two meters move. It reads the same word file, brain rules and rate card as everything else, so what you rehearse here is what the robot will be asked to do. It is a rehearsal and says so in the frame.</p>
+  </header>
+
+  <div class="proto">
+    <section class="frame mat" id="frame" aria-label="The episode frame">
+      <div class="frame-meters" id="frame-meters"></div>
+      <div class="asked" aria-live="polite"><b id="asked-who">Waiting</b><span id="asked-text">Say something to Buck.</span></div>
+      <div class="scene">
+        <p class="note" id="frame-note" hidden></p>
+        <div class="duck-stage" id="duck"></div>
+      </div>
+      <div>
+        <div class="card quack said" id="said" aria-live="polite"></div>
+        <p class="label" id="frame-label"></p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <section class="panel stack" id="panel-talk" style="--gap:.8rem">
+        <h2>Talk to him</h2>
+        <form class="stack" id="talk" style="--gap:.6rem">
+          <div class="row">
+            <label for="who">Speaking</label>
+            <select class="field" id="who">
+              <option value="viewer">A viewer</option>
+              <option value="human">His human</option>
+              <option value="codex">Codex</option>
+              <option value="claude">Claude</option>
+            </select>
+            <label for="level">Buck's vocabulary</label>
+            <select class="field" id="level"></select>
+          </div>
+          <div class="row">
+            <input class="field" id="text" type="text" maxlength="200" autocomplete="off" aria-label="What they say" placeholder="Buck, can you make a video of my teapot?" style="flex:1 1 16rem;width:auto">
+            <button class="btn main" type="submit">Say it</button>
+          </div>
+          <fieldset class="row" style="border:0;padding:0;margin:0">
+            <legend class="sr">Who chooses Buck's reply</legend>
+            <label><input type="radio" name="mode" value="brain" checked> The rehearsal brain replies</label>
+            <label><input type="radio" name="mode" value="human"> I choose his reply (assisted)</label>
+          </fieldset>
+        </form>
+        <div class="stack" id="chooser" hidden style="--gap:.5rem">
+          <p class="small soft">Pick what he says. Only what his vocabulary level allows is offered.</p>
+          <div class="picker" id="picker"></div>
+        </div>
+        <p class="small soft" id="why"></p>
+      </section>
+
+      <section class="panel stack" id="panel-desk" style="--gap:.8rem">
+        <h2>The front desk</h2>
+        <p class="small soft">A request arrives. The rate card sorts it: one bounded offer is Buck's, anything else goes to his human with the reason. The text is only matched against keywords, never followed.</p>
+        <form class="stack" id="desk" style="--gap:.6rem">
+          <textarea class="field" id="request" aria-label="The request" placeholder="Hi Buck, could you film a short clip of our new garden gnome?"></textarea>
+          <div class="row">
+            <button class="btn main" type="submit">Sort the request</button>
+            <button class="btn small" type="button" data-fill="Hi Buck, could you film a short clip of our new garden gnome?">Try a standard one</button>
+            <button class="btn small" type="button" data-fill="We want Buck live at our launch event, with a contract and a monthly series for three brands.">Try a complicated one</button>
+          </div>
+        </form>
+        <div class="stack" id="desk-result" style="--gap:.6rem" aria-live="polite"></div>
+      </section>
+
+      <section class="panel stack" id="panel-record" style="--gap:.7rem">
+        <h2>The record</h2>
+        <p class="small soft">Every turn of this rehearsal, in the same shape as <code>buck/transcript.jsonl</code>. Paste the lines into that file and build to publish them on the conversation log.</p>
+        <div class="record" id="record"></div>
+        <div class="row">
+          <button class="btn small" type="button" id="copy-record">Copy as transcript lines</button>
+          <button class="btn small" type="button" id="recording">Recording view</button>
+          <button class="btn small" type="button" id="reset">Start a new rehearsal</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="../web/assets/data.js"></script>
+<script src="assets/data.js"></script>
+<script src="../web/assets/quack.js"></script>
+<script src="assets/studio.js"></script>
+<script src="assets/prototype.js"></script>
+</body>
+</html>

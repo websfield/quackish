@@ -1,0 +1,79 @@
+{
+  "about": "Buck's skill ladder and session log. A rung is idea, trying or works; works means the behaviour can be repeated in the stated conditions. Move a rung with: python buck/buck.py skill <rung> <state>. 'phrases' lists phrases taught one at a time, ahead of their level: python buck/buck.py teach <phrase>.",
+  "phrases": [],
+  "rungs": [
+    {
+      "rung": 0,
+      "gain": "Shows a phrase with its meaning",
+      "uses": "Phrase cards or the on-screen duck",
+      "needs_robot": false,
+      "words": "The four starting phrases",
+      "test": "A friend reads the caption and answers him without your help",
+      "state": "idea"
+    },
+    {
+      "rung": 1,
+      "gain": "Speaks in his own voice",
+      "uses": "The voice program, on a computer or on the robot",
+      "needs_robot": false,
+      "words": "",
+      "test": "One line rendered by the voice program is used in a clip",
+      "state": "idea"
+    },
+    {
+      "rung": 2,
+      "gain": "Nods, tilts his head, looks at you",
+      "uses": "The head tools in tools/duck-mcp",
+      "needs_robot": true,
+      "words": "The thirteen everyday phrases",
+      "test": "He nods on request three times in a row while standing",
+      "state": "idea"
+    },
+    {
+      "rung": 3,
+      "gain": "Answers to his name",
+      "uses": "The robot's hearing and his call-name",
+      "needs_robot": true,
+      "words": "",
+      "test": "He turns to his name four times out of five from two metres",
+      "state": "idea"
+    },
+    {
+      "rung": 4,
+      "gain": "Answers a typed question",
+      "uses": "The text box on his phone page and a language model with his character",
+      "needs_robot": true,
+      "words": "The 44 root words",
+      "test": "Ten typed questions get ten replies made only of words in the word file",
+      "state": "idea"
+    },
+    {
+      "rung": 5,
+      "gain": "Looks at a thing and reacts",
+      "uses": "The camera's \"what is this?\"",
+      "needs_robot": true,
+      "words": "",
+      "test": "He reacts to three different objects held in front of him",
+      "state": "idea"
+    },
+    {
+      "rung": 6,
+      "gain": "Walks a short spoken route",
+      "uses": "The mission layer, which the project lists as still being tested",
+      "needs_robot": true,
+      "words": "All 80 words",
+      "test": "He finishes a three-move route twice on a clear floor",
+      "state": "idea"
+    },
+    {
+      "rung": 7,
+      "gain": "Finishes a small job with his partners",
+      "uses": "Everything above",
+      "needs_robot": true,
+      "words": "",
+      "test": "One bounded job is delivered and his human has checked it",
+      "state": "idea"
+    }
+  ],
+  "log": []
+}

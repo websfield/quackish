@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share card · Buck &amp; Co. Studio</title>
+<link rel="icon" href="../web/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/assets/buck.css">
+<link rel="stylesheet" href="../web/assets/site.css">
+<style>
+  /* The picture a shared link shows. Link previews want 1200 by 630 pixels, so the frame is fixed
+     in pixels and does not follow the window. It is drawn with the site's own sign, duck and quack
+     card, so it changes when they do; the image file is a capture of it and does not. */
+  body { background: #e9e5d3; }
+  .how { max-width: 1200px; margin: 0 0 0 24px; padding: 1.5rem 0 3rem; }
+  /* Left-aligned at a whole pixel on purpose: a centred card can sit on a half pixel, and a capture
+     of it then comes out 1201 pixels wide. */
+  #card { width: 1200px; height: 630px; margin: 24px 0 0 24px; padding: 60px 70px; overflow: hidden;
+          display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+  #card .sign { box-shadow: 14px 14px 0 var(--mat-deep); padding: 30px 36px; }
+  #card .sign h1 { font-size: 86px; }
+  #card .hook { font-size: 33px; max-width: 21ch; margin-top: 40px; }
+  #card .bench { grid-template-columns: 210px minmax(0, 1fr); gap: 0 20px; }
+  #card .reply { padding-bottom: 40px; }
+  #card .reply .card { min-height: 190px; padding: 22px 28px; }
+  #card .reply .quack.big .q-line { font-size: 76px; }
+  #card .reply .quack.big .means { font-size: 44px; }
+</style>
+</head>
+<body>
+
+<div class="mat" id="card">
+  <div>
+    <div class="sign"><h1>Buck <span class="amp">&amp;</span> Co. Studio</h1></div>
+    <p class="hook" id="hook"></p>
+  </div>
+  <div class="bench">
+    <div class="duck-stage" id="duck"></div>
+    <div class="reply"><div class="card quack big" id="quack"></div></div>
+  </div>
+</div>
+
+<div class="how stack">
+  <h1 style="font-size: var(--step-2)">The share card</h1>
+  <p class="measure">This is the picture a link to Buck's site shows when someone shares it. The site points at a saved capture of it, <code>buck/web/assets/share.png</code>, once <code>url</code> is set in <code>buck/site.json</code>. The hook comes from the settings, and the quack is the first phrase he knows today, with its caption from the word file.</p>
+  <p class="measure"><strong>To capture it again</strong> after the name, the hook or the look changes: open this page at 100% zoom in a window wider than the card. In Chrome or Edge, right-click the card, choose Inspect, right-click the element with the id <code>card</code>, and choose "Capture node screenshot". Save the image as <code>buck/web/assets/share.png</code>. It must be 1200 by 630 pixels; <code>python buck/buck.py preflight</code> lists it with the other files.</p>
+  <p class="measure">The sign's wording is typed here and in <code>buck/web/index.html</code>; <code>name</code> in <code>buck/site.json</code> fills the page title and the text beside the picture. If the studio is ever renamed, change all three, then capture the card again.</p>
+  <p class="measure soft">This page is for you. It is not part of the public site and is not uploaded.</p>
+</div>
+
+<script src="../web/assets/data.js"></script>
+<script src="../web/assets/quack.js"></script>
+<script>
+  (() => {
+    "use strict";
+    const B = window.BUCK, Q = window.Quack;
+    const words = Q.words(B.words);
+    const taught = B.skills.phrases || [];
+    const first = words.available(B.skills.level, taught).phrases[0];   // the same line the site opens with
+    document.getElementById("hook").textContent = B.site.hook;
+    Q.stage(document.getElementById("duck"));
+    const line = document.createElement("div");
+    line.innerHTML = Q.glyph(first.tokens, words);
+    const means = document.createElement("p");
+    means.className = "means";
+    means.textContent = first.text;
+    document.getElementById("quack").replaceChildren(line, means);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- `python buck/buck.py build` writes the title, the description and the share card between the two
+     markers below, from buck/site.json. Change the settings, not these lines. -->
+<!-- head:start -->
+<title>Buck &amp; Co. Studio</title>
+<meta name="description" content="A robot duck is learning to run a business, one quack at a time. Hear his quacks, read what they mean, and follow his conversations.">
+<meta name="theme-color" content="#1f5d50">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buck &amp; Co. Studio">
+<meta property="og:title" content="Buck &amp; Co. Studio">
+<meta property="og:description" content="A robot duck is learning to run a business, one quack at a time. Hear his quacks, read what they mean, and follow his conversations.">
+<!-- head:end -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/buck.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the page</a>
+<noscript><p class="note notice">This page needs JavaScript. A script plays Buck's quacks and draws his conversations, so without it most of the page is empty.</p></noscript>
+
+<header class="mat hero">
+  <div class="wrap">
+    <nav class="top" aria-label="On this page">
+      <a href="#read">Read a quack</a>
+      <a href="#guess">Guess the quack</a>
+      <a href="#conversations">Conversations</a>
+      <a href="#skills">Skills</a>
+      <a href="#phrasebook">Phrasebook</a>
+      <a href="#work">Working with Buck</a>
+      <a href="#next" aria-label="Next: what happens next">Next</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="sign-side">
+        <div class="sign">
+          <h1>Buck <span class="amp">&amp;</span> Co. Studio</h1>
+        </div>
+        <p class="note sign-note">He made the sign first.</p>
+        <p class="hook" id="hook">A robot duck is learning to run a business, one quack at a time.</p>
+      </div>
+
+      <div class="bench">
+        <div class="duck-stage" id="duck"></div>
+        <div class="reply" aria-live="polite">
+          <div class="card quack big" id="hero-quack"></div>
+          <p class="note" id="hero-note" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <form class="ask" id="ask">
+      <label for="ask-text">Ask Buck something</label>
+      <div class="ask-row">
+        <input class="field" id="ask-text" type="text" maxlength="140" autocomplete="off" placeholder="Can you rebuild our whole website by Friday?">
+        <button class="btn main" type="submit">Ask him</button>
+        <button class="btn" type="button" id="bell">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V5m-3 0h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Ring the bell
+        </button>
+      </div>
+      <p class="small soft" id="rehearsal">This page's Buck is a rehearsal. His voice here is a browser copy, and a short list of rules picks his reply from the words he has unlocked. The real Buck is a robot on a workbench.</p>
+    </form>
+
+    <div class="meters" id="meters"></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="band tint" id="meet">
+    <div class="wrap meet-grid">
+      <div class="stack measure">
+        <h2>Meet Buck</h2>
+        <p class="lede">Buck is a small robot duck with a big plan: to open his own studio. He thinks being professional means having a reception bell and a very large sign.</p>
+        <p>He speaks only Quackish, a small language made of sounds a robot duck can make. He says yes before he understands the job. He is learning to ask a better question first.</p>
+      </div>
+      <div class="stack">
+        <h3>Three things to try</h3>
+        <ol class="try">
+          <li><a class="card" href="#ask"><span class="what">Ring the bell</span> <span class="why">Hear one of the phrases he knows.</span></a></li>
+          <li><a class="card" href="#read"><span class="what">Read a quack</span> <span class="why">Learn the three things you can hear in each one.</span></a></li>
+          <li><a class="card" href="#guess"><span class="what">Guess the quack</span> <span class="why">Listen first, then pick what he said.</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="read">
+    <div class="wrap stack" style="--gap:1.6rem">
+      <div class="stack measure">
+        <h2>How to read a quack</h2>
+        <p>Buck does not speak a human language. He speaks Quackish, and every quack means something. You can hear three things in each one.</p>
+      </div>
+      <div class="read-grid">
+        <article class="stack">
+          <h3>The pitch says what he means</h3>
+          <p>The same quack said four ways is four words. The line above each quack is its pitch.</p>
+          <div class="chips" id="shapes"></div>
+        </article>
+        <article class="stack">
+          <h3>The beak sound says what it is about</h3>
+          <p>Eleven sounds, eleven subjects. A dot at the start of the line is a hard kick: those are the doing words. The soft ones are for people and feelings.</p>
+          <div class="chips" id="roots"></div>
+        </article>
+        <article class="stack">
+          <h3>Two quacks make a new word</h3>
+          <p>Side by side, two quacks add up. A coin that sleeps is savings.</p>
+          <div class="chips" id="sums"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mat" id="guess">
+    <div class="wrap guess-grid">
+      <div class="stack">
+        <h2>Guess the quack</h2>
+        <p class="soft">Listen first, then pick what he said. These are the phrases Buck knows today.</p>
+        <p><button class="btn main" type="button" id="guess-play">Play a quack</button></p>
+        <p class="small soft" id="guess-score"></p>
+      </div>
+      <div class="card stack" id="guess-card">
+        <p class="soft">Press play. The answer stays hidden until you choose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="conversations">
+    <div class="wrap stack" style="--gap:1.4rem">
+      <div class="stack measure">
+        <h2>Conversations</h2>
+        <p>Every exchange Buck has had, in order: the question, the quack, and what it meant. The caption is always the true meaning. The jokes are on the yellow notes.</p>
+      </div>
+      <div class="log" id="log"></div>
+      <p><button class="btn" type="button" id="log-more" hidden>Show earlier conversations</button></p>
+    </div>
+  </section>
+
+  <section class="band tint" id="skills">
+    <div class="wrap stack" style="--gap:1.4rem">
+      <div class="stack measure">
+        <h2>What Buck can do</h2>
+        <p>One new thing at a time. A skill counts as working only when he can do it again in the same conditions.</p>
+      </div>
+      <ol class="ladder" id="ladder"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="phrasebook">
+    <div class="wrap stack" style="--gap:1.2rem">
+      <div class="stack measure">
+        <h2>Phrasebook</h2>
+        <p id="book-lead"></p>
+      </div>
+      <div class="book-tools">
+        <div>
+          <label for="book-find">Find a word</label>
+          <input class="field" id="book-find" type="search" placeholder="money, tired, website">
+        </div>
+        <button class="btn" type="button" id="book-all" aria-pressed="false">Show the whole dictionary</button>
+      </div>
+      <div class="book" id="book"></div>
+      <p class="soft" id="book-empty" hidden>No word matches that. Try a shorter search.</p>
+    </div>
+  </section>
+
+  <section class="band mat" id="work">
+    <div class="wrap stack" style="--gap:1.4rem">
+      <div class="stack measure">
+        <h2>Working with Buck</h2>
+        <p id="work-status"></p>
+      </div>
+      <div class="work-grid">
+        <div class="stack">
+          <h3>What he is practising</h3>
+          <div class="offers" id="offers"></div>
+        </div>
+        <div class="stack">
+          <h3>What goes straight to his human</h3>
+          <ul class="plain" id="forwarded"></ul>
+          <p class="soft small">Buck says yes too quickly. For these, a person answers before any work starts.</p>
+        </div>
+      </div>
+      <p id="contact"></p>
+    </div>
+  </section>
+
+  <section class="band tint" id="next">
+    <div class="wrap stack" style="--gap:1.4rem">
+      <div class="stack measure">
+        <h2>What happens next</h2>
+        <p>Buck learns one new thing at a time. This is where he is today.</p>
+      </div>
+      <div class="next-grid">
+        <div class="next-rung" id="next-rung"></div>
+        <div class="stack">
+          <p class="lede" id="next-follow"></p>
+          <p class="soft small" id="next-date"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap foot-grid">
+    <div class="stack">
+      <h3>House rules</h3>
+      <ul class="plain">
+        <li>The caption is the true meaning of the quack.</li>
+        <li>A reply his human chose is marked as assisted.</li>
+        <li>A rehearsal on a screen is labelled as one. It is not the robot.</li>
+        <li>A coin in the fund is real money set aside.</li>
+        <li>Paid or gifted work is labelled as such.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Who makes this</h3>
+      <p id="made-by"></p>
+      <p class="small soft">Buck's body and software come from <a href="https://github.com/Animan-AI/DuckBuddy">DuckBuddy</a>, an open-source robot duck built on <a href="https://github.com/pollen-robotics/microduck">Pollen Robotics' Microduck</a>. This is an independent project and is not affiliated with or endorsed by either. Those names belong to their authors.</p>
+      <p class="small soft" id="built"></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/quack.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

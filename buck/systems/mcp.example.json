@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "duck": {
+      "command": "ssh",
+      "args": [
+        "orangepi@ROBOT-ADDRESS",
+        "~/duck-mcp/.venv/bin/python -W ignore ~/duck-mcp/server.py"
+      ]
+    }
+  }
+}

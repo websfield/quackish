@@ -20,3 +20,17 @@ secret*
 
 # Playground and scratch state (see updater/examples/playground.rs).
 /verify
+
+# ── Quackish (added to DuckBuddy's list) ─────────────────────────────────────
+#
+# Buck's job list holds customers' names and requests, and his ledger holds the fund's entries.
+# Both are private by the project's rules and are kept out of git, so a repository that is, or
+# later becomes, public never carries them. They need a backup somewhere else.
+/buck/jobs.jsonl
+/buck/ledger.jsonl
+
+# Python caches, and the working state of local tools.
+__pycache__/
+/.spec-workflow/
+/.serena/
+/.playwright-mcp/

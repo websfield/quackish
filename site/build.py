@@ -22,7 +22,12 @@ OUT = HERE / "_site"
 MEDIA = ["demo.gif", "wechat-group.png", "arch-software-zh.png", "arch-hardware-zh.png"]
 IMAGE_URL = "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8"
 LEGACY_IMAGE_URL = "https://pan.baidu.com/s/14wBtz3ptDRZAbFjLD1jfiQ?pwd=njvh"
-NAV = [("index", "首页"), ("bom", "物料清单"), ("assembly", "组装说明"), ("tutorial", "新手教程")]
+# The earlier Pip workshop (duck-workshop) is still built, and linked from the Duck Manual, but the
+# navigation shows one duck: Buck.
+NAV = [("index", "首页"), ("bom", "物料清单"), ("assembly", "组装说明"),
+       ("tutorial", "新手教程"), ("duck-builder", "Meet Buck")]
+NAV_EN = [("index", "Project"), ("bom", "Parts"), ("assembly", "Assembly"),
+          ("tutorial", "Setup"), ("duck-builder", "Duck manual")]
 
 
 def front_matter(text: str) -> tuple[dict, str]:
@@ -66,12 +71,19 @@ def main():
         meta, body, toc = render(page)
         name = page.stem
         current = ' aria-current="page"'
-        nav = "".join(f'<a href="{n}.html"{current if n == name else ""}>{label}</a>' for n, label in NAV)
+        english = meta.get("lang") == "en"
+        nav = "".join(f'<a href="{n}.html"{current if n == name else ""}>{label}</a>'
+                      for n, label in (NAV_EN if english else NAV))
+        main_class = ("doc workshop-page" if meta.get("workshop") else
+                      "home" if meta.get("home") else "doc has-toc" if toc else "doc")
         title = meta.get("title", "DuckBuddy")
         html = (template.replace("{{TITLE}}", title if name == "index" else f"{title} · DuckBuddy")
+                .replace("{{LANG}}", meta.get("lang", "zh-CN"))
                 .replace("{{DESCRIPTION}}", meta.get("lead", ""))
                 .replace("{{NAV}}", nav)
-                .replace("{{MAIN_CLASS}}", "home" if meta.get("home") else ("doc has-toc" if toc else "doc"))
+                .replace("{{MAIN_CLASS}}", main_class)
+                .replace("{{AUTHOR_LABEL}}", "by" if english else "作者")
+                .replace("{{ATTRIBUTION}}", 'Built on Pollen Robotics\' <a href="https://github.com/pollen-robotics/microduck">Microduck</a>. An independent community project, not affiliated with or endorsed by Pollen Robotics.' if english else '基于 Pollen Robotics 的 <a href="https://github.com/pollen-robotics/microduck">Microduck</a>，是独立的社区项目，不隶属于 Pollen Robotics，也未获其背书。')
                 .replace("{{TOC}}", toc)
                 .replace("{{BODY}}", body)
                 .replace("{{IMAGE_LINK}}", image_link))
@@ -81,6 +93,7 @@ def main():
     for f in MEDIA:
         shutil.copy2(REPO / "docs" / "media" / f, OUT / "media" / f)
     shutil.copytree(HERE / "img", OUT / "img")      # the site's own photos (assembly)
+    shutil.copytree(HERE / "guide", OUT / "guide")  # interactive character workshop
     (OUT / ".nojekyll").write_text("")
     print(f"built {OUT}")
 

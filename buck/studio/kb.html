@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge base: Buck &amp; Co.</title>
+<link rel="icon" href="../web/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../web/assets/buck.css">
+<link rel="stylesheet" href="assets/studio.css">
+</head>
+<body>
+<header class="mat bar" id="bar" data-page="kb"></header>
+
+<div class="page">
+  <header>
+    <h1>Knowledge base</h1>
+    <p>Every part of the project in one place: the robot, its software, Buck's language, the show, the assistants and the business. Each entry has a quick summary, the detail, how to use it, and links. Open an entry to read it.</p>
+  </header>
+
+  <div class="kb">
+    <aside class="kb-side">
+      <div class="stack" style="--gap:.3rem">
+        <label for="find">Search</label>
+        <input class="field" id="find" type="search" placeholder="battery, caption, say tool">
+      </div>
+      <ul class="kb-areas" id="areas"></ul>
+      <p class="small soft" id="count"></p>
+    </aside>
+    <main class="kb-list" id="list"></main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/studio.js"></script>
+<script src="assets/kb.js"></script>
+</body>
+</html>

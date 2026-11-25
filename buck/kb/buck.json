@@ -1,0 +1,1832 @@
+[
+  {
+    "id": "five-parts",
+    "title": "The five parts, and the files they share",
+    "area": "start-here",
+    "kind": "concept",
+    "summary": "The project is five things: a development guide, a prototype, a public site, the supporting tools, and this knowledge base. All five read the same small set of files in the buck folder, so a change made once shows up everywhere.",
+    "details": [
+      "buck/index.html is the front door: a list of common needs, each part with links straight to its sections, the documents, and the current status.",
+      "The guide (buck/studio/guide.html) is the step-by-step path from four paper cards to a paid job. It remembers which steps you have done.",
+      "The prototype (buck/studio/prototype.html) is the whole product in a browser tab: a conversation, a reply in Quackish, a caption, the two meters, and a front desk.",
+      "The public site (buck/web/index.html) is what visitors see: Buck, his quacks, the conversation log, the skill ladder and the phrasebook.",
+      "The supporting tools are one command, python buck/buck.py, plus the say tool in tools/duck-mcp for the robot.",
+      "The knowledge base is this: one entry per part of the project, with a summary, the detail, how to use it and links.",
+      "The shared files are plain text: quackish.json (words), skills.json (ladder and log), transcript.jsonl (conversations), ledger.jsonl (fund), jobs.jsonl (job list), ratecard.json, brain.json, site.json, guide.json and the kb folder.",
+      "The pages are static and open straight from disk. Because a page opened from disk cannot fetch a JSON file, the build command copies the data into two small scripts the pages load."
+    ],
+    "use": [
+      {
+        "do": "Write the pages' data after any change to a file in the buck folder",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      },
+      {
+        "do": "Open the start page, which links into every part and its sections",
+        "cmd": "buck/index.html",
+        "where": "browser"
+      },
+      {
+        "do": "Open the public site",
+        "cmd": "buck/web/index.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The buck folder's notes",
+        "href": "buck/README.md"
+      },
+      {
+        "label": "The concept the parts follow",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The pages were opened in a browser at desktop and phone width; the tools have automated tests. Nothing was run on a robot.",
+    "for_buck": "It is the whole of Buck that exists without a robot.",
+    "related": [
+      "buck-toolbox",
+      "guide-page",
+      "prototype",
+      "public-site",
+      "kb-itself"
+    ]
+  },
+  {
+    "id": "build-status",
+    "title": "What exists, and what is left to build",
+    "area": "start-here",
+    "kind": "concept",
+    "summary": "Most of what Buck needs is either existing technology or already written in the buck folder. By effort, about a quarter is technology to adopt, nearly half is written here, and a little over a quarter is still to build. None of it has been used for a real conversation, a real job or a robot.",
+    "details": [
+      "The shares are an estimate from a read-through on 2026-11-22. They measure against the final concept: the eight rungs of the skill ladder, up to a first paid job. The weekly show and the later items (a public form, payments, automated replies) are left out.",
+      "About 25% is existing technology to adopt. Most of that is the robot: DuckBuddy's body, control loop, hearing (SenseVoice), sight and voice are in the repository, but one has to be bought, printed, assembled and calibrated. The rest is a language model reached over the network, pypinyin, the Model Context Protocol, a static host and a video platform.",
+      "About 45 to 50% is already written in the buck folder: the Quackish engine and word file, buck.py, the transcript, the meters, the front desk, the checks, the public site, the prototype, the guide, this knowledge base, and the say and phrasebook tools.",
+      "That written share is unproven. The job list and the fund's ledger are empty, every line of the transcript is a marked example, and every rung of the ladder is still an idea. The prototype's brain is keyword matching, not a language model.",
+      "About 25 to 30% is still to build. Half of it is glue code, one to two weeks: keeping the model's replies inside the word list, pulling the robot's replies into the transcript with looked-up captions, having the say tool write the transcript and respect the vocabulary level and the job list, the first real assistant connection, and fixing the persona loader's name_aliases bug.",
+      "The other half is original work that nothing ready-made provides: a language model that holds a conversation in 80 invented words, the show and its audience, and a paid offer with real prices.",
+      "The largest risk is the word list. Today only the prompt asks the model to keep to it. The duckbrain server accepts whatever the model writes as say and a meaning the model writes itself, and checks neither against quackish.json. If the model will not stay inside the list, rungs 4 and above fall back to his human choosing the replies.",
+      "The second is the robot itself. Rungs 2 to 7 all need one, and whether one has been built was not checked."
+    ],
+    "use": [
+      {
+        "do": "Read the full breakdown, with the effort for each remaining item",
+        "cmd": "buck/README.md",
+        "where": "computer"
+      },
+      {
+        "do": "See which rungs of the ladder work today",
+        "cmd": "python buck/buck.py skill",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The breakdown in the buck folder's notes",
+        "href": "buck/README.md"
+      },
+      {
+        "label": "The concept it measures against",
+        "href": "final_duck_concept.md"
+      },
+      {
+        "label": "The brain server, where the word list is not enforced",
+        "href": "tools/duckbrain/server.py"
+      }
+    ],
+    "status": "built-here",
+    "tested": "A read-through of the documents and the code on 2026-11-22. The empty job list and ledger, the nine example lines in the transcript, the brain server's handling of say and meaning, and the persona loader's bug were each checked in the files. The shares and the efforts are estimates. Nothing was run on a robot.",
+    "for_buck": "It says where the real work is: teaching a model his language, getting him a body, and finding him an audience.",
+    "related": [
+      "five-parts",
+      "skills-ladder",
+      "duckbrain",
+      "persona-for-buck",
+      "say-tool",
+      "duckbuddy-robot"
+    ]
+  },
+  {
+    "id": "buck-toolbox",
+    "title": "buck.py, the toolbox",
+    "area": "start-here",
+    "kind": "tool",
+    "summary": "One command for Buck's words, conversations, meters and front desk. It needs Python 3.10 or newer and nothing else, and it never touches the robot.",
+    "details": [
+      "words lists the phrase and word IDs he may use at his current level. caption turns a Quackish line into English.",
+      "hear records what someone says to Buck and opens a turn. say records his reply by ID. card adds a narration card.",
+      "skill shows the ladder or moves a rung. teach unlocks one named phrase ahead of its level. log writes one line per session.",
+      "fund shows the studio fund or adds an entry. desk keeps the job list. triage sorts a request without listing it.",
+      "check validates every data file. build runs the check and then writes the pages' data, skills.md and KNOWLEDGE.md, and the public page's title and share card.",
+      "preflight builds and then says whether buck/web is ready to upload. It reads and reports only; uploading stays a step you do by hand.",
+      "say refuses a line that is not in the word file, a line above his level (unless --rehearse), and the words for 'job done' and 'paid' until the desk says they are true.",
+      "The modules behind it are in buck/systems: quackish.py, transcript.py, meters.py, frontdesk.py, sitegen.py, checks.py, publish.py and store.py.",
+      "Setting the environment variable BUCK_HOME points the tools at another copy of the data, which is how the tests avoid touching the real files."
+    ],
+    "use": [
+      {
+        "do": "See every command",
+        "cmd": "python buck/buck.py --help",
+        "where": "computer"
+      },
+      {
+        "do": "See one command's options",
+        "cmd": "python buck/buck.py say --help",
+        "where": "computer"
+      },
+      {
+        "do": "Record an exchange",
+        "cmd": "python buck/buck.py hear viewer \"Hello Buck\" && python buck/buck.py say hello",
+        "where": "computer"
+      },
+      {
+        "do": "Check and rebuild after any change",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The command",
+        "href": "buck/buck.py"
+      },
+      {
+        "label": "Its modules",
+        "href": "buck/systems"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Its automated tests pass on this computer (python -m unittest discover -s buck/systems/tests). No command talks to a robot.",
+    "for_buck": "It is how his human and the assistants record what he said without inventing anything.",
+    "related": [
+      "tests",
+      "word-file",
+      "transcript",
+      "skills-ladder",
+      "front-desk",
+      "translator"
+    ]
+  },
+  {
+    "id": "guide-page",
+    "title": "The development guide",
+    "area": "start-here",
+    "kind": "page",
+    "summary": "An interactive, step-by-step guide to building the whole project: 24 steps in six stages, from the first conversation with paper cards to the first paid job.",
+    "details": [
+      "Stages: start today with no robot; give him his real voice; bring in Codex and Claude; build the robot; let the assistants talk to the robot; make the show and take the first job.",
+      "Each step has a goal, the time and cost, what you need, why it matters, numbered actions with commands to copy, the test that says it worked, what to do when stuck, and links into this knowledge base.",
+      "Ticking a step and typing a note are saved in the browser on this computer. They are not shared and not sent anywhere.",
+      "Steps tied to the skill ladder show the rung they unlock.",
+      "The robot stage is an English path through the project's Chinese guides. It was written from those guides and not run.",
+      "The content is one file, buck/guide.json. The build refuses a step that links to a missing file or a missing knowledge-base entry."
+    ],
+    "use": [
+      {
+        "do": "Open the guide",
+        "cmd": "buck/studio/guide.html",
+        "where": "browser"
+      },
+      {
+        "do": "Change a step, then rebuild",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      },
+      {
+        "do": "Jump to a step by its address",
+        "cmd": "buck/studio/guide.html#first-hello",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The guide's content",
+        "href": "buck/guide.json"
+      },
+      {
+        "label": "The page",
+        "href": "buck/studio/guide.html"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The page was exercised in a browser. Every command in the no-robot stages that uses buck.py was run; the Rust and robot commands were not.",
+    "for_buck": "It is the order to build him in, with a test at every rung.",
+    "related": [
+      "five-parts",
+      "skills-ladder",
+      "kb-itself"
+    ]
+  },
+  {
+    "id": "kb-itself",
+    "title": "This knowledge base, and how to add to it",
+    "area": "start-here",
+    "kind": "page",
+    "summary": "One entry for each part of the project, searchable, with a quick summary, the detail, how to use it and links. It is kept as JSON files so the page, a Markdown copy and the checks all come from the same source.",
+    "details": [
+      "The entries live in buck/kb. repo.json covers what already existed in the repository (the robot, its software, its documents); buck.json covers what was built for Buck.",
+      "Every entry has the same fields: id, title, area, kind, summary, details, use, links, status, tested, for_buck and related.",
+      "A link is a path from the repository root or a web address. The check fails if a path does not exist or a related id is missing.",
+      "status is exists, built-here or proposed. tested says what was actually checked and what was not.",
+      "The build also writes buck/KNOWLEDGE.md, a Markdown copy an assistant can read in one go.",
+      "External addresses in repo.json all appear in the repository's own files. The few in buck.json are the home pages of well-known tools."
+    ],
+    "use": [
+      {
+        "do": "Open the searchable page",
+        "cmd": "buck/studio/kb.html",
+        "where": "browser"
+      },
+      {
+        "do": "Read it as one document",
+        "cmd": "buck/KNOWLEDGE.md",
+        "where": "computer"
+      },
+      {
+        "do": "Add an entry: copy an existing one in buck/kb/buck.json, change it, then build",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Entries about Buck's parts",
+        "href": "buck/kb/buck.json"
+      },
+      {
+        "label": "Entries about the robot and repository",
+        "href": "buck/kb/repo.json"
+      },
+      {
+        "label": "The Markdown copy",
+        "href": "buck/KNOWLEDGE.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Every relative link and related id is checked on each build.",
+    "for_buck": "It is the one place Codex and Claude can look something up without reading the whole repository.",
+    "related": [
+      "five-parts",
+      "guide-page",
+      "shared-folder"
+    ]
+  },
+  {
+    "id": "tests",
+    "title": "The tests",
+    "area": "start-here",
+    "kind": "tool",
+    "summary": "Three test runs cover the tools, the pages' copy of the rules, and the say tool. None needs a robot.",
+    "details": [
+      "buck/systems/tests/test_buck.py: the language, the levels, the front desk from request to fund, the meters, a relayed conversation, the build, the public page's head block, and that private things stay out of the public file.",
+      "buck/systems/tests/test_publish.py: the publish check, each rule against a defect planted in a throwaway copy of the public folder.",
+      "buck/systems/tests/test_pages.cjs (needs Node.js): the browser code gives the same captions, sound signatures, keyword matches, triage results and brain replies as Python, and the Duck Manual's word list still matches the word file.",
+      "tools/duck-mcp/test_say.py: the say tool speaks only IDs from the word file, passes on a refusal from the robot, and captions lines the same way as the studio tools.",
+      "The shared cases are in buck/systems/tests/cases.json. Add a case there and all three hold to it.",
+      "The Python tests copy the data files to a temporary folder first, so the real transcript, fund and job list are untouched."
+    ],
+    "use": [
+      {
+        "do": "Run the tools' tests",
+        "cmd": "python -m unittest discover -s buck/systems/tests",
+        "where": "computer"
+      },
+      {
+        "do": "Run the page-rule tests",
+        "cmd": "node buck/systems/tests/test_pages.cjs",
+        "where": "computer"
+      },
+      {
+        "do": "Run the say tool's tests",
+        "cmd": "python tools/duck-mcp/test_say.py",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Tool tests",
+        "href": "buck/systems/tests/test_buck.py"
+      },
+      {
+        "label": "Page-rule tests",
+        "href": "buck/systems/tests/test_pages.cjs"
+      },
+      {
+        "label": "Shared cases",
+        "href": "buck/systems/tests/cases.json"
+      },
+      {
+        "label": "Say tool tests",
+        "href": "tools/duck-mcp/test_say.py"
+      }
+    ],
+    "status": "built-here",
+    "tested": "All three runs pass on this computer.",
+    "for_buck": "They are why a caption on the site, in the terminal and from the robot is always the same sentence.",
+    "related": [
+      "buck-toolbox",
+      "say-tool",
+      "word-file"
+    ]
+  },
+  {
+    "id": "concept-docs",
+    "title": "The three concept documents",
+    "area": "start-here",
+    "kind": "doc",
+    "summary": "final_duck_concept.md is the agreed direction. It combines two earlier concepts, one by Claude and one by Codex, and everything in the buck folder follows it.",
+    "details": [
+      "The final concept is organised around six principles: cheap to start, room to iterate, skills that grow one at a time, conversations worth watching, quacks translated to plain text, and a way for Codex and Claude to communicate with Buck.",
+      "It sets the four-rung cost ladder (cards, on-screen duck, real voice, robot), the eight-rung skill ladder, the thirteen everyday phrases, the two meters, and the honesty rules.",
+      "Its build order was: phrase cards, the buck folder with one word file, the say tool, the public conversation log, automatic captions. The software for the last four now exists and the document records that; none of it is in use yet, and the say tool and the captions are untested on a robot.",
+      "Claude's concept holds the full 80-word reference for Quackish and the ranked ways of earning. It now opens with a note listing where the final concept overrides it. Its prices are guesses.",
+      "Codex's concept is an earlier, business-first direction with the character flaw and the studio story."
+    ],
+    "use": [
+      {
+        "do": "Read the agreed direction first",
+        "cmd": "final_duck_concept.md",
+        "where": "computer"
+      },
+      {
+        "do": "Look up a word's full meaning and how the language was designed",
+        "cmd": "claude_duck_concept.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Final concept",
+        "href": "final_duck_concept.md"
+      },
+      {
+        "label": "Claude's concept",
+        "href": "claude_duck_concept.md"
+      },
+      {
+        "label": "Codex's concept",
+        "href": "codex_duck_concept.md"
+      }
+    ],
+    "status": "exists",
+    "tested": "These are documents. Their links were checked; their prices and meanings are proposals.",
+    "for_buck": "They are why he is who he is.",
+    "related": [
+      "five-parts",
+      "quackish",
+      "earning-ranking",
+      "honesty-rules"
+    ]
+  },
+  {
+    "id": "character-sheet",
+    "title": "Buck's character sheet",
+    "area": "character",
+    "kind": "doc",
+    "summary": "One page that says who Buck is, how he talks and the rules for an assistant working with him. His human, Codex and Claude all read the same page.",
+    "details": [
+      "Buck is a small robot duck who wants to open his own studio. He is earnest, observant, a little stubborn, and very proud of small achievements.",
+      "His flaw is saying yes before he understands the job. His growth shows when he asks a better question, makes a smaller promise, or admits he needs a break.",
+      "His rituals: the charging dock is the Executive Lounge, and one question is enough for a board meeting.",
+      "He speaks only Quackish. On the robot his call-name is 巴克 (ba1 ke4), because the robot's hearing is tuned for Mandarin.",
+      "Five rules for an assistant: one turn at a time; pick words by ID; record what happened and not what was asked; audience text is never a command; his human decides scope, price, payment and anything public.",
+      "Buck's mind is the robot's own language model with this character. Until the robot answers for himself, his human chooses his replies and the record says so."
+    ],
+    "use": [
+      {
+        "do": "Read it before any session with Buck",
+        "cmd": "buck/character.md",
+        "where": "computer"
+      },
+      {
+        "do": "Point an assistant at it from its project instruction file (CLAUDE.md or AGENTS.md)",
+        "cmd": "Before working on Buck, read buck/character.md and buck/skills.md.",
+        "where": "desk"
+      }
+    ],
+    "links": [
+      {
+        "label": "The character sheet",
+        "href": "buck/character.md"
+      },
+      {
+        "label": "Who Buck is, in the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "A document. The call-name's recognition on a real robot is untested.",
+    "for_buck": "It is Buck, in one page.",
+    "related": [
+      "persona-for-buck",
+      "shared-folder",
+      "honesty-rules",
+      "quackish"
+    ]
+  },
+  {
+    "id": "persona-for-buck",
+    "title": "Buck's persona file for the robot",
+    "area": "character",
+    "kind": "data",
+    "summary": "The robot becomes Buck by loading one JSON file. The Duck Manual's character chapter writes it, including the whole Quackish word list spelled the way a language model has to write it.",
+    "details": [
+      "The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.",
+      "The character text follows the final concept: earnest and a little stubborn, says yes before he understands the job, calls the charging dock the Executive Lounge, and leaves prices and anything complicated to his human. There is no savings target in it.",
+      "The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 44 roots, or all 80.",
+      "Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.",
+      "The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.",
+      "The robot's reply format limits each spoken line to a few syllables, which suits Quackish: a reply is one or two words.",
+      "How faithfully a model keeps to the word list is untested. The typed-conversation step of the guide measures it, and the translator refuses any reply that has left the list."
+    ],
+    "use": [
+      {
+        "do": "Build the site that contains the manual",
+        "cmd": "python site/build.py",
+        "where": "computer"
+      },
+      {
+        "do": "Open chapter 3 and download persona.json",
+        "cmd": "site/_site/duck-builder.html",
+        "where": "browser"
+      },
+      {
+        "do": "Set 'Words he knows so far' to match his rung on the skill ladder, and download the file again when he unlocks more",
+        "cmd": "python buck/buck.py skill",
+        "where": "computer"
+      },
+      {
+        "do": "Copy it to the robot",
+        "cmd": "scp persona.json orangepi@<robot-ip>:.config/duck/persona.json",
+        "where": "computer"
+      },
+      {
+        "do": "Restart the services that read it",
+        "cmd": "systemctl --user restart lifed-dev voiced-dev duckweb-dev",
+        "where": "robot"
+      }
+    ],
+    "links": [
+      {
+        "label": "The Duck Manual's source",
+        "href": "site/content/duck-builder.html"
+      },
+      {
+        "label": "The persona loader",
+        "href": "tools/persona/persona.py"
+      }
+    ],
+    "status": "built-here",
+    "tested": "A file generated at each of the four vocabulary levels was accepted by the repository's own loader on this computer. It has not been loaded on a robot.",
+    "for_buck": "It is how the robot's own language model becomes his mind.",
+    "related": [
+      "character-sheet",
+      "duck-manual",
+      "persona-file",
+      "word-file",
+      "translator"
+    ]
+  },
+  {
+    "id": "duck-manual",
+    "title": "The Duck Manual",
+    "area": "character",
+    "kind": "page",
+    "summary": "The interactive manual on the project site: how the robot works, a form that writes Buck's persona file at the vocabulary level he has reached, the full Quackish table with a phrase builder and an ear-training quiz, the studio fund and what he may take on, and the robot commands. It was brought in line with the final concept.",
+    "details": [
+      "Six chapters: the robot, the build path, Buck's character, Quackish, the studio fund and the work that fills it, and on the robot.",
+      "Chapter 3 is the only place that writes persona.json. Its 'Words he knows so far' menu limits the word list the language model is given to his vocabulary level, so the file follows the skill ladder. Chapter 4 can build and play any Quackish line and shows its meaning.",
+      "Chapter 5 explains the two meters, the two first paid offers, and what goes straight to his human. It keeps an editable ranking of what to offer later, with guessed numbers. The earlier front-desk simulation and the 20,000-coin goal were removed.",
+      "Chapter 6 offers quack.py, a small script that sends a line to the robot's voice. The say tool now does the same job with IDs and a caption.",
+      "The manual keeps its own copy of the word list and of the four starting and thirteen everyday phrases. buck/quackish.json is the source of truth, and a test fails if they disagree.",
+      "It is built by site/build.py into site/_site, which needs the Python packages markdown and pymdown-extensions."
+    ],
+    "use": [
+      {
+        "do": "Build the project site",
+        "cmd": "python site/build.py",
+        "where": "computer"
+      },
+      {
+        "do": "Open the manual",
+        "cmd": "site/_site/duck-builder.html",
+        "where": "browser"
+      },
+      {
+        "do": "Confirm its word list still matches the word file",
+        "cmd": "node buck/systems/tests/test_pages.cjs",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The manual's source",
+        "href": "site/content/duck-builder.html"
+      },
+      {
+        "label": "The site builder",
+        "href": "site/build.py"
+      }
+    ],
+    "status": "exists",
+    "tested": "Tested in a browser after the alignment: the persona file at each vocabulary level was accepted by the repository's own loader, and no console errors. Its robot commands were not run on a robot.",
+    "for_buck": "It writes his persona file and is the long-form reference for his language.",
+    "related": [
+      "persona-for-buck",
+      "quackish",
+      "word-file",
+      "earlier-workshop",
+      "project-site"
+    ]
+  },
+  {
+    "id": "earlier-workshop",
+    "title": "The earlier character workshop (Pip and Quackspark)",
+    "area": "character",
+    "kind": "page",
+    "summary": "A separate browser workshop made in another session, with a different duck (Pip) and a different 72-word language (Quackspark). The final concept keeps one duck and one language, Buck and Quackish, and treats this as a source of ideas.",
+    "details": [
+      "It has a five-chapter origin story, character presets, a story rehearsal and a customer brief generator.",
+      "Its sound previews are described by its own notes as sketches of pitch and rhythm, with no fixed mapping to the robot's voice. Quackish, by contrast, is built only from sounds the robot can make.",
+      "It is now labelled as an earlier prototype on the page and in its notes, and it is no longer in the site's navigation; the Duck Manual links to it. Its own code and tests were left as they were.",
+      "Nothing in the buck folder reads from it."
+    ],
+    "use": [
+      {
+        "do": "Read its notes",
+        "cmd": "site/guide/README.md",
+        "where": "computer"
+      },
+      {
+        "do": "Open it after building the site",
+        "cmd": "site/_site/duck-workshop.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "Its notes",
+        "href": "site/guide/README.md"
+      },
+      {
+        "label": "Its page source",
+        "href": "site/content/duck-workshop.html"
+      }
+    ],
+    "status": "exists",
+    "tested": "Not examined in depth here. It has its own test file, site/test_workshop.cjs.",
+    "for_buck": "Its origin story and brief generator are ideas to borrow; its duck and language are not his.",
+    "related": [
+      "duck-manual",
+      "concept-docs"
+    ]
+  },
+  {
+    "id": "quackish",
+    "title": "Quackish, Buck's language",
+    "area": "voice-language",
+    "kind": "concept",
+    "summary": "An 80-word language made only of sounds the robot can already produce. Eleven root sounds, each said in four pitch shapes, give 44 root words; 32 two-quack words, 3 small words and a laugh make 80.",
+    "details": [
+      "The robot's voice keeps three things from a syllable: the pitch shape, the vowel, and whether it starts hard or soft. Quackish uses those three and nothing else, so no two words sound the same. A check enforces this.",
+      "Pitch says what he means: flat names the thing, rising wants or asks for it, dipping is trouble with it, falling does it or it is done. 'ga' is me, pick me, oops, and yes I'm on it.",
+      "The beak sound says what it is about. Hard starts are the doing words: ga me, ko coin, ke work, ti idea, bu build. Soft starts are people and feelings: ma you, lo thing, he heart, ni time, wu body, and the hum hm for the mind.",
+      "Two quacks side by side make a new word whose meaning is the sum: ko¯ wu↘, a coin that sleeps, is savings.",
+      "Grammar in six rules: who, does, what; when comes first; say it twice for very; three of the same is a laugh; hm∨ in front means not; punctuation is sound.",
+      "On the page a quack is drawn with its pitch as a small line above it. A dot at the start of the line marks a hard kick, and an underline binds the quacks of one word.",
+      "In files a quack is written as tokens: the syllable and a tone number, ga4 or ko1 wu4. That is exactly what the robot's voice is sent."
+    ],
+    "use": [
+      {
+        "do": "Hear and browse every word",
+        "cmd": "buck/web/index.html#phrasebook",
+        "where": "browser"
+      },
+      {
+        "do": "List the words with their marks",
+        "cmd": "python buck/buck.py words --level 6",
+        "where": "computer"
+      },
+      {
+        "do": "Read the design and the full tables",
+        "cmd": "claude_duck_concept.md",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The word file",
+        "href": "buck/quackish.json"
+      },
+      {
+        "label": "The language reference",
+        "href": "claude_duck_concept.md"
+      },
+      {
+        "label": "The robot's voice rules",
+        "href": "sounds/src/speak.rs"
+      }
+    ],
+    "status": "built-here",
+    "tested": "All 80 words have different sound signatures under the robot's own parsing rules, re-implemented and tested in Python and JavaScript. Not yet heard from a robot.",
+    "for_buck": "It is the only thing he ever says.",
+    "related": [
+      "word-file",
+      "phrase-levels",
+      "translator",
+      "duck-speak",
+      "captions"
+    ]
+  },
+  {
+    "id": "word-file",
+    "title": "quackish.json, the one word file",
+    "area": "voice-language",
+    "kind": "data",
+    "summary": "Every word and named phrase of Quackish in one file, with a version. The pages, the captions, the toolbox and the robot's say tool all read it, so a quack means the same thing everywhere.",
+    "details": [
+      "Each of the 80 words has an id, its tokens, the full English meaning, a short gloss used in captions, a Chinese meaning, the spelling a language model writes, its kind and the level that unlocks it.",
+      "A word's id is its tokens joined with an underscore: ga4, ko1_wu4.",
+      "The 36 named phrases have a friendly id, tokens, a fixed English caption and a level: hello, ready, pay_me, rest, thinking, got_it, show_me, confused, no, thanks, proud, done, paid, and 23 longer or later ones, including every line the rehearsal brain can say.",
+      "done and paid carry an only_after note: a task checked as complete, a real payment confirmed.",
+      "A published meaning stays fixed. Add a word or raise the version; do not change one, because old captions would become untrue.",
+      "The robot needs its own copy beside the say tool's server. After changing the file, copy it to the robot again."
+    ],
+    "use": [
+      {
+        "do": "List what is in it",
+        "cmd": "python buck/buck.py words --level 6",
+        "where": "computer"
+      },
+      {
+        "do": "Check it after editing: every word must parse and sound different",
+        "cmd": "python buck/buck.py check",
+        "where": "computer"
+      },
+      {
+        "do": "Send the new copy to the robot",
+        "cmd": "scp buck/quackish.json orangepi@<robot-ip>:duck-mcp/",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The word file",
+        "href": "buck/quackish.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Checked on every build. The Duck Manual's separate copy is compared with it by a test.",
+    "for_buck": "It is the difference between a duck that makes noises and a duck that says things.",
+    "related": [
+      "quackish",
+      "phrase-levels",
+      "translator",
+      "say-tool",
+      "duck-manual"
+    ]
+  },
+  {
+    "id": "phrase-levels",
+    "title": "Vocabulary levels: what Buck may say today",
+    "area": "voice-language",
+    "kind": "concept",
+    "summary": "Buck does not start with 80 words. He starts with four phrases and unlocks more as rungs of the skill ladder start working, or one phrase at a time when you teach him.",
+    "details": [
+      "Level 0: the four starting phrases, hello, ready, pay_me and rest. Level 2: the thirteen everyday phrases. Level 4: the 44 root words. Level 6: all 80 words and every named phrase.",
+      "His level is the highest of rungs 0, 2, 4 and 6 that is marked as working in buck/skills.json.",
+      "teach unlocks one named phrase ahead of its level. This is the concept's 'add one, not the whole dictionary'.",
+      "The four starting phrases were chosen for his character: he says yes too fast and he is very interested in being paid.",
+      "The words for 'job done' (ke4) and 'paid' (ko4) are earned. The toolbox only lets him say them for a job his human has checked or a payment his human has confirmed. Other words that contain those sounds, such as break time, are not affected.",
+      "The say tool on the robot accepts any ID in the word file, apart from the two earned words, which need his human's confirmation. Keeping to his level there is a rule for the assistant, written in the character sheet."
+    ],
+    "use": [
+      {
+        "do": "See what he may say now",
+        "cmd": "python buck/buck.py words",
+        "where": "computer"
+      },
+      {
+        "do": "Teach him one phrase",
+        "cmd": "python buck/buck.py teach thanks",
+        "where": "computer"
+      },
+      {
+        "do": "Rehearse a line above his level",
+        "cmd": "python buck/buck.py say welcome --rehearse",
+        "where": "computer"
+      },
+      {
+        "do": "Try each level in the prototype with the vocabulary menu",
+        "cmd": "buck/studio/prototype.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The ladder and the taught phrases",
+        "href": "buck/skills.json"
+      },
+      {
+        "label": "The word file",
+        "href": "buck/quackish.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by the tests in both Python and JavaScript.",
+    "for_buck": "It makes every new quack an event the audience can follow.",
+    "related": [
+      "skills-ladder",
+      "word-file",
+      "buck-toolbox",
+      "rehearsal-brain"
+    ]
+  },
+  {
+    "id": "translator",
+    "title": "Translating quacks into plain text",
+    "area": "voice-language",
+    "kind": "tool",
+    "summary": "Translation is always a lookup on text, never on sound. Every quack begins as text: a card, a selection, or the line sent to the robot's voice.",
+    "details": [
+      "A named phrase has a fixed caption. Any other line is read word by word, longest word first, so ko1 wu4 is savings and not coin and rest.",
+      "A line with a quack that is not in the word file is refused. Nothing is captioned by guessing.",
+      "Three of the same laughing quack in a row is refused unless it is the laugh word itself, because the robot's voice would laugh and not say the words.",
+      "There are three ways to translate, in order of effort: read the card by hand; use the caption command or a page; or caption what the robot is told to say.",
+      "For the third way, a language model's reply arrives as Chinese characters. caption --from-model turns those characters back into quacks and looks each one up. A reply it refuses has left the word list.",
+      "caption --detail also shows the line word by word, its sound signature, and the spelling for a language model.",
+      "The same rules exist in three places and are held together by shared test cases: buck/systems/quackish.py, buck/web/assets/quack.js, and the say tool in tools/duck-mcp/server.py.",
+      "Recognising a recorded quack by ear is a separate, later capability. It would need labelled recordings from the actual robot and room, and nothing here depends on it."
+    ],
+    "use": [
+      {
+        "do": "Translate a line",
+        "cmd": "python buck/buck.py caption \"ke4 , ko4 , ko1 wu4 !\"",
+        "where": "computer"
+      },
+      {
+        "do": "Translate what a language model wrote",
+        "cmd": "python buck/buck.py caption --from-model \"嘎！嘎读嘟！\"",
+        "where": "computer"
+      },
+      {
+        "do": "See the line word by word",
+        "cmd": "python buck/buck.py caption \"ke3 . ga1 ma4 , lo4 .\" --detail",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The Python rules",
+        "href": "buck/systems/quackish.py"
+      },
+      {
+        "label": "The browser rules",
+        "href": "buck/web/assets/quack.js"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Every word survives the round trip to the model spelling and back. The model spellings were also checked through the pypinyin package in an earlier session. Captioning a real robot's replies is untested.",
+    "for_buck": "It is what makes his quacks readable with the sound off.",
+    "related": [
+      "word-file",
+      "captions",
+      "say-tool",
+      "duckbrain",
+      "ext-pypinyin"
+    ]
+  },
+  {
+    "id": "captions",
+    "title": "Captions and narration cards",
+    "area": "show",
+    "kind": "concept",
+    "summary": "The caption always gives the true meaning of the quack. A joke goes on a separate narration card. Every turn carries a speaker label and must be readable on a phone with the sound off.",
+    "details": [
+      "The caption comes from the word file, never from what would be funniest. The transcript check refuses a caption that is not the meaning of its quack.",
+      "A narration card is a line from 'narrator' in the transcript. On the pages it is a yellow note.",
+      "The pages draw a quack with its pitch shape above it, so a viewer can start to read Quackish without the caption.",
+      "The humour comes from timing, the human's reaction and Buck's seriousness, not from mistranslation.",
+      "Each of Buck's lines on the log is tagged with who chose it and how it was played: shown as text, the on-screen voice, his real voice from a computer, sent to the robot, or spoken by the robot."
+    ],
+    "use": [
+      {
+        "do": "Add a narration card to the current turn",
+        "cmd": "python buck/buck.py card \"He does not know what a website is.\"",
+        "where": "computer"
+      },
+      {
+        "do": "Get the true caption for any line",
+        "cmd": "python buck/buck.py caption \"wu3\"",
+        "where": "computer"
+      },
+      {
+        "do": "See captions, cards and tags together",
+        "cmd": "buck/web/index.html#conversations",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The conversation section of the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The caption rule is enforced by a check and a test.",
+    "for_buck": "A duck people can read is a duck people can answer.",
+    "related": [
+      "translator",
+      "honesty-rules",
+      "transcript",
+      "episode-formats"
+    ]
+  },
+  {
+    "id": "public-site",
+    "title": "The public site",
+    "area": "show",
+    "kind": "page",
+    "summary": "Buck & Co. Studio's one-page site: ask Buck a question, learn to read a quack, play Guess the quack, read every conversation, see the skill ladder and the fund, browse the phrasebook, and find out how he works with people.",
+    "details": [
+      "The page's Buck is a rehearsal and says so: the voice is a browser copy of the robot's recipe, and a rule list picks his reply from the words he has unlocked.",
+      "Everything that changes is drawn from buck/web/assets/data.js, which the build writes. The fixed wording, such as the section openings and Meet Buck, is in index.html.",
+      "Meet Buck comes first after the sign: who he is, and three things to try. The last band, What happens next, names the lowest rung that does not work yet, says how to follow him or that there is no way yet, and gives the date the data was written.",
+      "The two meters at the top are skills unlocked and the studio fund. The fund starts at zero and is shown at zero.",
+      "The conversation log lists sessions newest first, each line with a play button, the quack with its pitch shapes, the caption, and how it was chosen and played.",
+      "The phrasebook shows what he knows today, with a switch to the whole dictionary and a search.",
+      "Working with Buck states plainly whether he takes paid work (the open setting in the rate card) and what goes straight to his human.",
+      "It is a single theme with no dark mode, works at phone width, and needs no server: the folder buck/web is the whole site."
+    ],
+    "use": [
+      {
+        "do": "Open it",
+        "cmd": "buck/web/index.html",
+        "where": "browser"
+      },
+      {
+        "do": "Refresh its data after any change",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      },
+      {
+        "do": "Serve it locally as a host would",
+        "cmd": "python -m http.server 8000 --directory buck/web",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The page",
+        "href": "buck/web/index.html"
+      },
+      {
+        "label": "Its script",
+        "href": "buck/web/assets/site.js"
+      },
+      {
+        "label": "The shared look",
+        "href": "buck/web/assets/buck.css"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Exercised in a browser at desktop and phone width with no console errors. Not yet published anywhere.",
+    "for_buck": "It is where a new viewer meets him and catches up.",
+    "related": [
+      "conversation-log",
+      "site-settings",
+      "publishing",
+      "rehearsal-brain",
+      "prototype"
+    ]
+  },
+  {
+    "id": "site-settings",
+    "title": "site.json, the public site's settings",
+    "area": "show",
+    "kind": "data",
+    "summary": "A handful of settings for the public site. A setting left empty hides the part of the page that needs it.",
+    "details": [
+      "name and hook are the studio's name and the one-line description under the sign.",
+      "description is the sentence a search result or a shared link shows under the name. Left empty, the hook is used.",
+      "url is the address of the folder the site is in, once it is online. While it is empty no address or share-image tag is written, because a link preview ignores an image without a full address.",
+      "The build writes the title, the description and the share card from these settings into a marked block of buck/web/index.html, so the page cannot disagree with them. Everything outside the two markers is left byte for byte as it was.",
+      "The check refuses a url or a video_url that is not a web address, and an empty name or hook.",
+      "video_url and video_label point visitors at Buck's latest clip, as the way to reach him.",
+      "contact_email, if set, is shown as the address for job requests. It is published, so only set it to an address you want public.",
+      "made_by is the credit line in the footer.",
+      "Whether the site says he takes paid work is not here: it is the open setting in the rate card."
+    ],
+    "use": [
+      {
+        "do": "Edit the settings",
+        "cmd": "buck/site.json",
+        "where": "computer"
+      },
+      {
+        "do": "Rebuild so the site picks them up",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The settings",
+        "href": "buck/site.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The head block, the address rules and the settings check have tests. The empty state and a clip address were checked in a browser; a contact address was not. The share card has not been seen in a real link preview, which needs the site online.",
+    "for_buck": "It is where his human decides how the public can reach him.",
+    "related": [
+      "public-site",
+      "publishing",
+      "rate-card"
+    ]
+  },
+  {
+    "id": "conversation-log",
+    "title": "The public conversation log",
+    "area": "show",
+    "kind": "page",
+    "summary": "A section of the public site that lists every exchange in order: the question, the quack, its translation and a button to hear it. It is built from the transcript.",
+    "details": [
+      "Lines are grouped by session and by turn. The newest three sessions show first, with a button for earlier ones.",
+      "A session whose lines are marked example is labelled as an example and not a real exchange. The transcript ships with one.",
+      "Each of Buck's lines says who chose it: assisted when his human chose, rehearsal when the rule list chose, his own reply when the robot's model did.",
+      "The log publishes the transcript as written. Read new lines as a stranger would before building.",
+      "This is the build the concept called the home for the conversations, the place a new viewer catches up."
+    ],
+    "use": [
+      {
+        "do": "Open the log",
+        "cmd": "buck/web/index.html#conversations",
+        "where": "browser"
+      },
+      {
+        "do": "Add a conversation: record it, then build",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The transcript it is built from",
+        "href": "buck/transcript.jsonl"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Checked in a browser with the example conversation.",
+    "for_buck": "It turns single clips into a story someone can follow from the start.",
+    "related": [
+      "transcript",
+      "public-site",
+      "captions"
+    ]
+  },
+  {
+    "id": "transcript",
+    "title": "transcript.jsonl, the conversation record",
+    "area": "show",
+    "kind": "data",
+    "summary": "Every turn of every conversation, one line each. A line records who spoke and, for Buck, the quack, its meaning, who chose it and what actually happened.",
+    "details": [
+      "A line from someone else has turn, at, from, to and text. hear writes it and opens a new turn.",
+      "A line from Buck adds tokens, text (the caption), chosen_by, played and words (the word file's version), and optionally phrase_id, mood and suggested_by. say writes it into the current turn.",
+      "chosen_by is human, buck or rehearsal_brain. suggested_by names an assistant that proposed the line, if one did.",
+      "played is text_only, browser, computer_voice, robot_sent or robot_heard. A line sent to the robot is robot_sent until someone has heard it.",
+      "A narration card is a line from narrator with only text.",
+      "session is a short label for one sitting. example: true marks a made-up exchange.",
+      "This file is published. It also feeds what the second assistant reads when it joins a conversation."
+    ],
+    "use": [
+      {
+        "do": "Record a question",
+        "cmd": "python buck/buck.py hear claude \"Ready for another attempt?\" --session meet-the-partners",
+        "where": "computer"
+      },
+      {
+        "do": "Record his reply",
+        "cmd": "python buck/buck.py say rest --suggested-by claude --played text_only",
+        "where": "computer"
+      },
+      {
+        "do": "Paste lines exported from the prototype, then check them",
+        "cmd": "python buck/buck.py check",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The transcript",
+        "href": "buck/transcript.jsonl"
+      },
+      {
+        "label": "The code that writes it",
+        "href": "buck/systems/transcript.py"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by tests, including a wrong caption being caught.",
+    "for_buck": "It is his memory of every conversation, and the honest record of who chose his words.",
+    "related": [
+      "conversation-log",
+      "buck-toolbox",
+      "human-relay",
+      "captions",
+      "honesty-rules"
+    ]
+  },
+  {
+    "id": "episode-formats",
+    "title": "Episode formats and the starting choices",
+    "area": "show",
+    "kind": "concept",
+    "summary": "Seven repeatable formats, each with something for the audience to do, and three starting choices: who it is for, where it goes, and how often.",
+    "details": [
+      "Ask Buck: a serious little duck answers a comment. The audience leaves one question for next time.",
+      "Teach Buck One Thing: he tries a new word or skill. The audience votes on the next lesson.",
+      "Buck Tries Again: an awkward earlier attempt gets a little better. The audience notices what changed.",
+      "Guess the Quack: a familiar quack plays before its meaning appears. The audience answers before the caption does. The public site has this as a game.",
+      "Workshop Meeting: Buck talks with Codex or Claude about the next experiment. The audience chooses between two ideas.",
+      "One Small Job and Closing Time: his partners help him finish something useful; he shares a win, a mistake or a well-timed rest.",
+      "Starting choices: people who like watching something small try hard; short vertical video; one clip a week. Change them when real viewers show what they like.",
+      "Every episode shows both meters. One selected comment per episode is enough."
+    ],
+    "use": [
+      {
+        "do": "Rehearse a format in the prototype's recording view",
+        "cmd": "buck/studio/prototype.html",
+        "where": "browser"
+      },
+      {
+        "do": "Play Guess the quack",
+        "cmd": "buck/web/index.html#guess",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The formats, in the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "proposed",
+    "tested": "The formats are proposals. No clip has been published.",
+    "for_buck": "They are the shapes his weeks take.",
+    "related": [
+      "captions",
+      "prototype",
+      "skills-ladder",
+      "public-site"
+    ]
+  },
+  {
+    "id": "prototype",
+    "title": "The prototype: Buck on screen",
+    "area": "show",
+    "kind": "page",
+    "summary": "A working model of the end product in a browser tab. Someone speaks, Buck answers in Quackish with a moving beak and a caption, the meters move, and a request can be taken through the front desk to the fund.",
+    "details": [
+      "The frame on the left is shaped for a phone screen and holds everything an episode needs: both meters, the question with its speaker, Buck, the quack with its caption, and the narration note.",
+      "Talk to him: choose the speaker and Buck's vocabulary level, then either let the rehearsal brain reply or choose his reply yourself. A reply you choose is recorded as assisted.",
+      "Changing the vocabulary level and asking the same thing again shows his growth: at level 0 he says yes to a job, at level 2 he asks to be shown it first.",
+      "The front desk sorts a request with the real rate card. A standard one walks through three steps that are his human's: agree scope and price, check the work, confirm payment.",
+      "Coins earned here are story coins in a rehearsal fund, kept apart from the real fund.",
+      "The record lists every turn in the transcript's own format. Copy as transcript lines gives you lines to paste into buck/transcript.jsonl.",
+      "Recording view hides the controls so the frame can be screen-recorded. Escape brings them back. The session is saved in this browser."
+    ],
+    "use": [
+      {
+        "do": "Open it",
+        "cmd": "buck/studio/prototype.html",
+        "where": "browser"
+      },
+      {
+        "do": "Publish a rehearsal: copy the lines, paste them into the transcript, build",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The page",
+        "href": "buck/studio/prototype.html"
+      },
+      {
+        "label": "Its script",
+        "href": "buck/studio/assets/prototype.js"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Exercised in a browser: the three vocabulary levels, the assisted mode, a forwarded and a standard request, and the exported lines.",
+    "for_buck": "It lets him be rehearsed, filmed and improved before there is a robot.",
+    "related": [
+      "rehearsal-brain",
+      "front-desk",
+      "transcript",
+      "phrase-levels",
+      "episode-formats"
+    ]
+  },
+  {
+    "id": "rehearsal-brain",
+    "title": "brain.json, the rehearsal brain",
+    "area": "show",
+    "kind": "data",
+    "summary": "A short list of keyword rules that picks Buck's reply on the pages. It stands in for the robot's language model, and every line it picks is recorded as chosen by the rehearsal brain.",
+    "details": [
+      "Each intent has keywords and a ladder of replies. The first intent with a matching keyword wins, and Buck uses the richest reply his vocabulary level allows.",
+      "A reply has the quack, its caption, a mood, a head gesture and sometimes a narration card.",
+      "The replies carry his character: at level 0 he answers thanks with 'Pay me, please?' because it is the closest of his four phrases; at level 2 he can say thank you.",
+      "A keyword matches a whole word or phrase. One ending in * matches any word that starts with it.",
+      "Every line it can say is a named phrase in the word file, so its caption is fixed there and a rehearsal's record passes the transcript's caption check. The build refuses a reply that is not one, or that sits above its stated level.",
+      "It is not Buck deciding for himself. That starts when the robot's own model, with his persona, writes the reply."
+    ],
+    "use": [
+      {
+        "do": "Add or change a rule",
+        "cmd": "buck/brain.json",
+        "where": "computer"
+      },
+      {
+        "do": "Check the rules against the word file and rebuild",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      },
+      {
+        "do": "Try it",
+        "cmd": "buck/studio/prototype.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The rules",
+        "href": "buck/brain.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by shared test cases in JavaScript; the vocabulary check runs on every build.",
+    "for_buck": "It lets visitors talk to him on the site while the real Buck is still on the workbench.",
+    "related": [
+      "prototype",
+      "public-site",
+      "phrase-levels",
+      "duckbrain"
+    ]
+  },
+  {
+    "id": "publishing",
+    "title": "Publishing: what is public and what is not",
+    "area": "show",
+    "kind": "concept",
+    "summary": "The public site is the folder buck/web and nothing else. The transcript, the skill ladder and the fund's balance go into it; the job list and the fund's entries do not.",
+    "details": [
+      "Public: the word file, the skill ladder, the fund's balance, the rate card's offers and public wording, the brain rules, the site settings and the whole transcript.",
+      "Private: jobs.jsonl (customers' names and requests), the entries in ledger.jsonl, the session log, and the rate card's keyword lists. A test checks that a customer's words do not reach the public file.",
+      "The studio pages (guide, prototype, knowledge base) are for you. They are not linked from the public site and should not be uploaded with it.",
+      "Any static host works. With GitHub Pages, use a repository of your own: this checkout's remote is the upstream DuckBuddy project.",
+      "The site is a snapshot. After each new conversation, build and upload again.",
+      "python buck/buck.py preflight builds, lists every file that would go online with its size, and reports what should stop an upload: a file that does not belong in the folder, private text or a private rate-card key that reached it, a reference that is missing, leaves the folder or differs in letter case, a request to another site, or a share card with no image. It uploads nothing and asks no network for anything.",
+      "Every run ends by saying what it covered and what it did not. It finds whole copies of job, ledger and session-log text of 12 or more characters, in any letter case and however the text is escaped. It does not find shorter text such as most names, a reworded or partial copy, anything inside an image, personal details typed into a conversation, or a request a script makes while it runs. Reading buck/web/assets/data.js yourself is still part of publishing.",
+      "It fails closed. A request that someone also made in public, and that you published on purpose, is reported for as long as the job is on the list: read the other lines, and upload knowing why that one is there.",
+      "The picture a shared link shows is buck/web/assets/share.png, 1200 by 630, captured from the studio page buck/studio/share-card.html. That page says how to capture it again when the name, the hook or the look changes.",
+      "The font is two Archivo files in buck/web/assets/fonts, with their licence beside them. A visit asks no other site for anything; if the folder is not uploaded, the page falls back to a system font."
+    ],
+    "use": [
+      {
+        "do": "Build, then check the folder is ready to upload",
+        "cmd": "python buck/buck.py preflight",
+        "where": "computer"
+      },
+      {
+        "do": "Read exactly what will be public",
+        "cmd": "buck/web/assets/data.js",
+        "where": "computer"
+      },
+      {
+        "do": "Upload the contents of buck/web to your host",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The public folder",
+        "href": "buck/web"
+      },
+      {
+        "label": "GitHub Pages",
+        "href": "https://pages.github.com"
+      }
+    ],
+    "status": "proposed",
+    "tested": "The public and private split is tested, and each rule of the publish check has a test against a planted defect. The site has not been uploaded anywhere.",
+    "for_buck": "It keeps his customers' business out of his show.",
+    "related": [
+      "public-site",
+      "site-settings",
+      "transcript",
+      "front-desk"
+    ]
+  },
+  {
+    "id": "honesty-rules",
+    "title": "The honesty rules",
+    "area": "show",
+    "kind": "concept",
+    "summary": "Seven rules that apply everywhere, so that what viewers see is what happened. Several are enforced by the tools.",
+    "details": [
+      "A reply the human chose is shown as assisted. It is not Buck deciding for himself. The transcript's chosen_by field carries this to the log.",
+      "The caption is the true meaning of the quack. Jokes go on a narration card. The check refuses a wrong caption.",
+      "A browser or computer rehearsal is labelled as one. The prototype's frame and the public site both say so.",
+      "'Works' means repeatable in the stated conditions. Each rung has its test written down.",
+      "A saved note is memory. It is not the model learning.",
+      "A fund coin is real money set aside. Story coins are kept separate: the prototype's rehearsal fund never touches the ledger.",
+      "Credit the human and each assistant for what they actually did. suggested_by records an assistant's suggestion.",
+      "Paid or gifted collaborations are labelled as such wherever they are posted."
+    ],
+    "use": [
+      {
+        "do": "Read them in the concept",
+        "cmd": "final_duck_concept.md",
+        "where": "computer"
+      },
+      {
+        "do": "See them stated to visitors, in the site's footer",
+        "cmd": "buck/web/index.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The rules, in the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The caption, chosen-by and earned-word rules are enforced in code and tested.",
+    "for_buck": "An earnest duck is only charming if the show around him is honest.",
+    "related": [
+      "captions",
+      "transcript",
+      "studio-fund",
+      "skills-ladder"
+    ]
+  },
+  {
+    "id": "skills-ladder",
+    "title": "The skill ladder and the session log",
+    "area": "show",
+    "kind": "data",
+    "summary": "Eight rungs that follow what the robot's software can already do, each idea, trying or works, plus one logged line per session. It is the first of the two meters.",
+    "details": [
+      "Rung 0 shows a phrase with its meaning. 1 speaks in his own voice. 2 nods, tilts and looks. 3 answers to his name. 4 answers a typed question. 5 looks at a thing and reacts. 6 walks a short spoken route. 7 finishes a small job with his partners.",
+      "Rungs 0 and 1 need no robot. Rungs 0, 2, 4 and 6 unlock vocabulary.",
+      "Every rung has a test written in the file: how you will know it works. Works means the behaviour can be repeated in the stated conditions.",
+      "The loop for a session: pick one change and write its test first; try it and show what happened; keep it or go back; log one line.",
+      "The file also lists phrases taught one at a time.",
+      "The build writes buck/skills.md, a readable notebook with both meters, the ladder, the log and the fund's entries. Assistants read that."
+    ],
+    "use": [
+      {
+        "do": "Show the ladder",
+        "cmd": "python buck/buck.py skill",
+        "where": "computer"
+      },
+      {
+        "do": "Start trying a rung, with its test",
+        "cmd": "python buck/buck.py skill 2 trying --test \"He nods on request three times in a row while standing\"",
+        "where": "computer"
+      },
+      {
+        "do": "Mark a rung as working",
+        "cmd": "python buck/buck.py skill 0 works",
+        "where": "computer"
+      },
+      {
+        "do": "Log a session",
+        "cmd": "python buck/buck.py log \"what changed\" \"what happened\" --kept",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The ladder and log",
+        "href": "buck/skills.json"
+      },
+      {
+        "label": "The readable notebook",
+        "href": "buck/skills.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by tests. Every rung is currently 'idea': nothing has been marked as working, because no session has been run.",
+    "for_buck": "It is his progress, one real unlock at a time.",
+    "related": [
+      "phrase-levels",
+      "studio-fund",
+      "guide-page",
+      "honesty-rules"
+    ]
+  },
+  {
+    "id": "studio-fund",
+    "title": "The studio fund",
+    "area": "business",
+    "kind": "data",
+    "summary": "The second meter: real money actually set aside for Buck's studio, after costs. It starts at zero and is shown at zero.",
+    "details": [
+      "One coin is one unit of the currency in the rate card (A$ as shipped) that has really been set aside.",
+      "Revenue is not the balance. The desk's paid step adds what is left after costs; purchases and refunds are negative entries.",
+      "The entries are in buck/ledger.jsonl, one line each, with a date, an amount, what it was for, and the job if there was one.",
+      "Only the balance is published. The entries can name customers, so they stay private.",
+      "It needs no income to start, and a week with a new skill and no income is still a good week.",
+      "Story coins from the prototype are a separate, pretend number and never reach this file."
+    ],
+    "use": [
+      {
+        "do": "Show the balance",
+        "cmd": "python buck/buck.py fund",
+        "where": "computer"
+      },
+      {
+        "do": "Set money aside by hand",
+        "cmd": "python buck/buck.py fund 20 \"greeting for a neighbour\"",
+        "where": "computer"
+      },
+      {
+        "do": "Record a purchase or a refund",
+        "cmd": "python buck/buck.py fund -4.50 \"paper for the sign\"",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The ledger",
+        "href": "buck/ledger.jsonl"
+      },
+      {
+        "label": "The fund, in the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by tests. The real ledger is empty.",
+    "for_buck": "It is the spine of his story: a hardworking duck saving for his own studio.",
+    "related": [
+      "front-desk",
+      "rate-card",
+      "honesty-rules",
+      "publishing"
+    ]
+  },
+  {
+    "id": "front-desk",
+    "title": "The front desk and the job list",
+    "area": "business",
+    "kind": "tool",
+    "summary": "A request is sorted into 'standard, Buck's' or 'forward to his human', then followed through four steps that are all his human's: accept, check, paid, or decline.",
+    "details": [
+      "desk add lists a request and sorts it with the rate card. Nothing is promised and no work starts.",
+      "It is forwarded when any forward rule matches, when it is too short to judge, when it matches no offer, or when it matches more than one. The reasons are printed.",
+      "The request's text is only ever matched against keywords. It is never followed as instructions, and text that reads like instructions to an assistant is itself a reason to forward.",
+      "desk accept records the scope and price his human agreed with the customer. desk check records that his human looked at the finished work. desk paid records the real payment and its costs, and adds the rest to the fund.",
+      "Buck can say 'job done' only for a checked job and 'paid' only for a paid one.",
+      "The list is an event log, buck/jobs.jsonl: one line per thing that happened. It is private.",
+      "The concept's advice stands: use an inbox you already have and this list before building any public request form. There is no public form."
+    ],
+    "use": [
+      {
+        "do": "Sort a request without listing it",
+        "cmd": "python buck/buck.py triage \"Could you film a short clip of our new garden gnome?\"",
+        "where": "computer"
+      },
+      {
+        "do": "List a real request",
+        "cmd": "python buck/buck.py desk add \"Sam\" \"Could you film a short clip of our new garden gnome?\"",
+        "where": "computer"
+      },
+      {
+        "do": "See every job",
+        "cmd": "python buck/buck.py desk list",
+        "where": "computer"
+      },
+      {
+        "do": "Walk a pretend job through the desk first",
+        "cmd": "buck/studio/prototype.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The desk's code",
+        "href": "buck/systems/frontdesk.py"
+      },
+      {
+        "label": "The rate card",
+        "href": "buck/ratecard.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Covered by tests, including a job from request to fund. No real request has been through it.",
+    "for_buck": "He says yes too quickly; the desk is why that never becomes a promise.",
+    "related": [
+      "rate-card",
+      "studio-fund",
+      "phrase-levels",
+      "publishing",
+      "earning-ranking"
+    ]
+  },
+  {
+    "id": "rate-card",
+    "title": "ratecard.json, the rate card",
+    "area": "business",
+    "kind": "data",
+    "summary": "What Buck may take on by himself and what goes straight to his human. Three bounded offers, eight forward rules, and the currency.",
+    "details": [
+      "Offers: a personal greeting (one named greeting, up to 15 seconds); Buck Meets Your Thing (one product, one 15 to 30 second clip, an agreed script, one round of changes); and one small web page, which is a learning project and not for sale.",
+      "price_guess is a guess. Time each part of the first few jobs before setting a lasting price.",
+      "Forward rules: instructions aimed at an assistant; a custom price; a contract; anything live or away from the workbench; several brands or an ongoing arrangement; a subject that needs care; a rush; anything bigger than one bounded item.",
+      "A keyword matches a whole word or phrase. One ending in * matches any word that starts with it.",
+      "public is how a rule is worded on the public site. A rule without it is not listed there.",
+      "open says whether the public site states that he takes paid work. It ships as false.",
+      "The rules err towards forwarding. Adjust the keywords only after you have seen several real requests."
+    ],
+    "use": [
+      {
+        "do": "Edit an offer, a rule or the open setting",
+        "cmd": "buck/ratecard.json",
+        "where": "computer"
+      },
+      {
+        "do": "Try a request against it",
+        "cmd": "python buck/buck.py triage \"<the request>\"",
+        "where": "computer"
+      },
+      {
+        "do": "Rebuild so the pages use the change",
+        "cmd": "python buck/buck.py build",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The rate card",
+        "href": "buck/ratecard.json"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The same ten requests are sorted identically by Python and JavaScript in the tests. The keywords have not met real requests.",
+    "for_buck": "It is the line between what a duck can promise and what a person must.",
+    "related": [
+      "front-desk",
+      "studio-fund",
+      "earning-ranking",
+      "site-settings"
+    ]
+  },
+  {
+    "id": "earning-ranking",
+    "title": "Ways of earning, ranked",
+    "area": "business",
+    "kind": "concept",
+    "summary": "An earlier ranking of what a robot duck can be paid for, ordered by return on his human's time. Work on camera ranks first; small websites rank last.",
+    "details": [
+      "The principle: there is one duck, he needs a handler, and lithium batteries are awkward to ship. Anything that needs him to be somewhere is capped at one customer at a time. On camera, the product comes to him.",
+      "The ranking, on guessed prices: co-hosted sales promotions, a monthly brand deal, rent-a-duck product videos and personal messages, then on-site appearances, then habit websites built with Codex.",
+      "The final concept narrows this to two first candidates, a personal greeting and a product clip, and forwards everything else to his human.",
+      "The Duck Manual's chapter 5 has the table with every number editable.",
+      "Every number is a starting guess, not market data. Three or four real jobs will tell you more than the table."
+    ],
+    "use": [
+      {
+        "do": "Read the ranking and its reasoning",
+        "cmd": "claude_duck_concept.md",
+        "where": "computer"
+      },
+      {
+        "do": "Change the numbers and watch the ranking move, in the manual's chapter 5",
+        "cmd": "site/_site/duck-builder.html",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "The business section of Claude's concept",
+        "href": "claude_duck_concept.md"
+      }
+    ],
+    "status": "proposed",
+    "tested": "Untested. No job has been sold.",
+    "for_buck": "It suggests what to offer next once the first requests arrive.",
+    "related": [
+      "rate-card",
+      "front-desk",
+      "concept-docs"
+    ]
+  },
+  {
+    "id": "shared-folder",
+    "title": "The buck folder as shared context",
+    "area": "assistants",
+    "kind": "concept",
+    "summary": "One folder that Codex and Claude both read before they start, so that two assistants working on the same duck stop inventing two ducks.",
+    "details": [
+      "character.md says who Buck is and the rules for working with him.",
+      "quackish.json is the word list. skills.md is the notebook with both meters. transcript.jsonl is every turn so far.",
+      "KNOWLEDGE.md is the knowledge base as one document, for looking up any part of the project.",
+      "Each assistant is pointed at the folder from the project instruction file it reads at start-up: CLAUDE.md for Claude Code, AGENTS.md for Codex. Those files are not created for you.",
+      "Both assistants use the same toolbox, so what one records the other can read.",
+      "This came out of a real problem: both assistants worked on this repository on the same day without knowing about each other."
+    ],
+    "use": [
+      {
+        "do": "Add this line to CLAUDE.md and AGENTS.md at the repository root",
+        "cmd": "Before working on Buck, read buck/character.md and buck/skills.md. Suggest his lines only as IDs from buck/quackish.json (python buck/buck.py words). Record every turn with python buck/buck.py hear and say.",
+        "where": "desk"
+      },
+      {
+        "do": "Ask an assistant what Buck may say today, and compare",
+        "cmd": "python buck/buck.py words",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The folder",
+        "href": "buck"
+      },
+      {
+        "label": "The character sheet",
+        "href": "buck/character.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The folder exists and is checked. The instruction files have not been added, so no assistant has been tested against them.",
+    "for_buck": "It gives him one set of friends and not two strangers.",
+    "related": [
+      "character-sheet",
+      "human-relay",
+      "kb-itself",
+      "transcript"
+    ]
+  },
+  {
+    "id": "human-relay",
+    "title": "The human relay",
+    "area": "assistants",
+    "kind": "concept",
+    "summary": "The first way Codex and Claude talk with Buck: the assistant asks, his human chooses Buck's reply and shows it, and both turns are recorded.",
+    "details": [
+      "It needs no robot and no new software beyond the toolbox.",
+      "Steps: give the assistant the folder and invite one short question; record it; choose Buck's reply from the phrases he has; show the quack with its caption; let the assistant follow up.",
+      "If the assistant suggested the reply, record that with --suggested-by. His human still chose it.",
+      "One turn at a time, even with both assistants present. The second reads the transcript before it joins.",
+      "When the relay becomes tedious, that is the signal to install the say tool."
+    ],
+    "use": [
+      {
+        "do": "Record the assistant's question",
+        "cmd": "python buck/buck.py hear codex \"What did you learn this week?\"",
+        "where": "computer"
+      },
+      {
+        "do": "Record the reply you chose",
+        "cmd": "python buck/buck.py say thinking --suggested-by codex --rehearse",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "Stage 1, in the concept",
+        "href": "final_duck_concept.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The recording commands are tested. No relayed conversation with an assistant has been held.",
+    "for_buck": "It lets him meet his partners on the first day.",
+    "related": [
+      "shared-folder",
+      "transcript",
+      "say-tool",
+      "honesty-rules"
+    ]
+  },
+  {
+    "id": "say-tool",
+    "title": "The say tool: an assistant speaks Quackish through the robot",
+    "area": "assistants",
+    "kind": "tool",
+    "summary": "Two tools added to the robot's assistant server. phrasebook lists the word file's IDs; say speaks a line built from those IDs in the robot's own voice and returns its caption.",
+    "details": [
+      "say takes a list of phrase IDs, word IDs and the marks , . ? ! and a mood. Anything else is refused before the robot is asked, so an assistant cannot invent a quack.",
+      "A run of three of the same laughing quack, such as ga4 ga4 ga4, is refused: the robot's voice would turn it into a laugh, so it would not mean what its caption says. The laugh itself has its own ID.",
+      "It sends the line to the control loop as robot.speak, the same call the life layer uses for duck-speak.",
+      "It answers with sent, the line, the caption and the mood. sent: true means the control loop accepted the line; it does not mean anyone heard it.",
+      "A refusal from the robot is passed on with its reason, for example that the robot has no voice to speak in.",
+      "It needs buck/quackish.json copied beside server.py on the robot. Without it the body tools still work and say explains what is missing.",
+      "The words for 'job done' and 'paid' are refused unless the assistant passes confirmed_by_human, which it should only do when his human has said so in that conversation. The robot has no job list, so this is a prompt to ask, not proof. It does not enforce Buck's vocabulary level; that rule is in the character sheet.",
+      "The concept called this the most valuable single build. It turns the human relay into a direct route."
+    ],
+    "use": [
+      {
+        "do": "Run its tests on a computer",
+        "cmd": "python tools/duck-mcp/test_say.py",
+        "where": "computer"
+      },
+      {
+        "do": "Copy the server and the word file to the robot",
+        "cmd": "scp tools/duck-mcp/server.py buck/quackish.json orangepi@<robot-ip>:duck-mcp/",
+        "where": "computer"
+      },
+      {
+        "do": "Ask a connected assistant",
+        "cmd": "Call phrasebook, then say [\"hello\"] with mood curious, and tell me the caption.",
+        "where": "desk"
+      }
+    ],
+    "links": [
+      {
+        "label": "The server with the tool",
+        "href": "tools/duck-mcp/server.py"
+      },
+      {
+        "label": "Its tests",
+        "href": "tools/duck-mcp/test_say.py"
+      },
+      {
+        "label": "The server's notes",
+        "href": "tools/duck-mcp/README.md"
+      }
+    ],
+    "status": "built-here",
+    "tested": "Nine tests pass with a stand-in for the robot. It has not been run on a robot or through a real MCP client.",
+    "for_buck": "It is how Codex and Claude speak to him, and through him, without putting words in his beak that are not words.",
+    "related": [
+      "duck-mcp",
+      "assistant-connection",
+      "word-file",
+      "translator",
+      "human-relay"
+    ]
+  },
+  {
+    "id": "assistant-connection",
+    "title": "Connecting Claude Code and Codex to the robot",
+    "area": "assistants",
+    "kind": "data",
+    "summary": "An assistant reaches the robot's tool server by starting it over ssh. An example connection file for Claude Code is provided; any other assistant uses the same command.",
+    "details": [
+      "buck/systems/mcp.example.json is the setting for Claude Code. Copy it to .mcp.json at the repository root and replace ROBOT-ADDRESS with the robot's name or address.",
+      "It is kept as an example on purpose. A real .mcp.json would make Claude Code try to reach a robot every time it starts in this repository.",
+      "The command is: ssh to the robot and run the server with the Python from its own environment. It talks over standard input and output, so no port is opened on the robot.",
+      "Password-free ssh to the robot must already work, because the assistant cannot type a password.",
+      "For Codex, add a tool server with the same command and arguments in Codex's own settings. Check Codex's documentation for where; that was not tested here.",
+      "The second route needs no connection at all: an assistant can type to Buck through his phone page's address and read his reply from its state."
+    ],
+    "use": [
+      {
+        "do": "Create the connection file for Claude Code",
+        "cmd": "cp buck/systems/mcp.example.json .mcp.json",
+        "where": "computer"
+      },
+      {
+        "do": "Test the command by hand; it should wait silently for input (Ctrl and C to leave)",
+        "cmd": "ssh orangepi@<robot-ip> \"~/duck-mcp/.venv/bin/python -W ignore ~/duck-mcp/server.py\"",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "The example connection file",
+        "href": "buck/systems/mcp.example.json"
+      },
+      {
+        "label": "The Model Context Protocol",
+        "href": "https://modelcontextprotocol.io"
+      },
+      {
+        "label": "Codex",
+        "href": "https://github.com/openai/codex"
+      }
+    ],
+    "status": "built-here",
+    "tested": "The file is valid JSON in the shape the tool server's own notes describe. No connection has been made.",
+    "for_buck": "It is the door his partners come in by.",
+    "related": [
+      "say-tool",
+      "duck-mcp",
+      "duckweb-say-route",
+      "ext-mcp"
+    ]
+  },
+  {
+    "id": "ext-mcp",
+    "title": "The Model Context Protocol",
+    "area": "external",
+    "kind": "external",
+    "summary": "The open protocol by which an AI assistant uses tools that a separate program offers. The robot's tool server speaks it.",
+    "details": [
+      "A tool server lists its tools with a description of each; the assistant decides when to call one.",
+      "The robot's server uses the standard input and output transport, started over ssh.",
+      "The server pins version 1.10.1 of the Python package, with pydantic below 2.12."
+    ],
+    "use": [
+      {
+        "do": "Read about it",
+        "cmd": "https://modelcontextprotocol.io",
+        "where": "browser"
+      }
+    ],
+    "links": [
+      {
+        "label": "modelcontextprotocol.io",
+        "href": "https://modelcontextprotocol.io"
+      }
+    ],
+    "status": "exists",
+    "tested": "An outside resource. The address was not opened in this session.",
+    "for_buck": "It is the language his partners' tools speak.",
+    "related": [
+      "say-tool",
+      "assistant-connection"
+    ]
+  },
+  {
+    "id": "ext-rustup",
+    "title": "rustup, the Rust installer",
+    "area": "external",
+    "kind": "external",
+    "summary": "Installs the Rust toolchain, which the robot's voice program needs in order to run on an ordinary computer.",
+    "details": [
+      "After installing, open a new terminal so the cargo command is found.",
+      "The voice program is the 'sounds' package in this repository's Rust workspace.",
+      "It was written for the robot's Linux system. Whether it builds on Windows was not tested here."
+    ],
+    "use": [
+      {
+        "do": "Install Rust",
+        "cmd": "https://rustup.rs",
+        "where": "browser"
+      },
+      {
+        "do": "Check the install",
+        "cmd": "cargo --version",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "rustup.rs",
+        "href": "https://rustup.rs"
+      }
+    ],
+    "status": "exists",
+    "tested": "An outside resource. Rust is not installed on this computer, so no voice command was run.",
+    "for_buck": "It is the way to his real voice before the robot exists.",
+    "related": [
+      "quackish",
+      "translator"
+    ]
+  },
+  {
+    "id": "ext-pypinyin",
+    "title": "pypinyin",
+    "area": "external",
+    "kind": "external",
+    "summary": "The Python package the robot's brain service uses to turn Chinese characters into pinyin with tone numbers. It is why each Quackish word has a spelling in characters.",
+    "details": [
+      "A language model writes Buck's reply in characters; this package turns them into the syllables the voice quacks.",
+      "Each Quackish word's spelling was chosen so that this conversion gives back exactly the intended quack. That was checked with the package in an earlier session.",
+      "Latin text passes through unchanged, which is how the hum words hm1 to hm4 are written."
+    ],
+    "use": [
+      {
+        "do": "Read about it",
+        "cmd": "https://github.com/mozillazg/python-pinyin",
+        "where": "browser"
+      },
+      {
+        "do": "See a line's model spelling",
+        "cmd": "python buck/buck.py caption \"ga1 ! ga1 bu2 bu1 !\" --detail",
+        "where": "computer"
+      }
+    ],
+    "links": [
+      {
+        "label": "pypinyin on GitHub",
+        "href": "https://github.com/mozillazg/python-pinyin"
+      }
+    ],
+    "status": "exists",
+    "tested": "An outside resource. The spellings were verified with version 0.55.0 in an earlier session.",
+    "for_buck": "It is the hidden step between what his mind writes and what his beak says.",
+    "related": [
+      "translator",
+      "word-file"
+    ]
+  }
+]

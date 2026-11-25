@@ -1,0 +1,664 @@
+{
+  "about": "The rehearsal brain: a small set of keyword rules that stands in for the robot's language model in the on-screen prototype. It is not Buck deciding for himself and every line it picks is recorded as chosen by rehearsal_brain. The first matching intent wins. Each reply names the vocabulary level it needs; Buck uses the richest reply his current level allows. 'card' is a narration card for the joke, kept apart from the caption. A keyword matches a whole word or phrase; one ending in * matches any word that starts with it. 'desk' holds his lines for the front-desk walk-through: a request forwarded, a job checked, a payment confirmed.",
+  "intents": [
+    {
+      "id": "stop",
+      "match": [
+        "stop",
+        "enough",
+        "quiet",
+        "shush",
+        "no more"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sleepy",
+          "gesture": "none",
+          "card": "He had no word for stopping, so he left."
+        },
+        {
+          "level": 2,
+          "say": "ti4",
+          "text": "Got it.",
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "match": [
+        "bye",
+        "goodbye",
+        "see you",
+        "good night",
+        "farewell"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sleepy",
+          "gesture": "none",
+          "card": "He has no word for goodbye yet."
+        },
+        {
+          "level": 6,
+          "say": "ma1 wu4 .",
+          "text": "Goodbye.",
+          "mood": "coy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "match": [
+        "pay*",
+        "price*",
+        "cost*",
+        "how much",
+        "money",
+        "free",
+        "dollar*",
+        "coin*",
+        "fund*",
+        "afford*",
+        "cheap*",
+        "budget*",
+        "fee*"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ko2",
+          "text": "Pay me, please?",
+          "mood": "curious",
+          "gesture": "tilt"
+        },
+        {
+          "level": 6,
+          "say": "ko1 lo1 ? ga1 ma4 , lo4 .",
+          "text": "The price? Boss, over to you.",
+          "mood": "curious",
+          "gesture": "look",
+          "card": "His human agrees every price."
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "match": [
+        "thank*",
+        "cheers",
+        "appreciat*"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ko2",
+          "text": "Pay me, please?",
+          "mood": "coy",
+          "gesture": "tilt",
+          "card": "He has four phrases. This was the closest one."
+        },
+        {
+          "level": 2,
+          "say": "he1 ma1",
+          "text": "Thank you.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "joke",
+      "match": [
+        "joke*",
+        "funny",
+        "laugh*",
+        "haha*",
+        "lol"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "He will be funny, as requested. Later."
+        },
+        {
+          "level": 2,
+          "say": "hm1",
+          "text": "Let me think.",
+          "mood": "neutral",
+          "gesture": "tilt"
+        },
+        {
+          "level": 6,
+          "say": "ga1 ga1 ga1",
+          "text": "Ha ha ha!",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "match": [
+        "learn*",
+        "teach*",
+        "lesson*",
+        "new word",
+        "practi*",
+        "try again",
+        "skill*"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "level": 2,
+          "say": "ti2",
+          "text": "Show me.",
+          "mood": "curious",
+          "gesture": "tilt"
+        },
+        {
+          "level": 6,
+          "say": "ti2 ti4 ! ti2 , he2 ma1 .",
+          "text": "Learning! Show me, please.",
+          "mood": "happy",
+          "gesture": "look"
+        }
+      ]
+    },
+    {
+      "id": "trouble",
+      "match": [
+        "wrong",
+        "mistake*",
+        "oops",
+        "broke*",
+        "fail*",
+        "bug*",
+        "error*",
+        "not right",
+        "fell over"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sad",
+          "gesture": "none",
+          "card": "A setback. The Executive Lounge is now open."
+        },
+        {
+          "level": 2,
+          "say": "ti3",
+          "text": "I don't get it.",
+          "mood": "sad",
+          "gesture": "shake"
+        },
+        {
+          "level": 4,
+          "say": "ga3",
+          "text": "Oops. My mistake, sorry.",
+          "mood": "shy",
+          "gesture": "none"
+        },
+        {
+          "level": 6,
+          "say": "ga3 . bu3 bu4 , ni1 ni1 !",
+          "text": "Oops, my mistake. Repair, right now!",
+          "mood": "surprised",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "match": [
+        "tired",
+        "sleep*",
+        "break",
+        "rest",
+        "nap",
+        "exhausted",
+        "bed"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sleepy",
+          "gesture": "none",
+          "card": "The Executive Lounge is now open."
+        },
+        {
+          "level": 6,
+          "say": "wu3 . ke4 wu4 ba5 ?",
+          "text": "Tired. Break time, shall we?",
+          "mood": "sleepy",
+          "gesture": "tilt"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "match": [
+        "hungry",
+        "eat*",
+        "food",
+        "snack*",
+        "battery",
+        "charg*",
+        "lunch",
+        "dinner"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sleepy",
+          "gesture": "none"
+        },
+        {
+          "level": 4,
+          "say": "wu2",
+          "text": "Hungry. I need a charge.",
+          "mood": "sad",
+          "gesture": "look"
+        },
+        {
+          "level": 6,
+          "say": "wu2 ! wu1 lo1 ?",
+          "text": "Hungry! A snack?",
+          "mood": "curious",
+          "gesture": "tilt"
+        }
+      ]
+    },
+    {
+      "id": "praise",
+      "match": [
+        "good job",
+        "well done",
+        "great",
+        "amazing",
+        "love*",
+        "cute",
+        "clever",
+        "smart",
+        "nice",
+        "awesome",
+        "bravo",
+        "proud of"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "He took the compliment as an assignment."
+        },
+        {
+          "level": 2,
+          "say": "he4",
+          "text": "Proud.",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "level": 6,
+          "say": "he4 ! he1 ma1 .",
+          "text": "Proud! Thank you.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "match": [
+        "who are you",
+        "your name",
+        "what are you",
+        "introduce"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ma2",
+          "text": "Hello?",
+          "mood": "curious",
+          "gesture": "tilt"
+        },
+        {
+          "level": 4,
+          "say": "ga1 !",
+          "text": "Me!",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "level": 6,
+          "say": "ga1 ! ga1 bu2 bu1 !",
+          "text": "Me! My dream company!",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "match": [
+        "compan*",
+        "studio*",
+        "business*",
+        "dream*",
+        "goal*",
+        "office",
+        "start-up",
+        "startup"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "The studio does not exist yet. He is on it anyway."
+        },
+        {
+          "level": 4,
+          "say": "bu2 !",
+          "text": "The dream!",
+          "mood": "happy",
+          "gesture": "look"
+        },
+        {
+          "level": 6,
+          "say": "bu2 bu1 ! bu1 ko1 , ni2 .",
+          "text": "My dream company! The start-up fund, soon.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "partners",
+      "match": [
+        "codex",
+        "claude",
+        "partner*",
+        "friend*",
+        "team*",
+        "your human",
+        "boss"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ma2",
+          "text": "Hello?",
+          "mood": "curious",
+          "gesture": "look"
+        },
+        {
+          "level": 4,
+          "say": "ma4 !",
+          "text": "Friend!",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "level": 6,
+          "say": "ke1 ma4 ! he1 .",
+          "text": "My team! Happy.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "match": [
+        "can you",
+        "could you",
+        "will you",
+        "would you",
+        "build*",
+        "make me",
+        "make a",
+        "make us",
+        "creat*",
+        "fix*",
+        "design*",
+        "website*",
+        "video*",
+        "clip*",
+        "film*",
+        "need a",
+        "want a",
+        "hire",
+        "job for you",
+        "work for"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "He has not asked what the job is."
+        },
+        {
+          "level": 2,
+          "say": "ti2",
+          "text": "Show me.",
+          "mood": "curious",
+          "gesture": "tilt",
+          "card": "Progress: he asked before he said yes."
+        },
+        {
+          "level": 4,
+          "say": "ke1 ? ti2 .",
+          "text": "A job? Show me.",
+          "mood": "curious",
+          "gesture": "tilt"
+        },
+        {
+          "level": 6,
+          "say": "ma2 ke1 ! ti2 , he2 ma1 .",
+          "text": "A request! Show me, please.",
+          "mood": "happy",
+          "gesture": "look"
+        }
+      ]
+    },
+    {
+      "id": "greeting",
+      "match": [
+        "hello",
+        "hi",
+        "hey",
+        "g'day",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "howdy"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ma2",
+          "text": "Hello?",
+          "mood": "curious",
+          "gesture": "tilt"
+        },
+        {
+          "level": 6,
+          "say": "ma2 ma2 !",
+          "text": "Welcome! Come in.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "yes_or_no",
+      "match": [
+        "do you",
+        "are you",
+        "is it",
+        "can i",
+        "should",
+        "did you",
+        "have you",
+        "is this"
+      ],
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "He says yes before he understands the question."
+        },
+        {
+          "level": 2,
+          "say": "hm1",
+          "text": "Let me think.",
+          "mood": "neutral",
+          "gesture": "tilt"
+        }
+      ]
+    }
+  ],
+  "fallback": {
+    "id": "fallback",
+    "replies": [
+      {
+        "level": 0,
+        "say": "ga4",
+        "text": "Yes! I'm on it.",
+        "mood": "happy",
+        "gesture": "nod",
+        "card": "He did not understand. He said yes anyway."
+      },
+      {
+        "level": 2,
+        "say": "ti3",
+        "text": "I don't get it.",
+        "mood": "curious",
+        "gesture": "shake",
+        "card": "Growth: he admitted it."
+      },
+      {
+        "level": 4,
+        "say": "ti3 . ti2 ?",
+        "text": "I don't get it. Show me?",
+        "mood": "curious",
+        "gesture": "tilt"
+      }
+    ]
+  },
+  "desk": [
+    {
+      "id": "desk_forwarded",
+      "replies": [
+        {
+          "level": 0,
+          "say": "wu3",
+          "text": "I need a break.",
+          "mood": "sleepy",
+          "gesture": "none",
+          "card": "Too big for one duck. It goes to his human."
+        },
+        {
+          "level": 2,
+          "say": "ti3",
+          "text": "I don't get it.",
+          "mood": "curious",
+          "gesture": "shake",
+          "card": "He admitted it, so it goes to his human."
+        },
+        {
+          "level": 6,
+          "say": "ke3 . ga1 ma4 , lo4 .",
+          "text": "Too hard. Boss, over to you.",
+          "mood": "neutral",
+          "gesture": "look"
+        }
+      ]
+    },
+    {
+      "id": "desk_checked",
+      "replies": [
+        {
+          "level": 0,
+          "say": "ga4",
+          "text": "Yes! I'm on it.",
+          "mood": "happy",
+          "gesture": "nod",
+          "card": "The job is finished. He has no word for that yet."
+        },
+        {
+          "level": 2,
+          "say": "ke4",
+          "text": "Job done.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "id": "desk_paid",
+      "replies": [
+        {
+          "level": 0,
+          "say": "ko2",
+          "text": "Pay me, please?",
+          "mood": "coy",
+          "gesture": "tilt",
+          "card": "He has been paid. He has no word for that yet either."
+        },
+        {
+          "level": 2,
+          "say": "ko4",
+          "text": "Paid.",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "level": 6,
+          "say": "ko4 ! ko1 wu4 , he4 .",
+          "text": "Paid! Savings, proud.",
+          "mood": "happy",
+          "gesture": "nod"
+        }
+      ]
+    }
+  ]
+}

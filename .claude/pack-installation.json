@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "generatorMarker": "claude-jig",
+  "sourceRelease": "2.16.0",
+  "at": "2026-11-22T07:17:56.464Z",
+  "selectedModules": [],
+  "actions": [
+    {
+      "path": "agents/_critic-template.md",
+      "action": "copied",
+      "sourceHash": "55232cffbf34f6597b31bb09966ecd0203648157958a75a0eb796f183f74675f",
+      "targetHash": "55232cffbf34f6597b31bb09966ecd0203648157958a75a0eb796f183f74675f"
+    },
+    {
+      "path": "agents/accessibility-critic.md",
+      "action": "copied",
+      "sourceHash": "7c50b88d6a77cab29d27e8787818a136ece150ae9ceb526c721c38f019c1b32d",
+      "targetHash": "7c50b88d6a77cab29d27e8787818a136ece150ae9ceb526c721c38f019c1b32d"
+    },
+    {
+      "path": "agents/architecture-critic.md",
+      "action": "copied",
+      "sourceHash": "d60c2b51a6967cdd6c7a380cb64659c46aabf1e678c4cbee344d5cbdb4a1169a",
+      "targetHash": "d60c2b51a6967cdd6c7a380cb64659c46aabf1e678c4cbee344d5cbdb4a1169a"
+    },
+    {
+      "path": "agents/code-reviewer.md",
+      "action": "copied",
+      "sourceHash": "d4c84d37006df9cc89fb3c3aabdd691c3a5fa0459150b74c934efb5dbd043485",
+      "targetHash": "d4c84d37006df9cc89fb3c3aabdd691c3a5fa0459150b74c934efb5dbd043485"
+    },
+    {
+      "path": "agents/correctness-critic.md",
+      "action": "copied",
+      "sourceHash": "e039d70bc24d7a2e0162ddd246907a203bb37b02596d6f367642ea94dee0fbe2",
+      "targetHash": "e039d70bc24d7a2e0162ddd246907a203bb37b02596d6f367642ea94dee0fbe2"
+    },
+    {
+      "path": "agents/operability-critic.md",
+      "action": "copied",
+      "sourceHash": "0fa7178f73031ab7f4d6bfff3c60c3b9a31f53cf549d23d59bfa4985052e7f31",
+      "targetHash": "0fa7178f73031ab7f4d6bfff3c60c3b9a31f53cf549d23d59bfa4985052e7f31"
+    },
+    {
+      "path": "agents/outbound-truth-critic.md",
+      "action": "copied",
+      "sourceHash": "92b7a3dd570224f2cc0501f1b4e06f49cb2a7661dac8ad9ab3eff641634bde9d",
+      "targetHash": "92b7a3dd570224f2cc0501f1b4e06f49cb2a7661dac8ad9ab3eff641634bde9d"
+    },
+    {
+      "path": "agents/plan-reviewer.md",
+      "action": "copied",
+      "sourceHash": "1affe156040ff2173b05c6a6262f28df0015fb390e1e53fef0d5d2e53fe3afc5",
+      "targetHash": "1affe156040ff2173b05c6a6262f28df0015fb390e1e53fef0d5d2e53fe3afc5"
+    },
+    {
+      "path": "agents/production-reviewer.md",
+      "action": "copied",
+      "sourceHash": "3016188ba2a27f73277bdc9fd8265b7f7d86b53a76fde8e7d6d263a3414eaa6a",
+      "targetHash": "3016188ba2a27f73277bdc9fd8265b7f7d86b53a76fde8e7d6d263a3414eaa6a"
+    },
+    {
+      "path": "agents/security-reviewer.md",
+      "action": "copied",
+      "sourceHash": "d68b3e412f8aee51b90f7c0699bd4a52908aceb0010c68113942927b74874370",
+      "targetHash": "d68b3e412f8aee51b90f7c0699bd4a52908aceb0010c68113942927b74874370"
+    },
+    {
+      "path": "agents/simplification-reviewer.md",
+      "action": "copied",
+      "sourceHash": "57e8cecbb48e85557e63f3f2c22695f445731dab5c9b2a021d7c42b0bd80edb4",
+      "targetHash": "57e8cecbb48e85557e63f3f2c22695f445731dab5c9b2a021d7c42b0bd80edb4"
+    },
+    {
+      "path": "agents/supply-chain-critic.md",
+      "action": "copied",
+      "sourceHash": "33ad91fd43ce707c7ef8cc14ed151272b85a99e6d144d89a21580662047b17f6",
+      "targetHash": "33ad91fd43ce707c7ef8cc14ed151272b85a99e6d144d89a21580662047b17f6"
+    },
+    {
+      "path": "codex-review.md",
+      "action": "copied",
+      "sourceHash": "f59fa94f509c1258bf1fb0201254ad8449dd82179ecef675f8db4ac7b6956f5c",
+      "targetHash": "f59fa94f509c1258bf1fb0201254ad8449dd82179ecef675f8db4ac7b6956f5c"
+    },
+    {
+      "path": "commands/audit.md",
+      "action": "copied",
+      "sourceHash": "ae83aab69a39c6a7ee007473d5b7d02bec8b97c44d7020e37def135af22839a6",
+      "targetHash": "ae83aab69a39c6a7ee007473d5b7d02bec8b97c44d7020e37def135af22839a6"
+    },
+    {
+      "path": "commands/bootstrap-claude-pack.md",
+      "action": "copied",
+      "sourceHash": "9c5606bfae0346cbe90d0a8a02d3e44b17e9250ef2f91dc09b1517eece592170",
+      "targetHash": "9c5606bfae0346cbe90d0a8a02d3e44b17e9250ef2f91dc09b1517eece592170"
+    },
+    {
+      "path": "commands/bootstrap-critics.md",
+      "action": "copied",
+      "sourceHash": "3576a3589cae358833cc227312ab2f23298a22ba1fb4096468e7090512727d28",
+      "targetHash": "3576a3589cae358833cc227312ab2f23298a22ba1fb4096468e7090512727d28"
+    },
+    {
+      "path": "commands/create-plan.md",
+      "action": "copied",
+      "sourceHash": "bfb6b68505a8bf44436e71fe13bd9a53cacc63ef8dfbd16c5553b719a376d084",
+      "targetHash": "bfb6b68505a8bf44436e71fe13bd9a53cacc63ef8dfbd16c5553b719a376d084"
+    },
+    {
+      "path": "commands/design.md",
+      "action": "copied",
+      "sourceHash": "255db7e30268bfb6f4fedff02885d7994a4af4235bde1e30c6d48fac66a5d682",
+      "targetHash": "255db7e30268bfb6f4fedff02885d7994a4af4235bde1e30c6d48fac66a5d682"
+    },
+    {
+      "path": "commands/efficiency-makeover.md",
+      "action": "copied",
+      "sourceHash": "6c20adeef1e288b8f5d257793ea23ad06bdf8c91cf9d9a79995ad6eef47f2419",
+      "targetHash": "6c20adeef1e288b8f5d257793ea23ad06bdf8c91cf9d9a79995ad6eef47f2419"
+    },
+    {
+      "path": "commands/go.md",
+      "action": "copied",
+      "sourceHash": "174f2daecc8c17e44b067322f4f8da1c7d2f2763226c6f4475b791e43f5b001e",
+      "targetHash": "174f2daecc8c17e44b067322f4f8da1c7d2f2763226c6f4475b791e43f5b001e"
+    },
+    {
+      "path": "commands/implement.md",
+      "action": "copied",
+      "sourceHash": "ddcbb65c87d42b89567868e116ae839c96743a22973793ab07a0ff6251ee9a28",
+      "targetHash": "ddcbb65c87d42b89567868e116ae839c96743a22973793ab07a0ff6251ee9a28"
+    },
+    {
+      "path": "commands/incident.md",
+      "action": "copied",
+      "sourceHash": "ef035b9494c66c40c1605bf5e96e4ed2782aae29741b0a299147b2cd0f97abd0",
+      "targetHash": "ef035b9494c66c40c1605bf5e96e4ed2782aae29741b0a299147b2cd0f97abd0"
+    },
+    {
+      "path": "commands/interrogate.md",
+      "action": "copied",
+      "sourceHash": "4ab9195e92327567990ab0de18660c2e3867e88fc47525d46ca84312aebb7acc",
+      "targetHash": "4ab9195e92327567990ab0de18660c2e3867e88fc47525d46ca84312aebb7acc"
+    },
+    {
+      "path": "commands/pack-doctor.md",
+      "action": "copied",
+      "sourceHash": "7010effd9aa4c115ecbe12b4d0083df4ec64bd37204d96eca89784c65cb8c902",
+      "targetHash": "7010effd9aa4c115ecbe12b4d0083df4ec64bd37204d96eca89784c65cb8c902"
+    },
+    {
+      "path": "commands/recap.md",
+      "action": "copied",
+      "sourceHash": "a19dfb397570be6416e8fdf5dcaf83cbc2bbda618177b8fded2ed40ea4ede934",
+      "targetHash": "a19dfb397570be6416e8fdf5dcaf83cbc2bbda618177b8fded2ed40ea4ede934"
+    },
+    {
+      "path": "commands/release.md",
+      "action": "copied",
+      "sourceHash": "85ace1810fcf9e91d1932a052f44186139d5eb4dd35be834ab383e6c3a387816",
+      "targetHash": "85ace1810fcf9e91d1932a052f44186139d5eb4dd35be834ab383e6c3a387816"
+    },
+    {
+      "path": "commands/review-phase.md",
+      "action": "copied",
+      "sourceHash": "d36238c3a693de196468e7da64e0f4016bac84f342482427bbabc159324c07af",
+      "targetHash": "d36238c3a693de196468e7da64e0f4016bac84f342482427bbabc159324c07af"
+    },
+    {
+      "path": "commands/shape.md",
+      "action": "copied",
+      "sourceHash": "a0e69f993cd743d1387017ad1d8e213284178ca3856bc2144beb69a388ca3bf6",
+      "targetHash": "a0e69f993cd743d1387017ad1d8e213284178ca3856bc2144beb69a388ca3bf6"
+    },
+    {
+      "path": "commands/shortcut-ledger.md",
+      "action": "copied",
+      "sourceHash": "f5192ab66ac9c9c4192fa3b566492c2b7205656472ee7e6bc99d65e2e988f194",
+      "targetHash": "f5192ab66ac9c9c4192fa3b566492c2b7205656472ee7e6bc99d65e2e988f194"
+    },
+    {
+      "path": "commands/start-teams.md",
+      "action": "copied",
+      "sourceHash": "b97b48c0eef555a35e1354759cae40b1bf2f59e7537181665b1bb4e1b44bb823",
+      "targetHash": "b97b48c0eef555a35e1354759cae40b1bf2f59e7537181665b1bb4e1b44bb823"
+    },
+    {
+      "path": "commands/sync-docs.md",
+      "action": "copied",
+      "sourceHash": "edc1c9ddf09818e076057967c7c8357a300f22ca01f4a21f5366353125c32203",
+      "targetHash": "edc1c9ddf09818e076057967c7c8357a300f22ca01f4a21f5366353125c32203"
+    },
+    {
+      "path": "commands/sync-pack.md",
+      "action": "copied",
+      "sourceHash": "2baec398a7acba08064da0ce7d0e011fbf7c95c3f0ac40d5b63b21498409b234",
+      "targetHash": "2baec398a7acba08064da0ce7d0e011fbf7c95c3f0ac40d5b63b21498409b234"
+    },
+    {
+      "path": "commands/triage.md",
+      "action": "copied",
+      "sourceHash": "29584fba9b34c6519fe385b2f0a2f3cff3a7026cd7b2dcd8d6215092fdc0fa85",
+      "targetHash": "29584fba9b34c6519fe385b2f0a2f3cff3a7026cd7b2dcd8d6215092fdc0fa85"
+    },
+    {
+      "path": "commands/user-docs.md",
+      "action": "copied",
+      "sourceHash": "1748395b91b1326d623a57500c39e3252dc6aa8c99660dbaf33343dafe58b78b",
+      "targetHash": "1748395b91b1326d623a57500c39e3252dc6aa8c99660dbaf33343dafe58b78b"
+    },
+    {
+      "path": "gate-rules.md",
+      "action": "copied",
+      "sourceHash": "45be9ebd12f6bb0223d92ec048484ebffbd818952281d87a26a15dc9b5b3fbf6",
+      "targetHash": "45be9ebd12f6bb0223d92ec048484ebffbd818952281d87a26a15dc9b5b3fbf6"
+    },
+    {
+      "path": "guardrails.rules.json",
+      "action": "copied",
+      "sourceHash": "c1f7ea6bc57f058870ef054bd5343acdee81419abe5baff9cfe5783211392760",
+      "targetHash": "c1f7ea6bc57f058870ef054bd5343acdee81419abe5baff9cfe5783211392760"
+    },
+    {
+      "path": "hooks/guardrails.js",
+      "action": "copied",
+      "sourceHash": "b8b0ddd53d05156ded58da2df2030732404cc5b08dfe56905592e3538ad346f6",
+      "targetHash": "b8b0ddd53d05156ded58da2df2030732404cc5b08dfe56905592e3538ad346f6"
+    },
+    {
+      "path": "hooks/post-edit-check.js",
+      "action": "copied",
+      "sourceHash": "b18d7ba16572f528e76dd6436c4ebd11bd8c9df303837ab5017f4aac69a44f90",
+      "targetHash": "b18d7ba16572f528e76dd6436c4ebd11bd8c9df303837ab5017f4aac69a44f90"
+    },
+    {
+      "path": "hooks/session-start.js",
+      "action": "copied",
+      "sourceHash": "efbaddc2883bdb8c45aee36ea0fb9b8a8120dd7b0e890eb3ef7536ab2f45115e",
+      "targetHash": "efbaddc2883bdb8c45aee36ea0fb9b8a8120dd7b0e890eb3ef7536ab2f45115e"
+    },
+    {
+      "path": "scripts/field-metrics.js",
+      "action": "copied",
+      "sourceHash": "b8a783f11c686ec3324373de32c1071302f05e5113b7124fd6ca6f3fa5032c73",
+      "targetHash": "b8a783f11c686ec3324373de32c1071302f05e5113b7124fd6ca6f3fa5032c73"
+    },
+    {
+      "path": "scripts/plan-ready.js",
+      "action": "copied",
+      "sourceHash": "f805d9315a50379b1a0d2c5fbd85617504a7510cd196e8e0cdc4b352bb61ed0c",
+      "targetHash": "f805d9315a50379b1a0d2c5fbd85617504a7510cd196e8e0cdc4b352bb61ed0c"
+    },
+    {
+      "path": "scripts/review-snapshot.js",
+      "action": "copied",
+      "sourceHash": "5a7604e2ff905cbece7f3ea4fe0cca9282c08377778fb186dac1afe479542c13",
+      "targetHash": "5a7604e2ff905cbece7f3ea4fe0cca9282c08377778fb186dac1afe479542c13"
+    },
+    {
+      "path": "settings.json",
+      "action": "copied",
+      "sourceHash": "2e2408be9e0ce70097e823f5267c1640ae224589d8ba2ef541ce4201e4dde39d",
+      "targetHash": "2e2408be9e0ce70097e823f5267c1640ae224589d8ba2ef541ce4201e4dde39d"
+    },
+    {
+      "path": "skills/auditing-with-critics/SKILL.md",
+      "action": "copied",
+      "sourceHash": "572c0770146913b250a6a8a040b4e4eb9418508090217fc4e90e6fdc99aaa8e5",
+      "targetHash": "572c0770146913b250a6a8a040b4e4eb9418508090217fc4e90e6fdc99aaa8e5"
+    },
+    {
+      "path": "skills/authoring-guardrail-rules/SKILL.md",
+      "action": "copied",
+      "sourceHash": "a7b9e09634dde47076ff9510342f51bbf1719d3427c6de55f68b04b900a3a722",
+      "targetHash": "a7b9e09634dde47076ff9510342f51bbf1719d3427c6de55f68b04b900a3a722"
+    },
+    {
+      "path": "skills/authoring-project-skills/SKILL.md",
+      "action": "copied",
+      "sourceHash": "1a185f76db6bbe5c40147e73cd401cb97a12e387add0162cc09614ab251d4057",
+      "targetHash": "1a185f76db6bbe5c40147e73cd401cb97a12e387add0162cc09614ab251d4057"
+    },
+    {
+      "path": "skills/build-disciplines/SKILL.md",
+      "action": "copied",
+      "sourceHash": "b45b5ba1a9a0bb3dc9f7dce0e3b587e6c983604089e643596328ea62da61e5ec",
+      "targetHash": "b45b5ba1a9a0bb3dc9f7dce0e3b587e6c983604089e643596328ea62da61e5ec"
+    },
+    {
+      "path": "skills/designing-uis/SKILL.md",
+      "action": "copied",
+      "sourceHash": "8411702f18f7feed94516cef25414af4770b5a39ba87c7ef8de7fe62bd388694",
+      "targetHash": "8411702f18f7feed94516cef25414af4770b5a39ba87c7ef8de7fe62bd388694"
+    },
+    {
+      "path": "skills/designing-uis/resources/aesthetic-families.md",
+      "action": "copied",
+      "sourceHash": "54658a5791555d461a0340b1a08a11bc03cd5daf44bc8cdb03383df721ae8646",
+      "targetHash": "54658a5791555d461a0340b1a08a11bc03cd5daf44bc8cdb03383df721ae8646"
+    },
+    {
+      "path": "skills/designing-uis/resources/anti-slop.md",
+      "action": "copied",
+      "sourceHash": "92095354bbb88eabcf3e86a8959b9db44edd1ef4084f6d94c67b989f8aec9c3e",
+      "targetHash": "92095354bbb88eabcf3e86a8959b9db44edd1ef4084f6d94c67b989f8aec9c3e"
+    },
+    {
+      "path": "skills/designing-uis/resources/design-md-template.md",
+      "action": "copied",
+      "sourceHash": "1dc88bbf6b0f0dc6f9ed21f1f532a3d237164d4b1cef479ba43d5326bd51536b",
+      "targetHash": "1dc88bbf6b0f0dc6f9ed21f1f532a3d237164d4b1cef479ba43d5326bd51536b"
+    },
+    {
+      "path": "skills/discovering-project-skills/SKILL.md",
+      "action": "copied",
+      "sourceHash": "100cffaa863853bc17c3e478b500c3ef5328d33bfd2acd85b4ad278c641ba9ec",
+      "targetHash": "100cffaa863853bc17c3e478b500c3ef5328d33bfd2acd85b4ad278c641ba9ec"
+    },
+    {
+      "path": "skills/keeping-it-lean/SKILL.md",
+      "action": "copied",
+      "sourceHash": "6f64488d409ca8466faaf6f2ef2674066482a7797948b28d7e381b50a1e9a000",
+      "targetHash": "6f64488d409ca8466faaf6f2ef2674066482a7797948b28d7e381b50a1e9a000"
+    },
+    {
+      "path": "skills/keeping-it-lean/resources/platform-native.md",
+      "action": "copied",
+      "sourceHash": "4248b692a5b5c873fe491f50c654d5b6ffbe15f03a034fdeca5f532a4238b742",
+      "targetHash": "4248b692a5b5c873fe491f50c654d5b6ffbe15f03a034fdeca5f532a4238b742"
+    },
+    {
+      "path": "skills/outbound-truth/SKILL.md",
+      "action": "copied",
+      "sourceHash": "d98acc44d12a64d1d6ea5d37624af94ecad7f2287687066fb6ab2e92d772abdf",
+      "targetHash": "d98acc44d12a64d1d6ea5d37624af94ecad7f2287687066fb6ab2e92d772abdf"
+    },
+    {
+      "path": "skills/proportionate-testing/SKILL.md",
+      "action": "copied",
+      "sourceHash": "3a35a123201e889c498417b2a9d9f6bd28346327462f06653c45fbf2ded2d837",
+      "targetHash": "3a35a123201e889c498417b2a9d9f6bd28346327462f06653c45fbf2ded2d837"
+    },
+    {
+      "path": "skills/ui-design-tools/SKILL.md",
+      "action": "copied",
+      "sourceHash": "5c43755818bc13f954d4ea7cdbac07fd270d1f4fc3dc5db19be2c54683ec0baf",
+      "targetHash": "5c43755818bc13f954d4ea7cdbac07fd270d1f4fc3dc5db19be2c54683ec0baf"
+    },
+    {
+      "path": "skills/ui-design-tools/resources/canva.md",
+      "action": "copied",
+      "sourceHash": "af7bc05436794c8f861a8e86950bbb1545399d3cc2dd6a771428a4d2137c71d9",
+      "targetHash": "af7bc05436794c8f861a8e86950bbb1545399d3cc2dd6a771428a4d2137c71d9"
+    },
+    {
+      "path": "skills/ui-design-tools/resources/claude-design.md",
+      "action": "copied",
+      "sourceHash": "be03734ee15a6db114fb6ebcfcc69b6dcd7e9cd3471bd40db9b0aa4e8797bbdb",
+      "targetHash": "be03734ee15a6db114fb6ebcfcc69b6dcd7e9cd3471bd40db9b0aa4e8797bbdb"
+    },
+    {
+      "path": "skills/ui-design-tools/resources/openai-images.md",
+      "action": "copied",
+      "sourceHash": "81eba53ad58798060148f8f153418a1f9636cb7724fe9512eda744c5495953e3",
+      "targetHash": "81eba53ad58798060148f8f153418a1f9636cb7724fe9512eda744c5495953e3"
+    },
+    {
+      "path": "skills/ui-design-tools/resources/stitch.md",
+      "action": "copied",
+      "sourceHash": "397a4cab69ea553f621928b570f6387f009d0f06088b7ffabbbc61129fc8fda1",
+      "targetHash": "397a4cab69ea553f621928b570f6387f009d0f06088b7ffabbbc61129fc8fda1"
+    },
+    {
+      "path": "skills/using-the-pack/SKILL.md",
+      "action": "copied",
+      "sourceHash": "5dddb8fadd56bf824791eb84f21abd7c069f2375af00a65e092dec80c180df38",
+      "targetHash": "5dddb8fadd56bf824791eb84f21abd7c069f2375af00a65e092dec80c180df38"
+    },
+    {
+      "path": "skills/using-the-pack/resources/journals.md",
+      "action": "copied",
+      "sourceHash": "b32f53baa00730a36da4d1b877b175207d045a29163162e5bdac683a2f01ce1b",
+      "targetHash": "b32f53baa00730a36da4d1b877b175207d045a29163162e5bdac683a2f01ce1b"
+    },
+    {
+      "path": "skills/using-the-pack/resources/model-dials.md",
+      "action": "copied",
+      "sourceHash": "06b3efe8e7444e9ee1734ef692ca3fa6a57663f13c8c2b25e4964e8c2f4d82c0",
+      "targetHash": "06b3efe8e7444e9ee1734ef692ca3fa6a57663f13c8c2b25e4964e8c2f4d82c0"
+    },
+    {
+      "path": "skills/verifying-webapps/SKILL.md",
+      "action": "copied",
+      "sourceHash": "07be8677fac755c6aca17493d58e32b6e3b5fd6a58cb14c9c17eea2a2d438441",
+      "targetHash": "07be8677fac755c6aca17493d58e32b6e3b5fd6a58cb14c9c17eea2a2d438441"
+    },
+    {
+      "path": "workspaces.json",
+      "action": "copied",
+      "sourceHash": "6f4ba58994354b828d64d03edda58b99debea6f4bace776facf7949d82796ed4",
+      "targetHash": "6f4ba58994354b828d64d03edda58b99debea6f4bace776facf7949d82796ed4"
+    }
+  ]
+}

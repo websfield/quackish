@@ -44,3 +44,29 @@ This project starts from Pollen Robotics' Microduck at commit `590b986bd8c0` (20
 
 ## Removed (0)
 
+# Changes to DuckBuddy
+
+Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at commit `3698efc46fb8` (2026-11-21), Apache License 2.0. Everything above this heading is DuckBuddy's own record of what it changed in Microduck, kept as it was. Below is what this repository changed in DuckBuddy. The current list is whatever `git diff --name-status 3698efc46fb8` prints.
+
+## Modified
+
+- `NOTICE`: the acknowledgement of DuckBuddy, placed above DuckBuddy's own notice
+- `.gitignore`: Buck's private job list and ledger, Python caches and local tool state are kept out of git
+- `UPSTREAM-CHANGES.md`: this section
+- `README-EN.md`: the acknowledgement line, a link to the Duck Manual, and a section pointing at the duck character built here
+- `README.md`: the acknowledgement line, and a link to the Duck Manual in the header
+- `site/build.py`, `site/template.html`, `site/style.css`, `site/content/index.html`: the project site builds two more pages (the Duck Manual and an earlier character workshop)
+- `tools/duck-mcp/server.py`, `tools/duck-mcp/README.md`: a `say` tool that speaks Quackish word IDs, and a `phrasebook` tool
+
+## Added
+
+- `buck/`: Buck & Co. Studio, a duck character with his own language, tools, public site, guide and knowledge base
+- `final_duck_concept.md`, `claude_duck_concept.md`, `codex_duck_concept.md`: the concept documents behind it
+- `site/content/duck-builder.html`, `site/content/duck-workshop.html`, `site/guide/`, `site/test_workshop.cjs`: the Duck Manual and the earlier workshop
+- `tools/duck-mcp/test_say.py`: tests for the `say` tool
+- `CLAUDE.md`, `NORTH_STAR.md`, `DESIGN.md`, `RUNBOOK.md`, `docs/plans/`, `docs/progress/`, `.claude/`: how this repository is worked on
+
+## Removed
+
+Nothing.
+

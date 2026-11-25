@@ -1,0 +1,138 @@
+/* The public site. Tokens and shared parts are in buck.css. */
+.band { padding-block: clamp(2.6rem, 6vw, 4.6rem); }
+.band.tint { background: #f3efdd; }
+.plain { list-style: none; padding: 0; }
+.plain li { padding-left: 1.3em; position: relative; }
+.plain li + li { margin-top: 0.45em; }
+.plain li::before { content: ""; position: absolute; left: 0.1em; top: 0.55em; width: 0.6em; height: 0.34em; border-radius: 50% 50% 46% 46%; background: var(--beak); }
+
+/* ---- before the page: the skip link, and the notice a visitor without scripts gets --------------- */
+.skip { position: absolute; left: 0.5rem; top: -5rem; z-index: 2; min-height: 2.75rem; }
+.skip:focus { top: 0.5rem; }
+main:focus { outline: none; }   /* the skip link lands here; the page itself needs no ring */
+.notice { border-radius: 0; box-shadow: none; text-align: center; font-style: normal; font-weight: 600; }
+
+/* ---- hero: the sign, the duck, the bell ------------------------------------------------------- */
+.hero { padding-block: 0.6rem clamp(2rem, 5vw, 3.4rem); }
+.top { display: flex; flex-wrap: wrap; gap: 0 1.4rem; font-weight: 600; font-size: var(--step--1); }
+/* 2.75rem is 44px: each link is a full touch target, on a phone where the row wraps to two */
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.top a:hover { text-decoration: underline; text-decoration-color: var(--duck); text-decoration-thickness: 2px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: end; margin-top: clamp(1.4rem, 4vw, 2.8rem); }
+.sign {
+  background: var(--card);
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 6px;
+  padding: clamp(0.9rem, 2.4vw, 1.6rem) clamp(1rem, 2.6vw, 1.8rem);
+  box-shadow: 10px 10px 0 var(--mat-deep);
+  transform: rotate(-1.4deg);
+  transform-origin: 0 100%;
+}
+.sign h1 { font-size: clamp(2.7rem, 8.6vw, 6.4rem); font-weight: 900; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.03em; }
+.sign .amp { color: var(--beak); }
+.sign-note { display: inline-block; margin: 1.1rem 0 0 1.2rem; transform: rotate(1.6deg); }
+.hook { margin-top: 1.3rem; font-size: var(--step-2); font-weight: 700; font-stretch: 105%; line-height: 1.2; max-width: 24ch; }
+.bench { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 0.6rem 1rem; align-items: end; }
+.duck-stage { align-self: end; }
+.reply { display: grid; gap: 0.7rem; align-content: end; padding-bottom: 1.2rem; }
+.reply .card { position: relative; min-height: 8.2rem; align-content: center; }
+.reply .card::before { content: ""; position: absolute; left: -11px; bottom: 26px; width: 20px; height: 20px; background: var(--card); border-left: 1px solid var(--card-edge); border-bottom: 1px solid var(--card-edge); transform: rotate(45deg); }
+.reply .quack.big .q-line { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.reply .quack.big .means { font-size: clamp(1.3rem, 3vw, 2.1rem); }
+.ask { margin-top: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 0.5rem; max-width: 46rem; }
+.ask-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.ask-row .field { flex: 1 1 16rem; width: auto; }
+.hero .meters { margin-top: clamp(1.6rem, 4vw, 2.6rem); padding-top: 1.4rem; border-top: 2px solid var(--mat-line); }
+
+/* ---- meet Buck: who he is, and three things to try ------------------------------------------------ */
+.meet-grid { display: grid; gap: 2rem clamp(1.6rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; }
+.lede { font-size: var(--step-1); font-weight: 600; line-height: 1.35; }
+.try { list-style: none; padding: 0; display: grid; gap: 0.6rem; counter-reset: try; }
+.try li { counter-increment: try; }
+.try a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.1rem 0.8rem; align-items: baseline; text-decoration: none; }
+.try a::before { content: counter(try); grid-row: span 2; font-weight: 900; font-stretch: 120%; font-size: var(--step-2); line-height: 1; }
+.try a:hover { border-color: var(--ink); }
+.try .what { font-weight: 800; font-stretch: 105%; font-size: var(--step-1); line-height: 1.25; }
+.try .why { color: var(--ink-soft); font-size: var(--step--1); }
+
+/* ---- read a quack ------------------------------------------------------------------------------- */
+.read-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.chip {
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  background: #fff; border: 1.5px solid var(--card-edge); border-radius: var(--radius);
+  padding: 0.5rem 0.7rem; display: grid; gap: 0.25rem; box-shadow: var(--lift);
+}
+.chip:hover { border-color: var(--ink); }
+.chip .q-line { font-size: var(--step-2); }
+.chip .means { font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); max-width: 16ch; line-height: 1.25; }
+.chip.wide .means { max-width: 24ch; }
+
+/* ---- guess the quack ------------------------------------------------------------------------------ */
+.guess-grid { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; }
+.choices { display: grid; gap: 0.5rem; }
+.choices .btn { justify-content: flex-start; text-align: left; font-weight: 600; }
+.choices .btn.right { background: var(--good); color: #fff; border-color: var(--good); }
+.choices .btn.wrong { background: #f6d9cd; border-color: var(--warn); }
+
+/* ---- conversations --------------------------------------------------------------------------------- */
+.log { display: grid; gap: 2rem; }
+.session > header { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; padding-bottom: 0.5rem; margin-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.session h3 { font-size: var(--step-1); }
+.turn { display: grid; gap: 0.7rem; }
+.turn + .turn { margin-top: 1.5rem; }
+.line { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.2rem 1rem; align-items: start; }
+.who { font-weight: 800; font-stretch: 105%; padding-top: 0.15rem; }
+.line.them .said { font-size: var(--step-1); max-width: 34ch; line-height: 1.35; }
+.line.buck .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 0.9rem; align-items: center; max-width: 34rem; }
+.line.buck .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem; color: var(--ink-soft); }
+.line.card-line .note { max-width: 28rem; justify-self: start; }
+.play {
+  width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--duck); cursor: pointer;
+  display: grid; place-items: center; padding: 0;
+}
+.play:hover { background: #ffdb5e; }
+.play svg { width: 1.05rem; height: 1.05rem; margin-left: 0.14rem; }
+
+/* ---- skills ------------------------------------------------------------------------------------------ */
+.ladder { list-style: none; padding: 0; display: grid; gap: 0.5rem; counter-reset: rung -1; }
+.ladder li { counter-increment: rung; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 0.3rem 0.9rem; align-items: baseline; padding: 0.75rem 0.95rem; background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); }
+.ladder li::before { content: counter(rung); font-weight: 900; font-stretch: 120%; font-size: var(--step-2); line-height: 1; color: var(--card-edge); }
+.ladder li.works::before { color: var(--good); }
+.ladder li.trying::before { color: var(--beak); }
+.ladder .gain { font-weight: 700; font-size: var(--step-1); line-height: 1.25; }
+.ladder .more { grid-column: 2 / -1; color: var(--ink-soft); font-size: var(--step--1); }
+
+/* ---- phrasebook ---------------------------------------------------------------------------------------- */
+.book-tools { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: end; }
+.book-tools > div { flex: 1 1 16rem; max-width: 26rem; display: grid; gap: 0.3rem; }
+.book { display: grid; gap: 1.8rem; }
+.book h3 { margin-bottom: 0.7rem; }
+.book .chips { align-items: stretch; }
+.book .chip { flex: 0 1 11.5rem; align-content: start; }
+.book .chip .q-line { font-size: var(--step-1); }
+
+/* ---- working with Buck ----------------------------------------------------------------------------------- */
+.work-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.offers { display: grid; gap: 0.7rem; }
+.offers .card h4 { font-size: var(--step-1); font-weight: 800; line-height: 1.2; }
+.mat .plain li::before { background: var(--duck); }
+
+/* ---- what happens next -------------------------------------------------------------------------------------- */
+.next-grid { display: grid; gap: 1.4rem 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; }
+.next-rung.card { display: grid; gap: 0.55rem; justify-items: start; }
+.next-rung h3 { font-size: var(--step-2); }
+
+/* ---- footer ------------------------------------------------------------------------------------------------ */
+.foot { border-top: 2px solid var(--ink); }
+.foot-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+
+@media (max-width: 760px) {
+  .top { column-gap: 1rem; }   /* seven links in two rows on a phone, not three */
+  .hero-grid { grid-template-columns: 1fr; }
+  .bench { grid-template-columns: 7rem minmax(0, 1fr); }
+  .line { grid-template-columns: 1fr; }
+  .ladder li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .ladder li .tag { grid-column: 2; justify-self: start; }
+}

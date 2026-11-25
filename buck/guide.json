@@ -1,0 +1,1944 @@
+{
+  "about": "The development guide, step by step. The page buck/studio/guide.html shows it and remembers your progress. Links are relative to the repository root. 'kb' names entries in the knowledge base (buck/kb/*.json). Change a step here, then run: python buck/buck.py build",
+  "stages": [
+    {
+      "id": "today",
+      "title": "Start today, with no robot",
+      "intro": "Everything in this stage costs nothing and needs only this computer. Each step is a complete way to make an episode, so you can stop after any of them and still have something to show.",
+      "steps": [
+        {
+          "id": "orient",
+          "title": "See all five parts once",
+          "goal": "Open each part, hear one quack, and know what every part is for.",
+          "time": "15 minutes",
+          "cost": "None",
+          "needs": [
+            "This computer",
+            "Python 3.10 or newer",
+            "A web browser"
+          ],
+          "why": "The project is five things that share one set of files in the buck folder: this guide, a prototype, a public site, the supporting tools, and a knowledge base. Seeing them together first makes every later step shorter.",
+          "do": [
+            {
+              "text": "Write the pages' data from the files in the buck folder. Run this from the repository root, and again whenever a data file changes.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            },
+            {
+              "text": "Open the start page. It lists the five parts, with links straight into each one's sections, and a list of common needs at the top.",
+              "cmd": "buck/index.html",
+              "where": "browser"
+            },
+            {
+              "text": "Open the public site. Ring the bell, then type a question and press Ask him. Click once on the page first: browsers hold back sound until you do.",
+              "cmd": "buck/web/index.html",
+              "where": "browser"
+            },
+            {
+              "text": "Open the prototype. Say one thing to Buck, then set Buck's vocabulary to level 6 and say the same thing again. The difference between the two answers is the whole idea of the skill ladder.",
+              "cmd": "buck/studio/prototype.html",
+              "where": "browser"
+            },
+            {
+              "text": "Read Buck's character sheet. It is one page and it is what Codex and Claude read too.",
+              "cmd": "buck/character.md",
+              "where": "computer"
+            }
+          ],
+          "check": "You can say in one sentence what each of the five parts is for, and you have heard at least one quack.",
+          "stuck": [
+            {
+              "if": "A page is blank or says BUCK is not defined",
+              "then": "The data has not been written yet. Run the build command and reload."
+            },
+            {
+              "if": "A page does not work when opened straight from disk",
+              "then": "Serve the repository instead: run python -m http.server 8000 in the repository root and open http://localhost:8000/buck/index.html. The pages were tested that way."
+            },
+            {
+              "if": "There is no sound",
+              "then": "Click anywhere on the page, then try again. The beak moves even when sound is blocked."
+            },
+            {
+              "if": "The command python is not found",
+              "then": "Install Python from python.org, or on Windows try the py command in its place."
+            }
+          ],
+          "kb": [
+            "five-parts",
+            "buck-toolbox",
+            "public-site",
+            "prototype",
+            "character-sheet"
+          ],
+          "links": [
+            {
+              "label": "The concept this all follows",
+              "href": "final_duck_concept.md"
+            },
+            {
+              "label": "The buck folder's own notes",
+              "href": "buck/README.md"
+            }
+          ]
+        },
+        {
+          "id": "toolbox",
+          "title": "Check the toolbox",
+          "goal": "Every check and test passes on your computer, so you can trust the tools before you rely on them.",
+          "time": "10 minutes",
+          "cost": "None",
+          "needs": [
+            "Python 3.10 or newer",
+            "Node.js, only for one optional test"
+          ],
+          "why": "The tools refuse to build the pages while a data file is wrong. Running the checks once now means that a later failure is about your change and not about your setup.",
+          "do": [
+            {
+              "text": "Check the data files: the word file, the brain rules, the transcript, the rate card, this guide and the knowledge base.",
+              "cmd": "python buck/buck.py check",
+              "where": "computer"
+            },
+            {
+              "text": "Run the tools' tests. They work on a throwaway copy, so Buck's real transcript and fund are not touched.",
+              "cmd": "python -m unittest discover -s buck/systems/tests",
+              "where": "computer"
+            },
+            {
+              "text": "Run the say tool's tests. They use a stand-in for the robot.",
+              "cmd": "python tools/duck-mcp/test_say.py",
+              "where": "computer"
+            },
+            {
+              "text": "Optional, needs Node.js: check that the pages' copy of the rules gives the same answers as the Python tools, and that the Duck Manual's word list still matches the word file.",
+              "cmd": "node buck/systems/tests/test_pages.cjs",
+              "where": "computer"
+            },
+            {
+              "text": "List what Buck may say today.",
+              "cmd": "python buck/buck.py words",
+              "where": "computer"
+            },
+            {
+              "text": "See every command the toolbox has.",
+              "cmd": "python buck/buck.py --help",
+              "where": "computer"
+            }
+          ],
+          "check": "The check prints OK with 80 words and 36 phrases, and each test run ends with OK.",
+          "stuck": [
+            {
+              "if": "Node.js is not installed",
+              "then": "Skip that one test. The Python tests cover the tools; the Node test only guards the pages against drifting."
+            },
+            {
+              "if": "A check prints PROBLEM",
+              "then": "It names the file and the line. Fix that file and run the check again. Nothing is written while a problem remains."
+            },
+            {
+              "if": "Pitch marks such as ↗ show as question marks in the terminal",
+              "then": "Use Windows Terminal or the VS Code terminal. The files themselves are correct."
+            }
+          ],
+          "kb": [
+            "buck-toolbox",
+            "tests",
+            "word-file"
+          ],
+          "links": [
+            {
+              "label": "The toolbox",
+              "href": "buck/buck.py"
+            },
+            {
+              "label": "The shared test cases",
+              "href": "buck/systems/tests/cases.json"
+            }
+          ]
+        },
+        {
+          "id": "first-hello",
+          "title": "Hold the first conversation with four cards",
+          "rung": 0,
+          "goal": "One question and two replies from Buck's four starting phrases, readable on a phone.",
+          "time": "30 minutes",
+          "cost": "None",
+          "needs": [
+            "Four paper cards and a pen",
+            "A phone",
+            "A friend, a viewer, or a clearly labelled example question"
+          ],
+          "why": "The first success is one enjoyable conversation with readable quacks. It needs no robot, no account and no customer. If the conversation is fun with four cards, everything after this is making it better. If it is not, no robot will fix that.",
+          "do": [
+            {
+              "text": "List the four starting phrases with their pitch marks and meanings.",
+              "cmd": "python buck/buck.py words --level 0",
+              "where": "computer"
+            },
+            {
+              "text": "Write each phrase on a card: the quack with its pitch mark on top, the English meaning underneath. The four are hello (ma↗, Hello?), ready (ga↘, Yes! I'm on it.), pay_me (ko↗, Pay me, please?) and rest (wu∨, I need a break.).",
+              "where": "desk"
+            },
+            {
+              "text": "Before you start, write down how you will know it worked. This marks rung 0 as being tried.",
+              "cmd": "python buck/buck.py skill 0 trying --test \"A friend reads the caption and answers him without my help\"",
+              "where": "computer"
+            },
+            {
+              "text": "Get one question from a friend. If nobody is around, use an example and say that it is one. Record the question; this opens a turn.",
+              "cmd": "python buck/buck.py hear viewer \"Buck, say hello to your first visitor.\" --session first-hello",
+              "where": "computer"
+            },
+            {
+              "text": "Choose Buck's reply and hold up its card. Record it. The record says you chose it and that it was shown as text, because that is what happened.",
+              "cmd": "python buck/buck.py say hello --session first-hello",
+              "where": "computer"
+            },
+            {
+              "text": "Ask for one follow-up question and give a second reply, recorded the same way.",
+              "cmd": "python buck/buck.py hear viewer \"Can you rebuild our whole website by Friday?\" --session first-hello",
+              "where": "computer"
+            },
+            {
+              "text": "Buck says yes before he understands the job. That is his flaw, so use it.",
+              "cmd": "python buck/buck.py say ready --session first-hello",
+              "where": "computer"
+            },
+            {
+              "text": "If there is a joke, put it on a narration card and keep the caption true.",
+              "cmd": "python buck/buck.py card \"He does not know what a website is.\" --session first-hello",
+              "where": "computer"
+            },
+            {
+              "text": "Film or photograph the cards with your phone and look at the result with the sound off. Can you follow it?",
+              "where": "phone"
+            },
+            {
+              "text": "Log one line: what changed, what happened, kept or not. Then, if the test passed, mark the rung as working.",
+              "cmd": "python buck/buck.py log \"first conversation with four cards\" \"my friend answered without help\" --kept",
+              "where": "computer"
+            },
+            {
+              "text": "Mark rung 0 as working. Only do this if the test really passed.",
+              "cmd": "python buck/buck.py skill 0 works",
+              "where": "computer"
+            }
+          ],
+          "check": "A friend reads the caption and answers Buck without your help.",
+          "stuck": [
+            {
+              "if": "The setup is taking longer than the conversation",
+              "then": "Simplify it. Text only is fine: type the quack and its meaning into a message and send it."
+            },
+            {
+              "if": "The toolbox says a phrase is not unlocked",
+              "then": "Buck has four phrases at level 0. Pick from those four, or teach him one more in the step on the session loop."
+            },
+            {
+              "if": "You want a different reply than the four allow",
+              "then": "That is the comedy of this stage. Choose the closest phrase and put the gap on a narration card."
+            }
+          ],
+          "kb": [
+            "skills-ladder",
+            "transcript",
+            "phrase-levels",
+            "honesty-rules",
+            "episode-formats"
+          ],
+          "links": [
+            {
+              "label": "The concept's first session",
+              "href": "final_duck_concept.md"
+            }
+          ]
+        },
+        {
+          "id": "on-screen",
+          "title": "Record an episode with the on-screen duck",
+          "goal": "A 20-second screen recording of Buck answering one question, with the caption and both meters in the frame.",
+          "time": "30 minutes",
+          "cost": "None",
+          "needs": [
+            "The prototype page",
+            "A screen recorder: Windows 11's Snipping Tool has a record mode, or film the screen with a phone"
+          ],
+          "why": "The prototype's frame is laid out for a phone screen. It adds a moving beak, a voice and captions to the same conversation you held with cards, and it writes the record for you.",
+          "do": [
+            {
+              "text": "Open the prototype.",
+              "cmd": "buck/studio/prototype.html",
+              "where": "browser"
+            },
+            {
+              "text": "Choose who is speaking, type the question, and decide who answers. With 'The rehearsal brain replies', a short rule list picks Buck's line. With 'I choose his reply', you pick it and the record says assisted.",
+              "where": "browser"
+            },
+            {
+              "text": "Press Recording view. The controls disappear and the frame is centred. Press Escape to bring them back.",
+              "where": "browser"
+            },
+            {
+              "text": "Start your screen recorder, select the frame, and replay the exchange: type the question again and let Buck answer.",
+              "where": "computer"
+            },
+            {
+              "text": "Watch the recording with the sound off. The question, the quack, the caption and the yellow note should all be readable.",
+              "where": "computer"
+            },
+            {
+              "text": "Leave the small label under the caption in the shot. It says this is a rehearsal on a screen, which is true.",
+              "where": "browser"
+            }
+          ],
+          "check": "Someone watches the clip with the sound off and can tell you what Buck said.",
+          "stuck": [
+            {
+              "if": "The recording has no sound",
+              "then": "Your recorder is not capturing the computer's audio. Turn that option on, or film the screen with a phone."
+            },
+            {
+              "if": "The frame is taller than your screen",
+              "then": "Zoom the browser out with Ctrl and the minus key until the whole frame fits."
+            },
+            {
+              "if": "The rehearsal brain's answer is not the one you want",
+              "then": "Switch to 'I choose his reply'. The brain is a stand-in for the robot's language model, not a script."
+            }
+          ],
+          "kb": [
+            "prototype",
+            "captions",
+            "rehearsal-brain",
+            "episode-formats"
+          ],
+          "links": [
+            {
+              "label": "The brain rules",
+              "href": "buck/brain.json"
+            },
+            {
+              "label": "The Duck Manual, with a phrase builder for any line",
+              "href": "site/content/duck-builder.html"
+            }
+          ]
+        },
+        {
+          "id": "publish-log",
+          "title": "Put the conversation on the public log",
+          "goal": "The exchange appears on the public site with the question, the quack, its translation and a button to hear it.",
+          "time": "15 minutes",
+          "cost": "None",
+          "needs": [
+            "A text editor"
+          ],
+          "why": "The log is where a new viewer catches up. It is built from one file, the transcript, so a conversation is published by adding lines to that file and building.",
+          "do": [
+            {
+              "text": "Lines you recorded with hear, say and card are already in the transcript. For a rehearsal in the prototype, press 'Copy as transcript lines'.",
+              "where": "browser"
+            },
+            {
+              "text": "Open the transcript and paste the lines at the end. Each line is one complete JSON object.",
+              "cmd": "buck/transcript.jsonl",
+              "where": "computer"
+            },
+            {
+              "text": "Read every line once as a stranger would. Replace real names with public names and take out anything private. This file is published as it is.",
+              "where": "computer"
+            },
+            {
+              "text": "The file starts with a nine-line example conversation, marked example. Delete those lines once you have a real one, or leave them: the site labels them as an example.",
+              "where": "computer"
+            },
+            {
+              "text": "Build. The check compares every one of Buck's captions with the word file and refuses a caption that is not the meaning of its quack.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            },
+            {
+              "text": "Open the site's conversation log and play the lines.",
+              "cmd": "buck/web/index.html#conversations",
+              "where": "browser"
+            }
+          ],
+          "check": "The log shows your conversation, each of Buck's lines plays, and a reply you chose is tagged as assisted.",
+          "stuck": [
+            {
+              "if": "The build says a caption is not the meaning of its quack",
+              "then": "A caption was typed by hand. Get the true one with: python buck/buck.py caption \"<the tokens>\""
+            },
+            {
+              "if": "The build says a line is not JSON",
+              "then": "A line was split across two lines, or a quote is missing. One object per line."
+            },
+            {
+              "if": "The page still shows the old log",
+              "then": "Reload with Ctrl and F5. The data file changed, the page did not."
+            }
+          ],
+          "kb": [
+            "transcript",
+            "conversation-log",
+            "public-site",
+            "honesty-rules"
+          ],
+          "links": [
+            {
+              "label": "The transcript",
+              "href": "buck/transcript.jsonl"
+            }
+          ]
+        },
+        {
+          "id": "session-loop",
+          "title": "Run one session of the loop, and teach one phrase",
+          "goal": "One change, with its test written first and one line logged afterwards. Buck ends the session with one more phrase.",
+          "time": "30 minutes",
+          "cost": "None",
+          "needs": [
+            "A viewer or a friend for the test"
+          ],
+          "why": "Each session changes one thing. Writing the test first stops you from deciding afterwards that whatever happened was a success. Teaching one phrase at a time, and not the whole dictionary, keeps every new quack an event the audience can follow.",
+          "do": [
+            {
+              "text": "Pick one change. For this session: teach Buck to say thank you.",
+              "where": "desk"
+            },
+            {
+              "text": "Write down how you will know it worked, before trying it: a viewer guesses the quack before the caption appears. Keep the sentence; it goes into the log line at the end.",
+              "where": "desk"
+            },
+            {
+              "text": "Teach him the phrase. It is unlocked ahead of its level and listed in buck/skills.json.",
+              "cmd": "python buck/buck.py teach thanks",
+              "where": "computer"
+            },
+            {
+              "text": "Use it in a conversation and record the turn.",
+              "cmd": "python buck/buck.py say thanks --session teach-one-thing",
+              "where": "computer"
+            },
+            {
+              "text": "Build, then open Guess the quack on the public site. The new phrase is now one of the choices.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            },
+            {
+              "text": "Run the test with a real person. Play the quack and ask what it means before showing the caption.",
+              "where": "browser"
+            },
+            {
+              "text": "Keep it or go back. To go back, remove the phrase's ID from the phrases list in buck/skills.json and build again.",
+              "cmd": "buck/skills.json",
+              "where": "computer"
+            },
+            {
+              "text": "Log the one line with the honest result.",
+              "cmd": "python buck/buck.py log \"taught thanks\" \"two of three viewers guessed it\" --test \"a viewer guesses the quack before the caption appears\" --kept",
+              "where": "computer"
+            }
+          ],
+          "check": "A viewer guesses the new quack without seeing the caption, and the session has one line in the log.",
+          "stuck": [
+            {
+              "if": "You changed three things and cannot tell which one mattered",
+              "then": "Go back to the last working list and change one. The log is there so you can."
+            },
+            {
+              "if": "Nobody guessed it",
+              "then": "Log that, with --went-back if you remove the phrase. A session that shows an honest miss is still an episode: the format is called Buck Tries Again."
+            },
+            {
+              "if": "You want a word that is not a named phrase",
+              "then": "Single words unlock with the ladder: the 44 root words at rung 4, all 80 at rung 6. To rehearse one early, add --rehearse to the say command."
+            }
+          ],
+          "kb": [
+            "skills-ladder",
+            "phrase-levels",
+            "buck-toolbox",
+            "episode-formats"
+          ],
+          "links": [
+            {
+              "label": "The skill ladder and the log",
+              "href": "buck/skills.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Give him his real voice",
+      "intro": "The robot's voice is a small program in this repository. It runs on an ordinary computer and writes a sound file for each line, so Buck can sound like the robot before there is a robot.",
+      "steps": [
+        {
+          "id": "real-voice",
+          "title": "Render a line with the robot's own voice program",
+          "rung": 1,
+          "goal": "One line of Quackish as a sound file made by the voice program, used in a clip.",
+          "time": "1 to 2 hours the first time, most of it installing the toolchain",
+          "cost": "None",
+          "needs": [
+            "The Rust toolchain, installed with rustup",
+            "About 2 GB of free disk space for the build"
+          ],
+          "why": "The pages' voice is a browser copy of the recipe. This is the recipe itself: the same code the robot runs. One caution: it was written for the robot's Linux system and has not been run on this computer, so treat the first build as an experiment.",
+          "do": [
+            {
+              "text": "Install Rust with rustup, then open a new terminal so the cargo command is found.",
+              "cmd": "https://rustup.rs",
+              "where": "browser"
+            },
+            {
+              "text": "Confirm the toolchain is there.",
+              "cmd": "cargo --version",
+              "where": "computer"
+            },
+            {
+              "text": "Build the voice program and list its options before the first real run. The first build downloads and compiles for several minutes.",
+              "cmd": "cargo run -p sounds -- speak --help",
+              "where": "computer"
+            },
+            {
+              "text": "Render one line to a sound file. The line is Quackish tokens; --seed is required away from the robot, because a robot grows its voice from its own chip.",
+              "cmd": "cargo run -p sounds -- speak \"ga4 !\" --mood happy --seed 1 --out yes.wav",
+              "where": "computer"
+            },
+            {
+              "text": "Play the file. Try the other moods: neutral, curious, coy, shy, sleepy, sad, surprised.",
+              "where": "computer"
+            },
+            {
+              "text": "For any phrase, the say command prints the exact cargo line to render it. Record that this line was played in his real voice.",
+              "cmd": "python buck/buck.py say ready --played computer_voice --mood happy",
+              "where": "computer"
+            },
+            {
+              "text": "Put the sound file under a clip, with the caption on screen. When the test passes, mark rung 1.",
+              "cmd": "python buck/buck.py skill 1 works",
+              "where": "computer"
+            }
+          ],
+          "check": "One line rendered by the voice program is used in a clip, and the same command renders a second line.",
+          "stuck": [
+            {
+              "if": "The build fails on Windows",
+              "then": "Try it inside WSL or on a Linux machine. If the toolchain is a struggle, stay with the on-screen duck: the concept says exactly that, and nothing later depends on this step."
+            },
+            {
+              "if": "cargo is not found after installing",
+              "then": "Close the terminal and open a new one."
+            },
+            {
+              "if": "The voice differs from seed to seed",
+              "then": "That is intended. Pick one seed and keep it until the robot exists. The robot's own voice will come from its chip and will differ again."
+            }
+          ],
+          "kb": [
+            "duck-speak",
+            "voice-bank",
+            "translator"
+          ],
+          "links": [
+            {
+              "label": "The voice program's rules, at the top of the source",
+              "href": "sounds/src/speak.rs"
+            },
+            {
+              "label": "rustup, the Rust installer",
+              "href": "https://rustup.rs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partners",
+      "title": "Bring in Codex and Claude",
+      "intro": "Both assistants worked on this repository without knowing about each other. One shared folder fixes that. Until the robot can answer for himself, a person carries each turn across.",
+      "steps": [
+        {
+          "id": "shared-context",
+          "title": "Point both assistants at the buck folder",
+          "goal": "Each assistant reads Buck's character and word list before it does anything for him.",
+          "time": "15 minutes",
+          "cost": "None",
+          "needs": [
+            "Claude Code and Codex, or either one"
+          ],
+          "why": "An assistant that has not read the folder will invent a duck. Each one reads a project instruction file when it starts in this repository: Claude Code reads CLAUDE.md and Codex reads AGENTS.md. One line in each is enough.",
+          "do": [
+            {
+              "text": "Create or open CLAUDE.md at the repository root and add the line below. Do the same in AGENTS.md for Codex.",
+              "cmd": "Before working on Buck, read buck/character.md and buck/skills.md. Suggest his lines only as IDs from buck/quackish.json (python buck/buck.py words). Record every turn with python buck/buck.py hear and say.",
+              "where": "desk"
+            },
+            {
+              "text": "Start each assistant in the repository and ask it cold: who is Buck, and what may he say today?",
+              "where": "computer"
+            },
+            {
+              "text": "Compare its answer with the real list.",
+              "cmd": "python buck/buck.py words",
+              "where": "computer"
+            },
+            {
+              "text": "Ask it to suggest a reply to a question, as IDs. Try the suggestion: the toolbox refuses anything that is not in the word file.",
+              "cmd": "python buck/buck.py say rest --suggested-by claude",
+              "where": "computer"
+            }
+          ],
+          "check": "Asked cold, each assistant names Buck's four phrases and says that his lines are chosen by ID.",
+          "stuck": [
+            {
+              "if": "Only one assistant is available",
+              "then": "Carry on with one. The concept works with either."
+            },
+            {
+              "if": "An assistant writes a quack that is not in the word file",
+              "then": "The say command refuses it. That refusal is the guard; point the assistant back at the word list."
+            },
+            {
+              "if": "You would rather not add instruction files to this repository",
+              "then": "Paste the same line at the start of each session."
+            }
+          ],
+          "kb": [
+            "shared-folder",
+            "character-sheet",
+            "word-file"
+          ],
+          "links": [
+            {
+              "label": "Buck's character sheet",
+              "href": "buck/character.md"
+            },
+            {
+              "label": "The word file",
+              "href": "buck/quackish.json"
+            }
+          ]
+        },
+        {
+          "id": "relay",
+          "title": "Relay one conversation with each partner",
+          "goal": "One short exchange between Buck and Codex, and one between Buck and Claude, both in the transcript.",
+          "time": "30 minutes",
+          "cost": "None",
+          "needs": [
+            "The shared folder from the last step"
+          ],
+          "why": "An assistant asking Buck a question is a conversation. An assistant choosing Buck's words is a puppet show. The relay keeps the two apart: the assistant asks, you choose his reply, and the record says who did what.",
+          "do": [
+            {
+              "text": "Invite the assistant to ask Buck one short question.",
+              "where": "computer"
+            },
+            {
+              "text": "Record the question.",
+              "cmd": "python buck/buck.py hear claude \"Ready for another attempt?\" --session meet-the-partners",
+              "where": "computer"
+            },
+            {
+              "text": "Choose Buck's reply from the phrases he has. If the assistant suggested it, say so in the record.",
+              "cmd": "python buck/buck.py say rest --session meet-the-partners",
+              "where": "computer"
+            },
+            {
+              "text": "Show the reply to the assistant with its caption, and let it ask one follow-up.",
+              "where": "computer"
+            },
+            {
+              "text": "When the other assistant joins, have it read the transcript first, then take its own turn. One speaker at a time, even with both present.",
+              "cmd": "buck/transcript.jsonl",
+              "where": "computer"
+            },
+            {
+              "text": "Build, and read the exchange on the conversation log.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            }
+          ],
+          "check": "The transcript holds an exchange with each assistant, and each of Buck's lines says who chose it.",
+          "stuck": [
+            {
+              "if": "The relay is tedious",
+              "then": "That is the signal to install the say tool, in the stage on letting the assistants talk to the robot."
+            },
+            {
+              "if": "Both assistants want to speak at once",
+              "then": "One turn at a time. Record the first, answer it, then take the second."
+            }
+          ],
+          "kb": [
+            "human-relay",
+            "transcript",
+            "honesty-rules"
+          ],
+          "links": [
+            {
+              "label": "How the assistants communicate, in the concept",
+              "href": "final_duck_concept.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "title": "Build the robot",
+      "intro": "This is the expensive rung, and nothing before it depends on it. The robot is DuckBuddy, the open-source project this repository is a copy of. Its own guides are in Chinese; the steps here are an English path through them, and the knowledge base has an English summary of each part. None of this stage was run for this guide.",
+      "steps": [
+        {
+          "id": "parts",
+          "title": "Choose a version, order the parts, start printing",
+          "goal": "Every row of the parts list is ordered or in hand, and the printer is running.",
+          "time": "An evening to order, then one to two weeks of deliveries and printing",
+          "cost": "The parts list gives one reference price: about ¥150 for each of the 15 servos, so ¥2,250 before the boards, the computer, the battery and the printing. Price the rest yourself before committing.",
+          "needs": [
+            "A 3D printer, or someone who prints",
+            "A Windows computer with a card reader"
+          ],
+          "why": "There are two versions. The 3S version with HL-2915 servos is the one the project uses daily, and it can walk, stand up and sit. The 2S version is cheaper and listed as in progress. Choose 3S unless you have a reason not to.",
+          "do": [
+            {
+              "text": "Read the parts list. It is in Chinese; a browser's page translation is enough for a parts table.",
+              "cmd": "site/content/bom.md",
+              "where": "computer"
+            },
+            {
+              "text": "Decide the version. For 3S: 15 Feetech HL-2915 servos and a 3S battery of 1300 to 1500 mAh.",
+              "where": "desk"
+            },
+            {
+              "text": "Find the two custom boards first, because they decide whether the build is possible: the HAT, which sits on the Orange Pi in the head, and the PDB/IMU board in the body. The design files are not public. Assembled boards come through the project's community, or you design your own to the published interface.",
+              "cmd": "docs/hardware/INTERFACE-CN.md",
+              "where": "computer"
+            },
+            {
+              "text": "Order the rest: Orange Pi Zero 3W with 4 GB, a memory card of 16 GB or more, the IMX219 camera, the 8 by 8 distance sensor, two microphone capsules, a small speaker, the battery and a balance charger, bearings, M2 screws, and the three-wire cable between the two boards.",
+              "where": "desk"
+            },
+            {
+              "text": "Buy the cable that matches your boards' sockets. The newer kit needs a reversed XH2.54 three-pin cable. This is the part people get wrong.",
+              "cmd": "site/content/assembly.md",
+              "where": "computer"
+            },
+            {
+              "text": "Start printing. The print project is for Bambu Studio: PETG for the shell, TPU for the soft parts.",
+              "cmd": "hardware/print/README.md",
+              "where": "computer"
+            },
+            {
+              "text": "Prepare the computer side: balenaEtcher for the memory card, and the Python packages the workbench needs.",
+              "cmd": "pip install pyserial mujoco numpy Pillow",
+              "where": "computer"
+            }
+          ],
+          "check": "Every row in the parts list is ticked, and the cable you bought matches the sockets on the boards you have.",
+          "stuck": [
+            {
+              "if": "You cannot get the two boards",
+              "then": "Ask on the project's issue tracker. Until you have them, stay on the earlier stages: every episode format works without the robot."
+            },
+            {
+              "if": "The cost is more than you want to spend",
+              "then": "Do not spend it. The concept's first three rungs are complete ways to make the show."
+            },
+            {
+              "if": "You are tempted by the cheaper 2S version",
+              "then": "Read the tutorial's section on it first. It needs a resistor changed and two sockets soldered in reverse, and it cannot sit down yet."
+            }
+          ],
+          "kb": [
+            "doc-bom",
+            "duckbuddy-robot",
+            "servos-joints",
+            "hat-board",
+            "pdb-imu-board",
+            "printed-parts",
+            "battery-charging",
+            "pdb-hat-cable"
+          ],
+          "links": [
+            {
+              "label": "Parts list (Chinese)",
+              "href": "site/content/bom.md"
+            },
+            {
+              "label": "Printing notes",
+              "href": "hardware/print/README.md"
+            },
+            {
+              "label": "Board interface (Chinese)",
+              "href": "docs/hardware/INTERFACE-CN.md"
+            },
+            {
+              "label": "DuckBuddy on GitHub",
+              "href": "https://github.com/Animan-AI/DuckBuddy"
+            }
+          ]
+        },
+        {
+          "id": "assemble",
+          "title": "Assemble the boards and check the wiring",
+          "goal": "Both boards are mounted and wired, and the three wires between them are verified with a multimeter before any power is connected.",
+          "time": "Half a day",
+          "cost": "None beyond the parts",
+          "needs": [
+            "A multimeter with a continuity beeper",
+            "A soldering iron for the microphones, speaker and battery lead",
+            "Hot glue for the fan"
+          ],
+          "why": "A wrong cable between the two boards puts battery voltage where data should be. Checking three wires with a beeper takes two minutes and is the one check in the whole build that protects the electronics.",
+          "do": [
+            {
+              "text": "Follow the assembly guide's photos. Connect the servo leads to the body board before mounting it: the sockets are hard to reach afterwards.",
+              "cmd": "site/content/assembly.md",
+              "where": "computer"
+            },
+            {
+              "text": "Mount the body board on its four holes. The two large holes take the silicone rings and the 2.6 by 8 screws; the two small ones take a printed washer underneath and the M1.8 by 8 screws. Stop turning when the screw is snug: the rings must stay springy.",
+              "where": "desk"
+            },
+            {
+              "text": "Mount the body board the way round the photo shows. Its motion sensor decides which way is up, and a board turned by 90 degrees gives a duck that cannot balance.",
+              "where": "desk"
+            },
+            {
+              "text": "Stack the HAT on the Orange Pi. Plug in the fan, the distance sensor, the left microphone on J7, the right microphone on J8 and the speaker on J6.",
+              "where": "desk"
+            },
+            {
+              "text": "Before any power: with the battery unplugged and the cable out of both boards, beep each of the three wires. On the boards the pairing must be ground to ground, battery to battery, data to data. Trust the beeper over the wire colours and over the word 'reversed' on a listing.",
+              "where": "desk"
+            },
+            {
+              "text": "Fit the boards into the head on the printed standoffs and leave slack in every wire. The head has to turn and nod without pulling a cable tight.",
+              "where": "desk"
+            },
+            {
+              "text": "Check the battery against the servos one more time, 3S for HL-2915, then connect it.",
+              "where": "desk"
+            }
+          ],
+          "check": "With the battery connected, the HAT's 5V PWR light is on and the Orange Pi starts.",
+          "stuck": [
+            {
+              "if": "The light stays off",
+              "then": "Unplug the battery at once and beep the three wires again."
+            },
+            {
+              "if": "You have the older PH2.0 boards",
+              "then": "They use a straight cable, not a reversed one. The assembly guide has a table for both."
+            },
+            {
+              "if": "You are building the 2S version",
+              "then": "Stop and read the tutorial's HD-1910 section first. A 3S battery on that version destroys the servos."
+            }
+          ],
+          "kb": [
+            "doc-assembly",
+            "pdb-hat-cable",
+            "hat-board",
+            "pdb-imu-board",
+            "sensors-audio",
+            "battery-charging"
+          ],
+          "links": [
+            {
+              "label": "Assembly guide (Chinese)",
+              "href": "site/content/assembly.md"
+            }
+          ]
+        },
+        {
+          "id": "flash-boot",
+          "title": "Flash the system card and get him on the network",
+          "goal": "The robot is on your Wi-Fi and your computer can log in to it without a password.",
+          "time": "1 hour",
+          "cost": "None",
+          "needs": [
+            "The r8 system image, about 9.5 GB",
+            "balenaEtcher",
+            "2.4 GHz Wi-Fi",
+            "A phone that can show its Wi-Fi as a QR code"
+          ],
+          "why": "The image has every service installed. After this step the workbench, the phone page and the assistant tools can all reach the robot. At this point he still answers to 豆豆 (Doudou), the example duck; he becomes Buck in a later step.",
+          "do": [
+            {
+              "text": "Download the r8 image and its checksum file from the project's releases, and unpack the .7z with 7-Zip.",
+              "cmd": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8",
+              "where": "browser"
+            },
+            {
+              "text": "Check that the download is intact. Compare the result with the .sha256 file; continue only if they match exactly.",
+              "cmd": "Get-FileHash .\\DuckBuddy-opizero3w-trixie-*.img -Algorithm SHA256",
+              "where": "computer"
+            },
+            {
+              "text": "Flash the card with balenaEtcher: choose the image, choose the card, Flash. Look at the size before you choose the target, so it is the card and not another drive.",
+              "where": "computer"
+            },
+            {
+              "text": "When Windows offers to format the card, press Cancel. The card holds Linux, which Windows cannot read; formatting would undo the flash.",
+              "where": "computer"
+            },
+            {
+              "text": "Put the card in the Orange Pi and connect the battery. The first start takes 2 to 3 minutes and may restart once. He lies limp on the table; that is correct.",
+              "where": "robot"
+            },
+            {
+              "text": "Join Wi-Fi by voice. Say 「豆豆，扫码」 (Doudou, scan the code), wait for the prompt, and hold your phone's Wi-Fi QR code 20 to 30 cm from the camera. He reads his address aloud.",
+              "where": "robot"
+            },
+            {
+              "text": "Log in for the first time. The password is orangepi on every robot, so change it immediately.",
+              "cmd": "ssh orangepi@duck-XXXX.local",
+              "where": "computer"
+            },
+            {
+              "text": "Change the password.",
+              "cmd": "passwd",
+              "where": "robot"
+            },
+            {
+              "text": "Make a key on your computer if you do not have one.",
+              "cmd": "ssh-keygen -t ed25519",
+              "where": "computer"
+            },
+            {
+              "text": "Put your public key on the robot. This asks for the robot's password once.",
+              "cmd": "Get-Content \"$env:USERPROFILE\\.ssh\\id_ed25519.pub\" | ssh orangepi@duck-XXXX.local 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys'",
+              "where": "computer"
+            },
+            {
+              "text": "Confirm that login works with no password.",
+              "cmd": "ssh -o BatchMode=yes orangepi@duck-XXXX.local hostname",
+              "where": "computer"
+            }
+          ],
+          "check": "The last command prints the robot's name without asking for a password.",
+          "stuck": [
+            {
+              "if": "The name duck-XXXX.local does not answer",
+              "then": "Use the address he read aloud, or find a device starting with duck- in your router's list."
+            },
+            {
+              "if": "Joining Wi-Fi by voice fails",
+              "then": "Connect a mini HDMI screen and a USB keyboard, log in as orangepi, and run: sudo nmtui"
+            },
+            {
+              "if": "After a re-flash, ssh warns that the host identification has changed",
+              "then": "Confirm it is the robot you just flashed, then run: ssh-keygen -R <the address>"
+            }
+          ],
+          "kb": [
+            "image-first-boot",
+            "ext-image-releases",
+            "ext-balena-etcher",
+            "orange-pi",
+            "visiond"
+          ],
+          "links": [
+            {
+              "label": "Beginner tutorial, steps 1 to 3 (Chinese)",
+              "href": "site/content/tutorial.md"
+            },
+            {
+              "label": "The r8 image",
+              "href": "https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8"
+            }
+          ]
+        },
+        {
+          "id": "bring-up",
+          "title": "Test the boards, map the joints, set the zero pose",
+          "goal": "All six board tests pass, every servo is matched to its joint, and he stands by himself in the home pose.",
+          "time": "2 to 3 hours. The zero pose alone takes 30 to 60 minutes",
+          "cost": "None",
+          "needs": [
+            "The workbench, a web tool that runs on your computer",
+            "Patience: this step decides whether he can stand"
+          ],
+          "why": "The software has to know which servo sits in which joint, which way each one turns, and where zero is. Nothing after this works until it is right, and a careful hour here saves many later.",
+          "do": [
+            {
+              "text": "Start the workbench from the repository folder.",
+              "cmd": "python tools/bringup/app.py --host orangepi@duck-XXXX.local",
+              "where": "computer"
+            },
+            {
+              "text": "Open it. The red 'release all' button at the top right is always safe to press: use it first if a servo moves wildly, gets hot or smells.",
+              "cmd": "http://localhost:8780",
+              "where": "browser"
+            },
+            {
+              "text": "Run the six tests on the whole-robot tab: servo bus, motion sensor, microphones, speaker, distance sensor, camera. All six must pass. Export the report and keep it.",
+              "where": "browser"
+            },
+            {
+              "text": "Map the joints. Lay him on his back with legs and head free. The tool wiggles one servo at a time by 8 degrees; click the joint you see moving. The beak counts as a joint. Then run the left and right comparison.",
+              "where": "browser"
+            },
+            {
+              "text": "Choose 'write the configuration without changing IDs'. The tool backs up first.",
+              "where": "browser"
+            },
+            {
+              "text": "Close the workbench with Ctrl and C and start it again with the same command. It only reads the new mapping at start-up; skip this and the next page writes the old values back.",
+              "where": "computer"
+            },
+            {
+              "text": "Start robotd from the overview tab, open the zero-pose tab and begin. Bend each joint by hand in the direction the picture shows; the model must turn the same way. Reverse any that does not.",
+              "where": "browser"
+            },
+            {
+              "text": "Set him in the zero pose: legs straight, head level, beak fully closed. Set all to zero, then write the configuration.",
+              "where": "browser"
+            },
+            {
+              "text": "Hold him and press 'write and go home'. He powers up into a standing pose. Put him on the table and nudge any joint that is off by half a degree at a time.",
+              "where": "browser"
+            }
+          ],
+          "check": "He stands in the home pose on a table by himself with both feet flat, and the servo bus test passes again afterwards.",
+          "stuck": [
+            {
+              "if": "The bus, motion sensor, microphones and distance sensor all fail together",
+              "then": "The HAT's 3.3 V supply is missing. Power off and check whether the two small regulators, U5 and U7, are fitted the right way round."
+            },
+            {
+              "if": "Every servo ID answers with ff ff 00",
+              "then": "Beep the three wires between the two boards again."
+            },
+            {
+              "if": "Only the motion sensor is silent",
+              "then": "It has no firmware yet. Flash it from the workbench's firmware tab, with an ST-Link."
+            },
+            {
+              "if": "A joint reads close to 0 or 4095 at the zero pose",
+              "then": "Stop robotd, select that servo on the servo tab and press 'set current position as middle', then redo that joint."
+            }
+          ],
+          "kb": [
+            "bringup-workbench",
+            "calibration",
+            "imu-firmware",
+            "doc-tutorial",
+            "servos-joints"
+          ],
+          "links": [
+            {
+              "label": "Beginner tutorial, steps 4 to 7 (Chinese)",
+              "href": "site/content/tutorial.md"
+            },
+            {
+              "label": "The workbench's own notes",
+              "href": "tools/bringup/README.md"
+            }
+          ]
+        },
+        {
+          "id": "first-walk",
+          "title": "Turn on the services and walk him",
+          "goal": "The robot's services run at start-up, and he stands and walks under the gamepad.",
+          "time": "1 hour",
+          "cost": "A Bluetooth gamepad in Xbox mode, if you do not have one",
+          "needs": [
+            "A flat floor that is not slippery, with a metre clear all round",
+            "A charged battery, and a second one if you can: one lasts about half an hour"
+          ],
+          "why": "Until now every service has been off so that calibration could have the servos to itself. This turns on the control loop, the life layer, hearing, sight and the phone page. It is also the first time he can fall, so the safety rules belong to this step.",
+          "do": [
+            {
+              "text": "Hold him. In the workbench's overview, choose 'enable whole-robot services'. Or do it from a shell on the robot.",
+              "cmd": "duck-services on",
+              "where": "robot"
+            },
+            {
+              "text": "Check that everything started.",
+              "cmd": "duck-services status",
+              "where": "robot"
+            },
+            {
+              "text": "Pair the gamepad: put it in Xbox mode with the light flashing fast, then press 'pair new gamepad' in the workbench. Afterwards the Home button reconnects it.",
+              "where": "browser"
+            },
+            {
+              "text": "Hold him and press Start once. This enables walking and may power him up to standing.",
+              "where": "robot"
+            },
+            {
+              "text": "Set him on the floor. Push the left stick gently to walk, at most 0.2 metres a second; the right stick turns him.",
+              "where": "robot"
+            },
+            {
+              "text": "Try standing by voice while holding him: 「豆豆，站起来」 (Doudou, stand up).",
+              "where": "robot"
+            },
+            {
+              "text": "Learn the stop: press 'release all' in the workbench, then unplug the battery. To shut down properly, hold Select for 2 seconds or run sudo poweroff, wait until he stops responding, then unplug.",
+              "cmd": "sudo poweroff",
+              "where": "robot"
+            }
+          ],
+          "check": "He walks one metre forward on the floor and stops when you let go of the stick.",
+          "stuck": [
+            {
+              "if": "He stops answering the stick after a while",
+              "then": "His head servos reached 70 degrees and he is resting. He starts again below 45 degrees. This is the guard working."
+            },
+            {
+              "if": "The battery is refused at start-up",
+              "then": "The number of cells does not match the servo model, or the charge is too low."
+            },
+            {
+              "if": "The gamepad will not connect",
+              "then": "Check it is in Xbox mode, remove the pairing and pair again."
+            },
+            {
+              "if": "You need to recalibrate",
+              "then": "Lay him down, run duck-services off, then use the workbench."
+            }
+          ],
+          "kb": [
+            "duck-services",
+            "padd-gamepad",
+            "robotd",
+            "lifed",
+            "battery-charging"
+          ],
+          "links": [
+            {
+              "label": "Beginner tutorial, steps 8 and 9 (Chinese)",
+              "href": "site/content/tutorial.md"
+            }
+          ]
+        },
+        {
+          "id": "become-buck",
+          "title": "Turn the robot into Buck",
+          "goal": "The robot loads Buck's persona, answers to 巴克, has a language model, and replies in duck-speak.",
+          "time": "1 hour",
+          "cost": "An API key from a language model provider. The image's default provider and its prices are listed on the robot's own settings panel; check them there",
+          "needs": [
+            "The Duck Manual's character chapter, which writes the persona file",
+            "The Python packages markdown and pymdown-extensions, to build the manual"
+          ],
+          "why": "The code is the same for every duck; one file says who this one is. Buck's file carries his character and the whole Quackish word list, spelled the way a language model has to write it for the robot to quack it correctly. His hearing is tuned for Mandarin, so he needs a Chinese call-name: 巴克, said like 'Bah-kuh'.",
+          "do": [
+            {
+              "text": "Build the project site, which includes the Duck Manual.",
+              "cmd": "python site/build.py",
+              "where": "computer"
+            },
+            {
+              "text": "Open the manual and go to chapter 3. Set 'Words he knows so far' to match his rung on the skill ladder (the four starting phrases, unless he has unlocked more), leave the field for alternative spellings of his name empty, and download persona.json.",
+              "cmd": "site/_site/duck-builder.html",
+              "where": "browser"
+            },
+            {
+              "text": "Make the folders on the robot.",
+              "cmd": "ssh orangepi@duck-XXXX.local 'mkdir -p ~/persona ~/.config/duck'",
+              "where": "computer"
+            },
+            {
+              "text": "Copy the loader and the example, then Buck's file.",
+              "cmd": "scp tools/persona/persona.py tools/persona/example.json orangepi@duck-XXXX.local:persona/",
+              "where": "computer"
+            },
+            {
+              "text": "Copy Buck's persona into place.",
+              "cmd": "scp persona.json orangepi@duck-XXXX.local:.config/duck/persona.json",
+              "where": "computer"
+            },
+            {
+              "text": "Restart the three services that read it.",
+              "cmd": "systemctl --user restart lifed-dev voiced-dev duckweb-dev",
+              "where": "robot"
+            },
+            {
+              "text": "Confirm which persona was loaded. The log prints the name and the file.",
+              "cmd": "tail -n 30 ~/robot/recs/lifed-service.log",
+              "where": "robot"
+            },
+            {
+              "text": "Open his phone page, expand the panel 「大模型与声音」 (model and voice), choose a provider and save your API key.",
+              "cmd": "http://<robot-ip>:8088/",
+              "where": "phone"
+            },
+            {
+              "text": "Make sure he speaks in quacks and not in a human voice: say 「巴克，切换到鸭语」 (Buck, switch to duck-speak), or use the switch on the page.",
+              "where": "robot"
+            },
+            {
+              "text": "Type a question into the page's text box. His reply appears with its meaning beside it.",
+              "where": "phone"
+            }
+          ],
+          "check": "The log names 巴克, and a typed question gets a quack with a meaning shown on his phone page.",
+          "stuck": [
+            {
+              "if": "A service does not start after copying the persona",
+              "then": "The loader refuses any field name it does not know. Read the service's log; it names the field."
+            },
+            {
+              "if": "The page reports 401",
+              "then": "The provider or the key is wrong. 429 means the provider's rate limit."
+            },
+            {
+              "if": "He does not respond to his name",
+              "then": "See what the recogniser wrote with: tail -n 30 ~/robot/recs/voiced-service.log. Do not add alternative spellings yet: the loader has a bug that splits them into single characters. The knowledge base entry on the persona file explains it."
+            },
+            {
+              "if": "The phone page has no model panel",
+              "then": "That panel is part of the r8 image. An older image needs updating."
+            },
+            {
+              "if": "He has unlocked more words since you installed the file",
+              "then": "The word list he is given is inside the persona file. Download it again from the manual at the new level, copy it over and restart the three services."
+            }
+          ],
+          "kb": [
+            "persona-file",
+            "persona-for-buck",
+            "model-voice-settings",
+            "speech-recognition-limits",
+            "duckweb",
+            "duck-manual"
+          ],
+          "links": [
+            {
+              "label": "The Duck Manual's source",
+              "href": "site/content/duck-builder.html"
+            },
+            {
+              "label": "Persona notes (Chinese)",
+              "href": "tools/persona/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assistants",
+      "title": "Let Codex and Claude talk to the robot",
+      "intro": "Two routes exist. Through the tool server an assistant makes Buck move and speak. Through his phone page an assistant talks to him and reads his answer. Together they are a full conversation. Both need the working robot from the last stage.",
+      "steps": [
+        {
+          "id": "say-tool",
+          "title": "Install the tool server with the say tool",
+          "rung": 2,
+          "goal": "An assistant can ask for Buck's status, make him nod, and have him say a phrase by its ID.",
+          "time": "1 hour",
+          "cost": "None",
+          "needs": [
+            "Password-free ssh to the robot",
+            "Claude Code, Codex, or any assistant that can use MCP tool servers"
+          ],
+          "why": "This replaces the human relay. The tool only accepts IDs from the word file, so an assistant cannot invent a quack, and it returns the caption with every line. The robot keeps all its own safety rules; the server only asks. The say tool's tests pass on a computer; it has not yet been run on a robot.",
+          "do": [
+            {
+              "text": "On your computer, download the packages the server needs, built for the robot's processor. The robot's own downloads are too slow.",
+              "cmd": "pip download --dest wheels --platform manylinux2014_aarch64 --platform manylinux_2_17_aarch64 --platform manylinux_2_28_aarch64 --platform any --python-version 3.13 --implementation cp --only-binary=:all: \"mcp==1.10.1\" \"pydantic>=2.11,<2.12\"",
+              "where": "computer"
+            },
+            {
+              "text": "Copy the packages, the server and the word file to the robot. The word file must sit beside the server.",
+              "cmd": "scp -r wheels tools/duck-mcp/server.py buck/quackish.json orangepi@duck-XXXX.local:duck-mcp/",
+              "where": "computer"
+            },
+            {
+              "text": "Install the packages into their own environment on the robot.",
+              "cmd": "ssh orangepi@duck-XXXX.local 'cd ~/duck-mcp && python3 -m venv .venv && .venv/bin/pip install --no-index --find-links wheels \"mcp==1.10.1\" \"pydantic>=2.11,<2.12\"'",
+              "where": "computer"
+            },
+            {
+              "text": "For Claude Code: copy the example connection file to .mcp.json at the repository root and replace ROBOT-ADDRESS with the robot's name or address. Restart Claude Code in the repository and approve the server when asked.",
+              "cmd": "buck/systems/mcp.example.json",
+              "where": "computer"
+            },
+            {
+              "text": "For Codex or any other assistant: add a tool server with the same command and arguments in that assistant's own settings.",
+              "cmd": "ssh orangepi@duck-XXXX.local \"~/duck-mcp/.venv/bin/python -W ignore ~/duck-mcp/server.py\"",
+              "where": "computer"
+            },
+            {
+              "text": "Stand Buck up yourself. No tool turns the motors on or makes him stand; a person does that.",
+              "where": "robot"
+            },
+            {
+              "text": "Ask the assistant: call status; if can_gesture is true, nod once, then say hello. The say tool answers with the caption.",
+              "where": "computer"
+            },
+            {
+              "text": "Record the turn. A line that was sent is not a line that was heard: record robot_sent until you heard it yourself, then robot_heard.",
+              "cmd": "python buck/buck.py say hello --played robot_heard --session first-tool-call",
+              "where": "computer"
+            },
+            {
+              "text": "Run the rung's test three times. When it passes, mark it. This unlocks the thirteen everyday phrases.",
+              "cmd": "python buck/buck.py skill 2 works",
+              "where": "computer"
+            }
+          ],
+          "check": "He nods on request three times in a row while standing, and says hello with the caption returned to the assistant.",
+          "stuck": [
+            {
+              "if": "A gesture is refused",
+              "then": "The refusal says why: not standing, a servo at 67 degrees or more, or a battery under 10.8 V. Fix that; do not retry in a loop."
+            },
+            {
+              "if": "say reports that there is no word file",
+              "then": "Copy buck/quackish.json into ~/duck-mcp on the robot, beside server.py."
+            },
+            {
+              "if": "say reports sent: false with a reason from the robot",
+              "then": "The control loop refused the line. Read the reason, and check the robot's log before sending it again."
+            },
+            {
+              "if": "After changing the word file, the robot says old words",
+              "then": "Copy the new quackish.json to the robot again. It is a copy, not a link."
+            }
+          ],
+          "kb": [
+            "duck-mcp",
+            "say-tool",
+            "assistant-connection",
+            "skills-ladder"
+          ],
+          "links": [
+            {
+              "label": "The tool server's notes",
+              "href": "tools/duck-mcp/README.md"
+            },
+            {
+              "label": "The example connection file",
+              "href": "buck/systems/mcp.example.json"
+            },
+            {
+              "label": "The Model Context Protocol",
+              "href": "https://modelcontextprotocol.io"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "title": "Have him answer to his name",
+          "rung": 3,
+          "goal": "Called from across the room, Buck turns towards you and answers.",
+          "time": "30 minutes",
+          "cost": "None",
+          "needs": [
+            "A quiet room",
+            "Two metres of space"
+          ],
+          "why": "His hearing has no wake word: his name in a sentence is the call. Two microphones tell him which side the voice came from, so he turns to whoever spoke. This is the first skill an audience sees him do with nobody touching anything.",
+          "do": [
+            {
+              "text": "Write the test first.",
+              "cmd": "python buck/buck.py skill 3 trying --test \"He turns to his name four times out of five from two metres\"",
+              "where": "computer"
+            },
+            {
+              "text": "Stand two metres away, to one side, and say 「巴克」 (Buck) in a normal voice. Do it five times from different sides and tally the results.",
+              "where": "robot"
+            },
+            {
+              "text": "Read what the recogniser wrote each time.",
+              "cmd": "tail -n 30 ~/robot/recs/voiced-service.log",
+              "where": "robot"
+            },
+            {
+              "text": "If it reliably writes the same wrong word, that word belongs in the persona's list of mis-hearings. Read the knowledge base entry on the persona file before adding it: the loader currently splits that list into single characters.",
+              "where": "computer"
+            },
+            {
+              "text": "Log the tally and mark the rung if the test passed.",
+              "cmd": "python buck/buck.py log \"called his name from two metres\" \"four of five\" --kept",
+              "where": "computer"
+            }
+          ],
+          "check": "He turns to his name four times out of five from two metres.",
+          "stuck": [
+            {
+              "if": "He ignores short English phrases",
+              "then": "That is expected. Short transcripts with no Chinese are dropped as noise, apart from a few words such as hello, hi and bye. Use his Chinese name, or type on his phone page."
+            },
+            {
+              "if": "He hears his name in other people's speech",
+              "then": "Check the persona's list of mis-hearings for single characters and remove them."
+            },
+            {
+              "if": "The room is noisy",
+              "then": "The project lists noisy rooms as planned work. Test in a quiet one."
+            }
+          ],
+          "kb": [
+            "voiced",
+            "speech-recognition-limits",
+            "persona-file"
+          ],
+          "links": [
+            {
+              "label": "The hearing filter",
+              "href": "tools/voiced/hearing.py"
+            }
+          ]
+        },
+        {
+          "id": "typed-conversation",
+          "title": "Hold a typed conversation, and caption it automatically",
+          "rung": 4,
+          "goal": "Ten typed questions get ten replies that are made only of words in the word file, each captioned by lookup.",
+          "time": "1 hour",
+          "cost": "A few model calls on your API key",
+          "needs": [
+            "Buck's persona and a configured language model, from the step on turning the robot into Buck"
+          ],
+          "why": "This is the first time Buck decides for himself: the robot's language model, loaded with his character, writes the reply. The reply is text before it is sound, so the caption is a lookup on that text. Listening is never involved. How faithfully a model keeps to the word list is the open question this step answers.",
+          "do": [
+            {
+              "text": "Type a question into the text box on his phone page. His reply appears with a meaning.",
+              "cmd": "http://<robot-ip>:8088/",
+              "where": "phone"
+            },
+            {
+              "text": "From a program, send a line. The answer to this call only says whether the line was taken; it is not his reply.",
+              "cmd": "curl -X POST http://<robot-ip>:8088/api/say -H \"Content-Type: application/json\" -d \"{\\\"text\\\": \\\"你好\\\"}\"",
+              "where": "computer"
+            },
+            {
+              "text": "Read his reply from the state: look for the last entry of life.dialog whose speaker is the duck.",
+              "cmd": "curl http://<robot-ip>:8088/api/state",
+              "where": "computer"
+            },
+            {
+              "text": "Caption what he was told to say. Paste the characters of his reply; the tool turns them back into quacks and looks each one up. A reply it refuses has left the word list.",
+              "cmd": "python buck/buck.py caption --from-model \"嘎！嘎读嘟！\"",
+              "where": "computer"
+            },
+            {
+              "text": "Ask ten questions and keep a tally: how many replies were entirely Quackish?",
+              "where": "computer"
+            },
+            {
+              "text": "Record the good exchanges. This time the reply is his own.",
+              "cmd": "python buck/buck.py say intro --chosen-by buck --played robot_heard --rehearse",
+              "where": "computer"
+            },
+            {
+              "text": "When ten of ten resolve, mark the rung. This unlocks the 44 root words.",
+              "cmd": "python buck/buck.py skill 4 works",
+              "where": "computer"
+            }
+          ],
+          "check": "Ten typed questions get ten replies made only of words in the word file.",
+          "stuck": [
+            {
+              "if": "The model drifts outside the word list",
+              "then": "Add two or three example replies to the persona's examples, or shorten the list it is given. For anything public, use the say tool, which cannot drift."
+            },
+            {
+              "if": "He answers in a human voice",
+              "then": "Switch him back to duck-speak on the phone page."
+            },
+            {
+              "if": "The meaning on his phone page differs from the tool's caption",
+              "then": "The page shows what the model said it meant; the tool shows what the quacks mean in the word file. Publish the tool's caption."
+            },
+            {
+              "if": "Someone else on your network could type to him",
+              "then": "They can: the phone page has no login. Keep the robot off shared and public networks."
+            }
+          ],
+          "kb": [
+            "duckweb-say-route",
+            "duckbrain",
+            "persona-for-buck",
+            "translator",
+            "captions"
+          ],
+          "links": [
+            {
+              "label": "The phone page's source",
+              "href": "tools/duckweb/duckweb.py"
+            }
+          ]
+        },
+        {
+          "id": "look-and-react",
+          "title": "Have him look at a thing and react",
+          "rung": 5,
+          "goal": "Buck is shown an object, looks at it, and reacts in Quackish.",
+          "time": "45 minutes",
+          "cost": "Model calls that include a photo cost more than text ones. Check your provider",
+          "needs": [
+            "A model that accepts images, configured on his phone page",
+            "Three objects that look different from each other"
+          ],
+          "why": "This is the skill his paid work rests on: a product comes to the duck and he reacts to it. The camera takes a photo and the online model answers, so it only works with a network.",
+          "do": [
+            {
+              "text": "Write the test first.",
+              "cmd": "python buck/buck.py skill 5 trying --test \"He reacts to three different objects held in front of him\"",
+              "where": "computer"
+            },
+            {
+              "text": "Take a photo from his phone page first, to see what the camera sees and how close an object needs to be.",
+              "cmd": "http://<robot-ip>:8088/",
+              "where": "phone"
+            },
+            {
+              "text": "Hold an object in front of his face and ask him what it is, in Chinese and with his name first, for example 「巴克，这是什么？」 (Buck, what is this?). The exact wording the robot accepts is in the life layer's source; check there if this one is not taken.",
+              "where": "robot"
+            },
+            {
+              "text": "Caption his reply the same way as in the typed conversation.",
+              "cmd": "python buck/buck.py caption --from-model \"<his reply>\"",
+              "where": "computer"
+            },
+            {
+              "text": "Repeat with the other two objects, then log the result.",
+              "cmd": "python buck/buck.py log \"showed him three objects\" \"reacted to all three\" --kept",
+              "where": "computer"
+            }
+          ],
+          "check": "He reacts to three different objects held in front of him.",
+          "stuck": [
+            {
+              "if": "Nothing happens",
+              "then": "The model may not accept images, or the network is down. Type a plain question first to confirm the model answers at all."
+            },
+            {
+              "if": "The camera reports that it is busy",
+              "then": "The sight service holds the camera while it runs. That is normal outside the workbench tests."
+            },
+            {
+              "if": "His reaction is long",
+              "then": "The reply format keeps each line short by design. A reaction is one or two quacks."
+            }
+          ],
+          "kb": [
+            "visiond",
+            "duckbrain",
+            "model-voice-settings",
+            "lifed"
+          ],
+          "links": [
+            {
+              "label": "The life layer",
+              "href": "tools/lifed/lifed.py"
+            }
+          ]
+        },
+        {
+          "id": "spoken-route",
+          "title": "Walk a short spoken route",
+          "rung": 6,
+          "goal": "Buck hears a string of moves and does them one after another.",
+          "time": "1 hour",
+          "cost": "None",
+          "needs": [
+            "A clear floor, two metres square",
+            "A person beside him, ready to catch"
+          ],
+          "why": "The mission layer turns one sentence into steps and checks each step before starting the next. The project lists walking a spoken route on the robot as still being tested, so expect to learn more about its limits than about Buck.",
+          "do": [
+            {
+              "text": "Write the test first.",
+              "cmd": "python buck/buck.py skill 6 trying --test \"He finishes a three-move route twice on a clear floor\"",
+              "where": "computer"
+            },
+            {
+              "text": "On his phone page, set missions to dry run. He plans and reports the route without moving.",
+              "cmd": "http://<robot-ip>:8088/",
+              "where": "phone"
+            },
+            {
+              "text": "Say a route with his name first, for example 「巴克，往前走一米，左转，最后坐下」 (Buck, walk forward one metre, turn left, then sit down). Read the plan on the page.",
+              "where": "robot"
+            },
+            {
+              "text": "Switch missions to real, set him on the clear floor, crouch beside him and say the same route.",
+              "where": "robot"
+            },
+            {
+              "text": "Run it twice. Log what he did and where he stopped.",
+              "cmd": "python buck/buck.py log \"three-move route\" \"finished once, stopped at the turn once\" --went-back",
+              "where": "computer"
+            },
+            {
+              "text": "When it passes twice, mark the rung. This unlocks all 80 words.",
+              "cmd": "python buck/buck.py skill 6 works",
+              "where": "computer"
+            }
+          ],
+          "check": "He finishes a three-move route twice on a clear floor.",
+          "stuck": [
+            {
+              "if": "He asks a question back",
+              "then": "The route was not understood for certain. The mission layer asks and does not guess. Say it more simply."
+            },
+            {
+              "if": "He stops partway",
+              "then": "A step did not check out against his own measurement of where he is. A single step is limited to 1.5 metres; keep the moves short."
+            },
+            {
+              "if": "It is unreliable",
+              "then": "Return to the last rung that works. The concept says so, and an honest attempt is an episode."
+            }
+          ],
+          "kb": [
+            "missions",
+            "lifed",
+            "robotd",
+            "duckweb"
+          ],
+          "links": [
+            {
+              "label": "The mission layer",
+              "href": "tools/lifed/mission.py"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "title": "Make the show and take the first job",
+      "intro": "These steps work at any rung. Start them as soon as you have one conversation worth showing; do not wait for the robot.",
+      "steps": [
+        {
+          "id": "first-clip",
+          "title": "Publish the first clip",
+          "goal": "One short vertical clip is public: a question, Buck's quack, its caption, a reaction and one follow-up.",
+          "time": "2 hours for the first one",
+          "cost": "None",
+          "needs": [
+            "One conversation you have already recorded",
+            "An account on one short-video platform"
+          ],
+          "why": "The concept's starting choices are short vertical video, because replying to a comment with a video is built in there, and one clip a week. They are choices to change once real viewers show what they like.",
+          "do": [
+            {
+              "text": "Pick one exchange from the transcript. One question is enough for an episode.",
+              "cmd": "buck/transcript.jsonl",
+              "where": "computer"
+            },
+            {
+              "text": "Lay out the shots: the question with the speaker's name, Buck's quack, the caption, your reaction, one follow-up and his second reply. Keep it under 30 seconds.",
+              "where": "desk"
+            },
+            {
+              "text": "Show both meters, skills unlocked and the studio fund, even at zero. A bar that has not moved is still a reason to come back.",
+              "where": "desk"
+            },
+            {
+              "text": "Put the caption on screen for as long as the quack lasts, large enough to read on a phone with the sound off. Put any joke on a separate card.",
+              "where": "computer"
+            },
+            {
+              "text": "Say what it is: a reply you chose is assisted, and a screen rehearsal is a rehearsal. One line of text in the clip or its description is enough.",
+              "where": "computer"
+            },
+            {
+              "text": "Close by asking for one question for next time. Publish.",
+              "where": "phone"
+            },
+            {
+              "text": "Put the clip's address in the site settings, so the public site points viewers at it.",
+              "cmd": "buck/site.json",
+              "where": "computer"
+            },
+            {
+              "text": "Build.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            }
+          ],
+          "check": "A stranger who sees the clip with the sound off can tell you what Buck said.",
+          "stuck": [
+            {
+              "if": "It takes all day",
+              "then": "Cut the format down: question, quack, caption. The reaction and the follow-up can wait for episode two."
+            },
+            {
+              "if": "You are not sure what is funny",
+              "then": "The humour is timing, your reaction and his seriousness. The caption always tells the truth."
+            },
+            {
+              "if": "Nobody comments",
+              "then": "Ask a friend for the first question and label it. The log already works with one viewer."
+            }
+          ],
+          "kb": [
+            "episode-formats",
+            "captions",
+            "honesty-rules",
+            "public-site"
+          ],
+          "links": [
+            {
+              "label": "Making the conversations the show, in the concept",
+              "href": "final_duck_concept.md"
+            }
+          ]
+        },
+        {
+          "id": "weekly",
+          "title": "Settle into a weekly rhythm",
+          "goal": "One clip a week, each answering one comment and changing one thing.",
+          "time": "2 to 3 hours a week",
+          "cost": "None",
+          "needs": [
+            "At least one viewer who leaves comments"
+          ],
+          "why": "A rhythm people can predict matters more than any single clip. Each week is one turn of the session loop with an audience attached: one comment, one change, one line in the log.",
+          "do": [
+            {
+              "text": "Choose one comment to answer. Keep private details out, and record it under the viewer's public name.",
+              "cmd": "python buck/buck.py hear viewer \"<the comment>\" --session episode-02",
+              "where": "computer"
+            },
+            {
+              "text": "Choose the format for the week from the seven in the knowledge base: Ask Buck, Teach Buck One Thing, Buck Tries Again, Guess the Quack, Workshop Meeting, One Small Job, Closing Time.",
+              "where": "desk"
+            },
+            {
+              "text": "Choose the one change, with its test, as in the session loop.",
+              "where": "desk"
+            },
+            {
+              "text": "Record Buck's reply, film, and publish.",
+              "cmd": "python buck/buck.py say <ids> --session episode-02",
+              "where": "computer"
+            },
+            {
+              "text": "Log the session and build, so the site's meters and log are current.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            },
+            {
+              "text": "Every few weeks, read the log from the top. It tells you which changes the audience noticed.",
+              "cmd": "buck/skills.md",
+              "where": "computer"
+            }
+          ],
+          "check": "Three weeks in a row have a clip, a logged change and an updated conversation log.",
+          "stuck": [
+            {
+              "if": "A week has a new skill and no income",
+              "then": "That is a good week. The fund can sit at zero for as long as it needs to."
+            },
+            {
+              "if": "A week goes badly",
+              "then": "Publish Buck Tries Again. An honest failure is a format, not a gap."
+            },
+            {
+              "if": "It stops being fun",
+              "then": "Shorten the sessions. They should end while you still want another."
+            }
+          ],
+          "kb": [
+            "episode-formats",
+            "skills-ladder",
+            "conversation-log",
+            "studio-fund"
+          ],
+          "links": [
+            {
+              "label": "Buck's notebook",
+              "href": "buck/skills.md"
+            }
+          ]
+        },
+        {
+          "id": "site-online",
+          "title": "Put the public site online",
+          "goal": "The public site is reachable from a phone, with the current conversations and meters.",
+          "time": "1 hour",
+          "cost": "None on a free static host",
+          "needs": [
+            "A place to host static files"
+          ],
+          "why": "The folder buck/web is the whole site: one page, a few scripts, no server and no database. Any host that serves files will do. The private parts, the job list and the fund's entries, are never written into it.",
+          "do": [
+            {
+              "text": "Build, so the site's data is current.",
+              "cmd": "python buck/buck.py build",
+              "where": "computer"
+            },
+            {
+              "text": "Look at it the way a host will serve it, on a local address.",
+              "cmd": "python -m http.server 8000 --directory buck/web",
+              "where": "computer"
+            },
+            {
+              "text": "Open it, and open it on your phone at your computer's address on the same Wi-Fi.",
+              "cmd": "http://localhost:8000",
+              "where": "browser"
+            },
+            {
+              "text": "Read the page's data file once before publishing. Everything in it becomes public.",
+              "cmd": "buck/web/assets/data.js",
+              "where": "computer"
+            },
+            {
+              "text": "Upload the contents of buck/web to your host. If you use GitHub Pages, use a repository of your own: this checkout's remote is the upstream DuckBuddy project, which is not yours to publish to.",
+              "cmd": "https://pages.github.com",
+              "where": "browser"
+            },
+            {
+              "text": "Fill in the site settings you want public: the clip address, and a contact address only if you want requests there. Empty settings hide their part of the page.",
+              "cmd": "buck/site.json",
+              "where": "computer"
+            },
+            {
+              "text": "After every new conversation: build, then upload again.",
+              "where": "computer"
+            }
+          ],
+          "check": "The site opens on a phone away from your network, the quacks play, and the log shows your latest conversation.",
+          "stuck": [
+            {
+              "if": "The page loads without its fonts",
+              "then": "They are two files in buck/web/assets/fonts. Check that the folder was uploaded with the rest. The page falls back to a system font without them."
+            },
+            {
+              "if": "The meters are out of date",
+              "then": "The site is a snapshot. Build and upload again."
+            },
+            {
+              "if": "You are unsure whether something private is in the public file",
+              "then": "Search buck/web/assets/data.js for it. The transcript is published as written; the job list and fund entries are not included, and a test checks that."
+            }
+          ],
+          "kb": [
+            "public-site",
+            "publishing",
+            "conversation-log",
+            "site-settings"
+          ],
+          "links": [
+            {
+              "label": "The public site's folder notes",
+              "href": "buck/README.md"
+            },
+            {
+              "label": "GitHub Pages",
+              "href": "https://pages.github.com"
+            }
+          ]
+        },
+        {
+          "id": "first-job",
+          "title": "Take the first job through the front desk",
+          "rung": 7,
+          "goal": "One bounded job goes from request to payment, and what is left after costs is in the studio fund.",
+          "time": "Depends on the job. Time each part of the first few",
+          "cost": "Whatever the job itself costs you",
+          "needs": [
+            "A real request from a real person",
+            "A way to be paid that you already use"
+          ],
+          "why": "Paid work starts when people ask for something you can reliably make, not before. Standard jobs are Buck's; anything complicated goes to you before any work starts. The desk exists so that Buck, who says yes too quickly, never promises anything by himself.",
+          "do": [
+            {
+              "text": "When a request arrives in whatever inbox you already use, list it. The desk sorts it and promises nothing.",
+              "cmd": "python buck/buck.py desk add \"Sam\" \"Could you film a short clip of Buck meeting our garden gnome?\"",
+              "where": "computer"
+            },
+            {
+              "text": "If it says forward, answer the person yourself. The reasons are printed: a custom price, a contract, something live, several brands, a sensitive product, a rush, or more than one bounded item.",
+              "where": "computer"
+            },
+            {
+              "text": "If it says standard, agree the scope, the price, the delivery date and how the result may be used, in writing, with the customer. Then accept it.",
+              "cmd": "python buck/buck.py desk accept J001 --scope \"one 20 second clip, one round of changes\" --price 250",
+              "where": "computer"
+            },
+            {
+              "text": "Do the work with your partners and time each part. The prices in the rate card are guesses until you have.",
+              "cmd": "buck/ratecard.json",
+              "where": "computer"
+            },
+            {
+              "text": "Check the finished work yourself. Only then may Buck say job done.",
+              "cmd": "python buck/buck.py desk check J001",
+              "where": "computer"
+            },
+            {
+              "text": "Record him saying it.",
+              "cmd": "python buck/buck.py say done --job J001",
+              "where": "computer"
+            },
+            {
+              "text": "When the money has really arrived, confirm it with the costs. What is left goes into the fund.",
+              "cmd": "python buck/buck.py desk paid J001 --amount 250 --costs 12.50",
+              "where": "computer"
+            },
+            {
+              "text": "Now he may say paid. Build, and the fund meter moves.",
+              "cmd": "python buck/buck.py say paid --job J001",
+              "where": "computer"
+            },
+            {
+              "text": "Label the clip as a paid collaboration wherever it is posted.",
+              "where": "phone"
+            },
+            {
+              "text": "When you want the site to say that he takes jobs, set open to true in the rate card and build.",
+              "cmd": "buck/ratecard.json",
+              "where": "computer"
+            }
+          ],
+          "check": "The public site's fund shows the amount set aside, and the transcript has a done line and a paid line tied to the job.",
+          "stuck": [
+            {
+              "if": "The desk forwards something you think is standard",
+              "then": "It errs towards forwarding on purpose. Answer it yourself; adjust the keywords in the rate card only after you have seen several real requests."
+            },
+            {
+              "if": "The toolbox says done or paid is not unlocked",
+              "then": "Those two arrive with the thirteen everyday phrases at rung 2. If the job comes first, teach them one at a time: python buck/buck.py teach done"
+            },
+            {
+              "if": "The toolbox refuses done or paid",
+              "then": "It waits for desk check and desk paid. Those are yours to give, and they are what make the words true."
+            },
+            {
+              "if": "A customer wants a refund",
+              "then": "Add a negative entry: python buck/buck.py fund -250 \"refund for J001\". The fund is what is really set aside."
+            },
+            {
+              "if": "You are selling under the robot project's name",
+              "then": "Do not. He is Buck. The software licence allows commercial use, but the names DuckBuddy and Microduck belong to their authors."
+            }
+          ],
+          "kb": [
+            "front-desk",
+            "rate-card",
+            "studio-fund",
+            "honesty-rules",
+            "doc-licence"
+          ],
+          "links": [
+            {
+              "label": "The rate card",
+              "href": "buck/ratecard.json"
+            },
+            {
+              "label": "The ways of earning, ranked",
+              "href": "claude_duck_concept.md"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
