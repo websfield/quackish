@@ -17,10 +17,9 @@
   const LAUGHS = ["ha", "he", "hei", "hi", "xi", "ga", "gua"];
   const PUNCTUATION = [",", ".", "?", "!"];
   const LONGEST_WORD = 3;
-  // Equal-tempered pitches for number words. C4–B4 are the word file; C5–B5 are the same scale
-  // one octave up (each frequency doubled) for a speaker that rolls off near 300 Hz.
+  // Pinned pitches. The word file's number words are C5–B5.
   const NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-    C5: 523.26, D5: 587.32, E5: 659.26, F5: 698.46, G5: 784.00, A5: 880.00, B5: 987.76 };
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77 };
 
   function noteHz(ann) {
     if (Object.prototype.hasOwnProperty.call(NOTES, ann)) return NOTES[ann];
@@ -157,7 +156,7 @@
       }).join(" ");
     }
 
-    // The line Voice should play: number words carry @C4 so the preview hits the pinned pitch.
+    // The line Voice should play: number words carry @C5 so the preview hits the pinned pitch.
     function voice(line) {
       return pieces(line).map((p) => {
         const w = byTokens.get(p);

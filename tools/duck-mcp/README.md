@@ -27,6 +27,7 @@ private helper newer pydantic dropped).
 pip download --dest wheels --platform manylinux2014_aarch64 --platform manylinux_2_17_aarch64 \
     --platform manylinux_2_28_aarch64 --platform any --python-version 3.13 --implementation cp \
     --only-binary=:all: "mcp==1.10.1" "pydantic>=2.11,<2.12"
+# A checkout reads ../../buck/quackish.json. This copy is only for a server that lives outside the repo.
 scp -r wheels server.py ../../buck/quackish.json orangepi@<robot-ip>:duck-mcp/
 ssh orangepi@<robot-ip> 'cd ~/duck-mcp && python3 -m venv .venv && \
     .venv/bin/pip install --no-index --find-links wheels "mcp==1.10.1" "pydantic>=2.11,<2.12"'

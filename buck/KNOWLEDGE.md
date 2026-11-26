@@ -397,17 +397,17 @@ An 80-word language made only of sounds the robot can already produce. Eleven ro
 Every word and named phrase of Quackish in one file, with a version. The pages, the captions, the toolbox and the robot's say tool all read it, so a quack means the same thing everywhere.
 
 - Each of the 80 words has an id, its tokens, the full English meaning, a short gloss used in captions, a Chinese meaning, the spelling a language model writes, its kind and the level that unlocks it.
-- A word's id is its tokens joined with an underscore: ga4, ko1_wu4.
+- A word's id is its tokens joined with an underscore, except the seven number words. Their ids are the solfège names and their tokens are hidden neutral syllables, taken from the reserved pool in order (spare signature 0m.): do=a5 C5 523.25 Hz, re=o5 D5 587.33 Hz, mi=bo5 E5 659.25 Hz, fa=i5 F5 698.46 Hz, so=bi5 G5 783.99 Hz, la=u5 A5 880.00 Hz, ti=bu5 B5 987.77 Hz.
 - The named phrases have a friendly id, tokens, a fixed English caption and a level. The four starting phrases are hello, yes, no and rest. Everyday phrases include thinking, got_it, show_me, confused, thanks, pretty, please, done and paid. Longer lines, including every line the rehearsal brain can say, are named phrases too.
 - done and paid carry an only_after note: a task checked as complete, a real payment confirmed.
 - A published meaning stays fixed. Add a word or raise the version; do not change one, because old captions would become untrue.
-- The robot needs its own copy beside the say tool's server. After changing the file, copy it to the robot again.
+- The say tool reads this file from the repository (buck/quackish.json, two directories above tools/duck-mcp/server.py). A server installed outside that tree falls back to a copy of the file beside server.py.
 
 **How to use it**
 
 - List what is in it (computer): `python buck/buck.py words --level 6`
 - Check it after editing: every word must parse and sound different (computer): `python buck/buck.py check`
-- Send the new copy to the robot (computer): `scp buck/quackish.json orangepi@<robot-ip>:duck-mcp/`
+- On a server installed outside the repository, put the word file beside it (computer): `scp buck/quackish.json orangepi@<robot-ip>:duck-mcp/`
 
 **Links**
 
@@ -423,7 +423,7 @@ Every word and named phrase of Quackish in one file, with a version. The pages, 
 
 Buck does not start with 80 words. He starts with four phrases and unlocks more as rungs of the skill ladder start working, or one phrase at a time when you teach him.
 
-- Level 0: the four starting phrases, hello, yes, no and rest. Level 2: the thirteen everyday phrases. Level 4: the 40 root words. Level 6: all 80 words and every named phrase. Numbers are do re mi fa so la (1–6) and ti (lots), pinned to C4–B4. AEO, GEO, SEO, template, report and audit are English on screen, not Quackish words.
+- Level 0: the four starting phrases, hello, yes, no and rest. Level 2: the thirteen everyday phrases. Level 4: the 40 root words. Level 6: all 80 words and every named phrase. Numbers are do re mi fa so la (1–6) and ti (lots), pinned to C5–B5. The hidden syllables were taken from the reserved neutral pool in order (spare 0m.): do=a5 523.25 Hz, re=o5 587.33 Hz, mi=bo5 659.25 Hz, fa=i5 698.46 Hz, so=bi5 783.99 Hz, la=u5 880.00 Hz, ti=bu5 987.77 Hz. AEO, GEO, SEO, template, report and audit are English on screen, not Quackish words.
 - His level is the highest of rungs 0, 2, 4 and 6 that is marked as working in buck/skills.json.
 - teach unlocks one named phrase ahead of its level. This is the concept's 'add one, not the whole dictionary'.
 - The four starting phrases were chosen for his character: he says yes too fast and he is very interested in being paid.
@@ -948,14 +948,14 @@ Two tools added to the robot's assistant server. phrasebook lists the word file'
 - It sends the line to the control loop as robot.speak, the same call the life layer uses for duck-speak.
 - It answers with sent, the line, the caption and the mood. sent: true means the control loop accepted the line; it does not mean anyone heard it.
 - A refusal from the robot is passed on with its reason, for example that the robot has no voice to speak in.
-- It needs buck/quackish.json copied beside server.py on the robot. Without it the body tools still work and say explains what is missing.
+- It reads buck/quackish.json from the repository when server.py is still in tools/duck-mcp, and otherwise a copy beside server.py. Without either file the body tools still work and say explains what is missing.
 - The words for 'job done' and 'paid' are refused unless the assistant passes confirmed_by_human, which it should only do when his human has said so in that conversation. The robot has no job list, so this is a prompt to ask, not proof. It does not enforce Buck's vocabulary level; that rule is in the character sheet.
 - The concept called this the most valuable single build. It turns the human relay into a direct route.
 
 **How to use it**
 
 - Run its tests on a computer (computer): `python tools/duck-mcp/test_say.py`
-- Copy the server and the word file to the robot (computer): `scp tools/duck-mcp/server.py buck/quackish.json orangepi@<robot-ip>:duck-mcp/`
+- Copy the server to the robot; the word file rides along only when the server will not be inside the repository (computer): `scp tools/duck-mcp/server.py buck/quackish.json orangepi@<robot-ip>:duck-mcp/`
 - Ask a connected assistant (desk): `Call phrasebook, then say ["hello"] with mood curious, and tell me the caption.`
 
 **Links**
@@ -1003,7 +1003,7 @@ An assistant reaches the robot's tool server by starting it over ssh. An example
 duck-mcp is a small server that offers the robot's body to an AI assistant as tools, using the Model Context Protocol. The assistant asks; robotd keeps every safety rule.
 
 - Tools in the source: status, look(yaw_deg, pitch_deg), nod(times), shake_head(times), tilt_head(direction), play_sound(tag), rest(deep), wake, phrasebook and say(ids, mood).
-- Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. They need buck/quackish.json copied beside the server. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.
+- Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. From a checkout it reads buck/quackish.json; a server installed outside the repository falls back to a copy beside it. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.
 - Deliberately absent: nothing turns the motors on or off, starts a policy or walks. A person does those.
 - Head gestures are allowed only while the robot stands under its own balance, or while it is resting seated. They are refused when it has fallen, when a servo is at 67 C or more, or when the battery is under 10.8 V. Each refusal says why in plain words the assistant can repeat.
 - look is limited to 70 degrees left or right and 35 degrees up or down. nod and shake_head take 1 to 4 repeats. play_sound accepts chirp, greet, inquire, coo, alarm and peck.

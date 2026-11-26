@@ -1560,7 +1560,7 @@
     "summary": "duck-mcp is a small server that offers the robot's body to an AI assistant as tools, using the Model Context Protocol. The assistant asks; robotd keeps every safety rule.",
     "details": [
       "Tools in the source: status, look(yaw_deg, pitch_deg), nod(times), shake_head(times), tilt_head(direction), play_sound(tag), rest(deep), wake, phrasebook and say(ids, mood).",
-      "Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. They need buck/quackish.json copied beside the server. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.",
+      "Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. From a checkout it reads buck/quackish.json; a server installed outside the repository falls back to a copy beside it. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.",
       "Deliberately absent: nothing turns the motors on or off, starts a policy or walks. A person does those.",
       "Head gestures are allowed only while the robot stands under its own balance, or while it is resting seated. They are refused when it has fallen, when a servo is at 67 C or more, or when the battery is under 10.8 V. Each refusal says why in plain words the assistant can repeat.",
       "look is limited to 70 degrees left or right and 35 degrees up or down. nod and shake_head take 1 to 4 repeats. play_sound accepts chirp, greet, inquire, coo, alarm and peck.",

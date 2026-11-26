@@ -1,6 +1,6 @@
 // Written by `python buck/buck.py build`. Do not edit: change the files in buck/ and build again.
 window.BUCK = {
- "built": "2026-11-26T02:28:49Z",
+ "built": "2026-11-26T02:33:35Z",
  "site": {
   "about": "Settings for the public site. This whole file is published. Leave a value empty and the site hides the part that needs it. 'url' is the address of the folder the site is in once it is online; until then it stays empty and the share card has no image.",
   "name": "Buck & Co. Studio",
@@ -14,7 +14,7 @@ window.BUCK = {
  },
  "words": {
   "version": "quackish-v2",
-  "about": "The one word file for Quackish, Buck's language. Every page, caption and assistant reads this file. A published meaning stays fixed; add words or raise the version instead of changing one. quackish-v2 is the pre-publication revision: family words replace the business leftovers, and the seven number words are solfège names (do–ti) whose spoken syllables are reserved neutral sounds pinned to C4–B4. The hum signature 0m. is the spare neutral. AEO, GEO, SEO, template, report and audit are English on screen, not words in this file.",
+  "about": "The one word file for Quackish, Buck's language. Every page, caption and assistant reads this file. A published meaning stays fixed; add words or raise the version instead of changing one. quackish-v2 is the pre-publication revision: family words replace the business leftovers, and the seven number words are solfège names (do–ti) whose spoken syllables are reserved neutral sounds pinned to C5–B5. The hum signature 0m. is the spare neutral. AEO, GEO, SEO, template, report and audit are English on screen, not words in this file.",
   "levels": {
    "0": "The four starting phrases",
    "2": "The thirteen everyday phrases",
@@ -994,8 +994,8 @@ window.BUCK = {
     "cn": "一",
     "zh": "哆",
     "kind": "note",
-    "note": "C4",
-    "hz": 261.63,
+    "note": "C5",
+    "hz": 523.25,
     "group": "number",
     "level": 6
    },
@@ -1007,8 +1007,8 @@ window.BUCK = {
     "cn": "二",
     "zh": "唻",
     "kind": "note",
-    "note": "D4",
-    "hz": 293.66,
+    "note": "D5",
+    "hz": 587.33,
     "group": "number",
     "level": 6
    },
@@ -1020,8 +1020,8 @@ window.BUCK = {
     "cn": "三",
     "zh": "咪",
     "kind": "note",
-    "note": "E4",
-    "hz": 329.63,
+    "note": "E5",
+    "hz": 659.25,
     "group": "number",
     "level": 6
    },
@@ -1033,8 +1033,8 @@ window.BUCK = {
     "cn": "四",
     "zh": "珐",
     "kind": "note",
-    "note": "F4",
-    "hz": 349.23,
+    "note": "F5",
+    "hz": 698.46,
     "group": "number",
     "level": 6
    },
@@ -1046,8 +1046,8 @@ window.BUCK = {
     "cn": "五",
     "zh": "唆",
     "kind": "note",
-    "note": "G4",
-    "hz": 392.0,
+    "note": "G5",
+    "hz": 783.99,
     "group": "number",
     "level": 6
    },
@@ -1059,8 +1059,8 @@ window.BUCK = {
     "cn": "六、一堆",
     "zh": "啦",
     "kind": "note",
-    "note": "A4",
-    "hz": 440.0,
+    "note": "A5",
+    "hz": 880.0,
     "group": "number",
     "level": 6
    },
@@ -1072,8 +1072,8 @@ window.BUCK = {
     "cn": "很多、一盒",
     "zh": "啼",
     "kind": "note",
-    "note": "B4",
-    "hz": 493.88,
+    "note": "B5",
+    "hz": 987.77,
     "group": "number",
     "level": 6
    },

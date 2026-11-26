@@ -212,7 +212,7 @@ fn pause_of(c: char) -> Option<Pause> {
     }
 }
 
-/// Concert pitches for `@C4` … `@B5`. C5–B5 are the C4–B4 scale with every frequency doubled.
+/// Concert pitches for a pinned syllable. Quackish numbers use C5–B5.
 fn note_hz(name: &str) -> Option<f64> {
     match name {
         "C4" => Some(261.63),
@@ -222,13 +222,13 @@ fn note_hz(name: &str) -> Option<f64> {
         "G4" => Some(392.00),
         "A4" => Some(440.00),
         "B4" => Some(493.88),
-        "C5" => Some(523.26),
-        "D5" => Some(587.32),
-        "E5" => Some(659.26),
+        "C5" => Some(523.25),
+        "D5" => Some(587.33),
+        "E5" => Some(659.25),
         "F5" => Some(698.46),
-        "G5" => Some(784.00),
+        "G5" => Some(783.99),
         "A5" => Some(880.00),
-        "B5" => Some(987.76),
+        "B5" => Some(987.77),
         _ => name.parse::<f64>().ok().filter(|hz| *hz > 0.0),
     }
 }
@@ -651,42 +651,54 @@ mod tests {
         let frame = &samples[start..end];
         let min_lag = (sr / 1000.0) as usize;
         let max_lag = (sr / 180.0) as usize;
-        let mut best_lag = min_lag;
-        let mut best = f64::MIN;
-        for lag in min_lag..=max_lag.min(frame.len() / 2) {
-            let mut corr = 0.0;
+        let corr_at = |lag: usize| {
             let n = frame.len() - lag;
+            let mut corr = 0.0;
             for i in 0..n {
                 corr += f64::from(frame[i]) * f64::from(frame[i + lag]);
             }
+            corr
+        };
+        let mut best_lag = min_lag;
+        let mut best = f64::MIN;
+        let last = max_lag.min(frame.len() / 2);
+        for lag in min_lag..=last {
+            let corr = corr_at(lag);
             if corr > best {
                 best = corr;
                 best_lag = lag;
             }
         }
-        sr / best_lag as f64
+        // Integer lag is about 20 Hz coarse near B5; a parabola on the neighbours recovers the peak.
+        let shift = if best_lag > min_lag && best_lag < last {
+            let (y0, y1, y2) = (corr_at(best_lag - 1), best, corr_at(best_lag + 1));
+            let denom = y0 - 2.0 * y1 + y2;
+            if denom.abs() > 1e-9 { 0.5 * (y0 - y2) / denom } else { 0.0 }
+        } else {
+            0.0
+        };
+        sr / (best_lag as f64 + shift)
     }
 
     #[test]
     fn a_pinned_note_stays_on_its_pitch() {
         let scale = [
-            ("a5@C4", 261.63),
-            ("o5@D4", 293.66),
-            ("bo5@E4", 329.63),
-            ("i5@F4", 349.23),
-            ("bi5@G4", 392.00),
-            ("u5@A4", 440.00),
-            ("bu5@B4", 493.88),
-            ("a5@523.26", 523.26),
+            ("a5@C5", 523.25),
+            ("o5@D5", 587.33),
+            ("bo5@E5", 659.25),
+            ("i5@F5", 698.46),
+            ("bi5@G5", 783.99),
+            ("u5@A5", 880.00),
+            ("bu5@B5", 987.77),
         ];
-        let parsed = parse("a5@C4").unwrap();
+        let parsed = parse("a5@C5").unwrap();
         assert_eq!(
             parsed[0],
             Token::Syllable {
                 tone: 0,
                 vowel: Vowel::Ah,
                 hard: false,
-                hz: Some(261.63)
+                hz: Some(523.25)
             }
         );
         assert!(parse("a5@nope").is_err());

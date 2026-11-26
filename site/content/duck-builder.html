@@ -350,13 +350,13 @@ const COMPOUNDS = [
 ].map(([q, en, lit, cat, cn]) => ({ q, en, lit, cat, cn, kind: "compound" }));
 const LAUGH = {"q": "ga1 ga1 ga1", "en": "ha ha ha! (a laugh)", "lit": "three of the same quack", "cat": "life", "cn": "哈哈哈（大笑）", "kind": "laugh"};
 const NOTES = [
-  {"q": "a5", "id": "do", "en": "one", "cn": "一", "zh": "哆", "cat": "number", "kind": "note", "note": "C4", "hz": 261.63},
-  {"q": "o5", "id": "re", "en": "two", "cn": "二", "zh": "唻", "cat": "number", "kind": "note", "note": "D4", "hz": 293.66},
-  {"q": "bo5", "id": "mi", "en": "three", "cn": "三", "zh": "咪", "cat": "number", "kind": "note", "note": "E4", "hz": 329.63},
-  {"q": "i5", "id": "fa", "en": "four", "cn": "四", "zh": "珐", "cat": "number", "kind": "note", "note": "F4", "hz": 349.23},
-  {"q": "bi5", "id": "so", "en": "five", "cn": "五", "zh": "唆", "cat": "number", "kind": "note", "note": "G4", "hz": 392.0},
-  {"q": "u5", "id": "la", "en": "six, a pile", "cn": "六、一堆", "zh": "啦", "cat": "number", "kind": "note", "note": "A4", "hz": 440.0},
-  {"q": "bu5", "id": "ti", "en": "lots, a box", "cn": "很多、一盒", "zh": "啼", "cat": "number", "kind": "note", "note": "B4", "hz": 493.88},
+  {"q": "a5", "id": "do", "en": "one", "cn": "一", "zh": "哆", "cat": "number", "kind": "note", "note": "C5", "hz": 523.25},
+  {"q": "o5", "id": "re", "en": "two", "cn": "二", "zh": "唻", "cat": "number", "kind": "note", "note": "D5", "hz": 587.33},
+  {"q": "bo5", "id": "mi", "en": "three", "cn": "三", "zh": "咪", "cat": "number", "kind": "note", "note": "E5", "hz": 659.25},
+  {"q": "i5", "id": "fa", "en": "four", "cn": "四", "zh": "珐", "cat": "number", "kind": "note", "note": "F5", "hz": 698.46},
+  {"q": "bi5", "id": "so", "en": "five", "cn": "五", "zh": "唆", "cat": "number", "kind": "note", "note": "G5", "hz": 783.99},
+  {"q": "u5", "id": "la", "en": "six, a pile", "cn": "六、一堆", "zh": "啦", "cat": "number", "kind": "note", "note": "A5", "hz": 880.0},
+  {"q": "bu5", "id": "ti", "en": "lots, a box", "cn": "很多、一盒", "zh": "啼", "cat": "number", "kind": "note", "note": "B5", "hz": 987.77},
 ];
 const WORDS = [
   ...ROOTS.flatMap((r) => SHAPES.map((s, i) => (r.skip && r.skip.includes(s.tone) ? null : { q: r.id + s.tone, en: r.en[i], cn: r.cn[i], cat: "root", kind: "root", root: r, shape: s })).filter(Boolean)),
@@ -400,7 +400,7 @@ function vowelOf(body) {
 }
 
 const NOTE_HZ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-  C5: 523.26, D5: 587.32, E5: 659.26, F5: 698.46, G5: 784.00, A5: 880.00, B5: 987.76 };
+  C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77 };
 function noteHz(ann) {
   if (Object.prototype.hasOwnProperty.call(NOTE_HZ, ann)) return NOTE_HZ[ann];
   const n = Number(ann);

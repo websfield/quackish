@@ -2,7 +2,7 @@
 
 ## Phase 1 — vocabulary and pinned notes
 
-The word file is `quackish-v2`: 80 words, family meanings, seven solfège number words. Each number word's id is the solfège name; its tokens are a reserved neutral syllable (`a5 o5 bo5 i5 bi5 u5 bu5`, spare signature `0m.`). `say` and `compose` send `syllable@C4`. The synth and the page voice pin that pitch (level envelope only).
+The word file is `quackish-v2`: 80 words, family meanings, seven solfège number words. Each number word's id is the solfège name; its tokens are a reserved neutral syllable (`a5 o5 bo5 i5 bi5 u5 bu5`, spare signature `0m.`), taken from that pool in order. They are pinned to C5–B5. `say` and `compose` send `syllable@C5`. The synth and the page voice pin that pitch (level envelope only). The say tool reads `buck/quackish.json` from the checkout and falls back to a copy beside `server.py`.
 
 Paid is the phrase `ke4 ko1`. `ko4` means big and is not earned. `ke4` is still job done.
 

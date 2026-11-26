@@ -78,7 +78,7 @@ enum Cmd {
     /// Duck-speak: say a sentence in this duck's voice, one call per syllable.
     ///
     /// The sentence is pinyin with tone numbers (`kai1 xin1 ya5 ！`). Add `@C4` (or a frequency)
-    /// to pin a syllable, as in `a5@C4 o5@D4` for the Quackish scale. See `sounds::speak`.
+    /// to pin a syllable, as in `a5@C5 o5@D5` for the Quackish scale. See `sounds::speak`.
     Speak {
         pinyin: String,
         /// neutral, happy, curious, coy, shy, sleepy, sad, surprised (or the Chinese tags)

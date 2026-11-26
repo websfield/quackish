@@ -14,8 +14,9 @@ stdio transport, so a client starts it over ssh:
 
     ssh orangepi@<robot-ip> ~/duck-mcp/.venv/bin/python ~/duck-mcp/server.py
 
-`say` speaks Quackish, the language in buck/quackish.json. It needs that word file copied beside
-this script; without it the body tools still work and `say` explains what is missing.
+`say` speaks Quackish, the language in buck/quackish.json. From a checkout it reads that file
+two directories up. A server copied out of the tree falls back to quackish.json beside this
+script; without either, the body tools still work and `say` explains what is missing.
 """
 import json
 import math
@@ -312,10 +313,22 @@ def wake() -> str:
 
 
 # ---- Quackish: speaking by word ID -------------------------------------------------------------
-# The word file is buck/quackish.json, copied beside this script. A line is built only from its IDs,
-# so an assistant cannot invent a quack and every line it says has a caption. The same rules, with
-# the same test cases, are in buck/systems/quackish.py.
-WORDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quackish.json")
+# The word file is buck/quackish.json. A checkout is read directly; a server installed on its own
+# falls back to a copy beside this script. A line is built only from word IDs, so an assistant
+# cannot invent a quack and every line it says has a caption. The same rules, with the same test
+# cases, are in buck/systems/quackish.py.
+def _pick_words_file(repo, beside):
+    return repo if os.path.isfile(repo) else beside
+
+
+def _resolve_words_file():
+    here = os.path.dirname(os.path.abspath(__file__))
+    repo = os.path.normpath(os.path.join(here, "..", "..", "buck", "quackish.json"))
+    beside = os.path.join(here, "quackish.json")
+    return _pick_words_file(repo, beside)
+
+
+WORDS_FILE = _resolve_words_file()
 PUNCTUATION = (",", ".", "?", "!")
 MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
 LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")   # three of one in a row: the voice laughs
@@ -337,7 +350,7 @@ def _plain(line):
 
 
 def _annotate(line, words):
-    """Pin a number word: `a5` becomes `a5@C4` so robot.speak hits that note."""
+    """Pin a number word: `a5` becomes `a5@C5` so robot.speak hits that note."""
     by_tokens = {w["tokens"]: w for w in words["words"]}
     out = []
     for p in line.split():
@@ -421,7 +434,7 @@ def phrasebook() -> dict:
     try:
         words = _words()
     except OSError:
-        return {"error": f"no word file at {WORDS_FILE}; copy buck/quackish.json beside server.py"}
+        return {"error": f"no word file at {WORDS_FILE}; expected buck/quackish.json in the repo, or beside server.py"}
     return {"version": words["version"],
             "phrases": {p["id"]: p["text"] for p in words["phrases"]},
             "words": {w["id"]: w["gloss"] for w in words["words"]}}
@@ -438,7 +451,7 @@ def say(ids: list[str], mood: str = "neutral", confirmed_by_human: bool = False)
     again. "Job done" (ke4) and "paid" (the phrase ke4 ko1, done + coin) are refused unless
     `confirmed_by_human` is true: set it only when the duck's human has told you, in this
     conversation, that the job was checked or the payment arrived. ko4 means big and is not earned.
-    A number word is sent as its syllable plus `@C4` (or whichever note it is pinned to)."""
+    A number word is sent as its syllable plus `@C5` (or whichever note it is pinned to)."""
     if mood not in MOODS:
         return {"sent": False, "why": f"unknown mood; use one of: {', '.join(MOODS)}"}
     try:
@@ -449,7 +462,7 @@ def say(ids: list[str], mood: str = "neutral", confirmed_by_human: bool = False)
             raise ValueError(f"he says '{earned[0]}' only after his human has confirmed it; ask them, then pass "
                              "confirmed_by_human=true")
     except OSError:
-        return {"sent": False, "why": f"no word file at {WORDS_FILE}; copy buck/quackish.json beside server.py"}
+        return {"sent": False, "why": f"no word file at {WORDS_FILE}; expected buck/quackish.json in the repo, or beside server.py"}
     except ValueError as e:
         return {"sent": False, "why": str(e)}
     r = _request("robot.speak", {"pinyin": line, "mood": mood})

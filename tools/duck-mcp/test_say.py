@@ -54,11 +54,11 @@ class SayTest(unittest.TestCase):
     def test_a_number_word_carries_its_note(self):
         got = server.say(["do", "re", "mi", "fa", "so", "la", "ti", "ti"])
         self.assertTrue(got["sent"])
-        self.assertEqual(got["line"], "a5@C4 o5@D4 bo5@E4 i5@F4 bi5@G4 u5@A4 bu5@B4 bu5@B4")
+        self.assertEqual(got["line"], "a5@C5 o5@D5 bo5@E5 i5@F5 bi5@G5 u5@A5 bu5@B5 bu5@B5")
         self.assertEqual(got["caption"], "one two three four five six lots lots")
         self.assertEqual(self.asked[-1], ("robot.speak", {"pinyin": got["line"], "mood": "neutral"}))
         one = server.say(["do"])
-        self.assertEqual((one["line"], one["caption"]), ("a5@C4", "one"))
+        self.assertEqual((one["line"], one["caption"]), ("a5@C5", "one"))
 
     def test_nothing_outside_the_word_file_is_spoken(self):
         for ids in (["quack"], ["hello", "ni3 hao3"], ["!"], []):
@@ -90,6 +90,14 @@ class SayTest(unittest.TestCase):
         self.assertEqual((got["sent"], got["why"], got["caption"]), (False, "this robot has no voice to speak in", "Hello, welcome."))
         self.answer = {"error": {"message": "unknown method"}}
         self.assertIn("unknown method", server.say(["hello"])["why"])
+
+    def test_the_repo_word_file_wins_and_a_copy_beside_the_server_is_the_fallback(self):
+        repo = os.path.join(REPO, "buck", "quackish.json")
+        self.assertEqual(os.path.realpath(server._resolve_words_file()), os.path.realpath(repo))
+        missing = os.path.join(HERE, "no-such-dir", "quackish.json")
+        beside = os.path.join(HERE, "quackish.json")
+        self.assertEqual(server._pick_words_file(missing, beside), beside)
+        self.assertEqual(server._pick_words_file(repo, beside), repo)
 
     def test_a_missing_word_file_is_explained(self):
         server.WORDS_FILE = os.path.join(HERE, "no-such-file.json")

@@ -36,7 +36,7 @@ def _vowel(body: str) -> str:
 
 
 def _plain_piece(piece: str) -> str:
-    """Drop a pinned-note annotation (`a5@C4`). The annotation is how the synth is told the
+    """Drop a pinned-note annotation (`a5@C5`). The annotation is how the synth is told the
     pitch; it is not part of the quack's spelling."""
     return piece.split("@", 1)[0]
 
@@ -136,7 +136,7 @@ class Words:
         return self.annotate(" ".join(parts))
 
     def annotate(self, line: str) -> str:
-        """The line the synth speaks. A number word carries `@C4` (its pinned note) so the
+        """The line the synth speaks. A number word carries `@C5` (its pinned note) so the
         voice hits that pitch instead of the duck's own centre."""
         out = []
         for p in line.split():

@@ -32,7 +32,7 @@ for (const c of cases.brain) {
 same(words.allowed("he1 ma1", 0, ["thanks"]), null, "a taught phrase is allowed early");
 same(words.available(0, ["thanks"]).phrases.length, 5, "a taught phrase is listed");
 same(words.compose(["done", ",", "paid", ",", "wu1_lo1", "!"]), "ke4 , ke4 ko1 , wu1 lo1 !", "compose");
-same(words.compose(["do", "re", "ti"]), "a5@C4 o5@D4 bu5@B4", "compose notes");
+same(words.compose(["do", "re", "ti"]), "a5@C5 o5@D5 bu5@B5", "compose notes");
 same(new Set(words.data.words.map((w) => Quack.signature(w.tokens))).size, 80, "80 different sounds");
 same(words.data.words.filter((w) => w.kind === "root").length, 40, "40 root words");
 for (const [id, tokens, note, hz, sig] of cases.notes) {

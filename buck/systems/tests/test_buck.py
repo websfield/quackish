@@ -64,7 +64,7 @@ class Language(BuckCase):
             self.assertEqual(quackish.signature(f"{tokens}@{note}"), sig, wid)
             self.assertEqual(self.words.caption(tokens), word["gloss"], wid)
         self.assertEqual(self.words.compose(["do", "re", "mi", "fa", "so", "la", "ti"]),
-                         "a5@C4 o5@D4 bo5@E4 i5@F4 bi5@G4 u5@A4 bu5@B4")
+                         "a5@C5 o5@D5 bo5@E5 i5@F5 bi5@G5 u5@A5 bu5@B5")
         self.assertEqual(self.words.caption("bu5 bu5"), "lots lots")
         # two he is love; three he is a laugh, and the laugh word itself is still three ga
         self.assertEqual(self.words.caption("he1 he1"), "love")
