@@ -18,6 +18,7 @@ stdio transport, so a client starts it over ssh:
 two directories up. A server copied out of the tree falls back to quackish.json beside this
 script; without either, the body tools still work and `say` explains what is missing.
 """
+import hashlib
 import json
 import math
 import os
@@ -329,21 +330,11 @@ def _resolve_words_file():
 
 
 WORDS_FILE = _resolve_words_file()
-LONGEST_WORD = (3, 2, 1)  # syllables; the laugh is the longest word. _split tries these widths.
-
-
-def copy_drift(repo_path, beside_path):
-    """None if there is no copy beside the server, or that copy equals the repo file.
-    Otherwise the beside file is stale and must not be the one a robot speaks from."""
-    if not os.path.isfile(beside_path) or not os.path.isfile(repo_path):
-        return None
-    with open(repo_path, encoding="utf-8") as f:
-        repo = json.load(f)
-    with open(beside_path, encoding="utf-8") as f:
-        beside = json.load(f)
-    if repo == beside:
-        return None
-    return f"quackish.json beside the server is {beside.get('version')}, the repo file is {repo.get('version')}"
+LONGEST_WORD = 3  # syllables; the laugh is the longest word
+# The file say will load, whether that is the checkout or a copy beside this script.
+# A different version or any other bytes are refused. Update both when buck/quackish.json changes.
+WORDS_VERSION = "quackish-v2"
+WORDS_SHA256 = "56f127e9cf9a445c18f7fb78ddf1c29c5c0880a366b38004bfca6e3f34757ca3"
 PUNCTUATION = (",", ".", "?", "!")
 MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
 LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")   # three of one in a row: the voice laughs
@@ -352,8 +343,21 @@ EARNED = {"ke4": "job done"}
 
 
 def _words():
-    with open(WORDS_FILE, encoding="utf-8") as f:
-        return json.load(f)
+    """The word file say will use. Refuses a file that is not the pinned quackish.json,
+    including a stale copy beside this script when the repo file is absent."""
+    with open(WORDS_FILE, "rb") as f:
+        raw = f.read()
+    digest = hashlib.sha256(raw).hexdigest()
+    try:
+        words = json.loads(raw.decode("utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"word file at {WORDS_FILE} is not the pinned quackish.json ({e})") from e
+    version = words.get("version")
+    if version != WORDS_VERSION or digest != WORDS_SHA256:
+        raise ValueError(
+            f"word file at {WORDS_FILE} is {version} sha256 {digest}, "
+            f"expected {WORDS_VERSION} sha256 {WORDS_SHA256}")
+    return words
 
 
 def _plain_piece(piece):
@@ -383,9 +387,7 @@ def _split(line, words):
     known = {w["tokens"] for w in words["words"]}
     pieces, out, i = _plain(line).split(), [], 0
     while i < len(pieces):
-        for n in LONGEST_WORD:
-            if n > len(pieces) - i:
-                continue
+        for n in range(min(LONGEST_WORD, len(pieces) - i), 0, -1):
             chunk = " ".join(pieces[i:i + n])
             if chunk in known or n == 1:
                 out.append(chunk)
@@ -452,6 +454,8 @@ def phrasebook() -> dict:
         words = _words()
     except OSError:
         return {"error": f"no word file at {WORDS_FILE}; expected buck/quackish.json in the repo, or beside server.py"}
+    except ValueError as e:
+        return {"error": str(e)}
     return {"version": words["version"],
             "phrases": {p["id"]: p["text"] for p in words["phrases"]},
             "words": {w["id"]: w["gloss"] for w in words["words"]}}

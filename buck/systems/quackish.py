@@ -18,6 +18,9 @@ LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")
 PUNCTUATION = (",", ".", "?", "!")
 MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
 LONGEST_WORD = 3  # syllables: the laugh
+# Same pin as tools/duck-mcp/server.py and buck/web/assets/quack.js. The say tool refuses any other file.
+WORDS_VERSION = "quackish-v2"
+WORDS_SHA256 = "56f127e9cf9a445c18f7fb78ddf1c29c5c0880a366b38004bfca6e3f34757ca3"
 
 
 def _vowel(body: str) -> str:

@@ -3,6 +3,7 @@
 
 The `mcp` package is only installed on the robot, so a stand-in is used when it is missing, and
 robotd is replaced by a function that records what it was asked to speak."""
+import hashlib
 import json
 import os
 import sys
@@ -110,31 +111,39 @@ class SayTest(unittest.TestCase):
         for ids, line in cases["compose"]:
             spoken, _caption = server._line(ids, self.words)
             self.assertEqual(spoken, line, ids)
-        self.assertEqual(server.LONGEST_WORD, (3, 2, 1))
-        self.assertEqual(max(server.LONGEST_WORD), cases["longest_word"])
+        self.assertEqual(server.LONGEST_WORD, 3)
+        self.assertEqual(server.LONGEST_WORD, cases["longest_word"])
         for w in self.words["words"]:
             self.assertLessEqual(len(w["tokens"].split()), cases["longest_word"], w["id"])
 
-    def test_a_stale_copy_beside_the_server_is_caught(self):
+    def test_the_pinned_word_file_matches_the_repo(self):
         repo = os.path.join(REPO, "buck", "quackish.json")
-        self.assertIsNone(server.copy_drift(repo, os.path.join(HERE, "quackish.json")))
+        with open(repo, "rb") as f:
+            raw = f.read()
+        self.assertEqual(server.WORDS_VERSION, json.loads(raw)["version"])
+        self.assertEqual(server.WORDS_SHA256, hashlib.sha256(raw).hexdigest())
+
+    def test_a_stale_beside_copy_is_refused_with_no_repo_file(self):
+        repo = os.path.join(REPO, "buck", "quackish.json")
         with open(repo, encoding="utf-8") as f:
-            fresh = json.load(f)
-        stale = dict(fresh, version="quackish-v1")
-        beside = os.path.join(HERE, "stale-quackish.json")
+            stale = json.load(f)
+        stale["version"] = "quackish-v1"
+        beside = os.path.join(HERE, "quackish.json")
         with open(beside, "w", encoding="utf-8") as f:
             json.dump(stale, f)
+        missing_repo = os.path.join(HERE, "no-repo", "quackish.json")
         try:
-            self.assertIn("quackish-v1", server.copy_drift(repo, beside))
+            chosen = server._pick_words_file(missing_repo, beside)
+            self.assertEqual(os.path.realpath(chosen), os.path.realpath(beside))
+            server.WORDS_FILE = chosen
+            said = server.say(["hello"])
+            self.assertFalse(said["sent"])
+            self.assertIn("quackish-v1", said["why"])
+            self.assertEqual(self.asked, [])
+            book = server.phrasebook()
+            self.assertIn("quackish-v1", book["error"])
         finally:
             os.remove(beside)
-        same = os.path.join(HERE, "same-quackish.json")
-        with open(same, "w", encoding="utf-8") as f:
-            json.dump(fresh, f)
-        try:
-            self.assertIsNone(server.copy_drift(repo, same))
-        finally:
-            os.remove(same)
 
     def test_the_phrasebook_lists_every_id(self):
         book = server.phrasebook()

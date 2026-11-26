@@ -17,6 +17,9 @@
   const LAUGHS = ["ha", "he", "hei", "hi", "xi", "ga", "gua"];
   const PUNCTUATION = [",", ".", "?", "!"];
   const LONGEST_WORD = 3;
+  // Same pin as buck/systems/quackish.py and tools/duck-mcp/server.py. The say tool refuses any other file.
+  const WORDS_VERSION = "quackish-v2";
+  const WORDS_SHA256 = "56f127e9cf9a445c18f7fb78ddf1c29c5c0880a366b38004bfca6e3f34757ca3";
   // Pinned pitches. The word file's number words are C5–B5.
   const NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
     C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77 };
@@ -442,7 +445,7 @@
     return { play, stop, moods: Object.keys(MOODS), frequencies };
   })();
 
-  const Quack = { parse, signature, words, matches, triage, think, glyph, stage, Voice, esc, LONGEST_WORD };
+  const Quack = { parse, signature, words, matches, triage, think, glyph, stage, Voice, esc, LONGEST_WORD, WORDS_VERSION, WORDS_SHA256 };
   root.Quack = Quack;
   if (typeof module !== "undefined" && module.exports) module.exports = Quack;
 })(typeof window !== "undefined" ? window : globalThis);

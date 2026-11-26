@@ -4,6 +4,7 @@
 Every test works on a throwaway copy of the data files, so Buck's real transcript, fund and job
 list are never touched."""
 import contextlib
+import hashlib
 import json
 import os
 import shutil
@@ -53,6 +54,9 @@ class Language(BuckCase):
         self.assertEqual(len(self.words.words), 80)
         self.assertEqual(len({quackish.signature(w["tokens"]) for w in self.words.words}), 80)
         self.assertEqual(self.words.version, "quackish-v2")
+        raw = (BUCK / "quackish.json").read_bytes()
+        self.assertEqual(quackish.WORDS_VERSION, json.loads(raw)["version"])
+        self.assertEqual(quackish.WORDS_SHA256, hashlib.sha256(raw).hexdigest())
 
     def test_note_words_are_pinned_and_unique(self):
         notes = [w for w in self.words.words if w.get("note")]

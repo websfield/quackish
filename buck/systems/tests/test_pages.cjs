@@ -1,6 +1,7 @@
 // Run with:  node buck/systems/tests/test_pages.cjs
 // Holds the browser's copy of the rules (web/assets/quack.js) to the same cases as the Python tools,
 // and checks that the manual's own word list still agrees with the one word file.
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const assert = require("assert");
@@ -35,6 +36,9 @@ same(words.compose(["done", ",", "paid", ",", "wu1_lo1", "!"]), "ke4 , ke4 ko1 ,
 same(words.compose(["do", "re", "ti"]), "a5@C5 o5@D5 bu5@B5", "compose notes");
 for (const [ids, line] of cases.compose) same(words.compose(ids), line, `compose ${ids}`);
 same(Quack.LONGEST_WORD, cases.longest_word, "three-syllable cap");
+const wordBytes = fs.readFileSync(path.join(buck, "quackish.json"));
+same(Quack.WORDS_VERSION, words.data.version, "pinned word-file version");
+same(Quack.WORDS_SHA256, crypto.createHash("sha256").update(wordBytes).digest("hex"), "pinned word-file hash");
 for (const w of words.data.words) {
   assert.ok(w.tokens.split(/\s+/).length <= cases.longest_word, `${w.id} is longer than ${cases.longest_word}`);
   checked += 1;
