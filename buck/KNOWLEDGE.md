@@ -248,7 +248,7 @@ The robot becomes Buck by loading one JSON file. The Duck Manual's character cha
 
 - The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.
 - The character text follows the final concept: earnest and a little stubborn, says yes before he understands the job, calls the charging dock the Executive Lounge, and leaves prices and anything complicated to his human. There is no savings target in it.
-- The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 44 roots, or all 80.
+- The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 40 roots, or all 80.
 - Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.
 - The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.
 - The robot's reply format limits each spoken line to a few syllables, which suits Quackish: a reply is one or two words.
@@ -364,7 +364,7 @@ One JSON file holds the duck's name, character, speaking style and two behaviour
 
 `quackish` · concept · built-here
 
-An 80-word language made only of sounds the robot can already produce. Eleven root sounds, each said in four pitch shapes, give 44 root words; 32 two-quack words, 3 small words and a laugh make 80.
+An 80-word language made only of sounds the robot can already produce. Eleven root sounds give 40 root words (four pitches each, with four retired); the rest are two-quack words, seven pinned solfège notes, one small word and a laugh.
 
 - The robot's voice keeps three things from a syllable: the pitch shape, the vowel, and whether it starts hard or soft. Quackish uses those three and nothing else, so no two words sound the same. A check enforces this.
 - Pitch says what he means: flat names the thing, rising wants or asks for it, dipping is trouble with it, falling does it or it is done. 'ga' is me, pick me, oops, and yes I'm on it.
@@ -398,7 +398,7 @@ Every word and named phrase of Quackish in one file, with a version. The pages, 
 
 - Each of the 80 words has an id, its tokens, the full English meaning, a short gloss used in captions, a Chinese meaning, the spelling a language model writes, its kind and the level that unlocks it.
 - A word's id is its tokens joined with an underscore: ga4, ko1_wu4.
-- The 36 named phrases have a friendly id, tokens, a fixed English caption and a level: hello, ready, pay_me, rest, thinking, got_it, show_me, confused, no, thanks, proud, done, paid, and 23 longer or later ones, including every line the rehearsal brain can say.
+- The named phrases have a friendly id, tokens, a fixed English caption and a level. The four starting phrases are hello, yes, no and rest. Everyday phrases include thinking, got_it, show_me, confused, thanks, pretty, please, done and paid. Longer lines, including every line the rehearsal brain can say, are named phrases too.
 - done and paid carry an only_after note: a task checked as complete, a real payment confirmed.
 - A published meaning stays fixed. Add a word or raise the version; do not change one, because old captions would become untrue.
 - The robot needs its own copy beside the say tool's server. After changing the file, copy it to the robot again.
@@ -423,7 +423,7 @@ Every word and named phrase of Quackish in one file, with a version. The pages, 
 
 Buck does not start with 80 words. He starts with four phrases and unlocks more as rungs of the skill ladder start working, or one phrase at a time when you teach him.
 
-- Level 0: the four starting phrases, hello, ready, pay_me and rest. Level 2: the thirteen everyday phrases. Level 4: the 44 root words. Level 6: all 80 words and every named phrase.
+- Level 0: the four starting phrases, hello, yes, no and rest. Level 2: the thirteen everyday phrases. Level 4: the 40 root words. Level 6: all 80 words and every named phrase. Numbers are do re mi fa so la (1–6) and ti (lots), pinned to C4–B4. AEO, GEO, SEO, template, report and audit are English on screen, not Quackish words.
 - His level is the highest of rungs 0, 2, 4 and 6 that is marked as working in buck/skills.json.
 - teach unlocks one named phrase ahead of its level. This is the concept's 'add one, not the whole dictionary'.
 - The four starting phrases were chosen for his character: he says yes too fast and he is very interested in being paid.

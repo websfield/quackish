@@ -129,7 +129,7 @@ lang: en
     <h3 id="quack-table-title">The quack table: 11 roots × 4 pitch shapes = 44 words</h3>
     <p>Learn the eleven roots and the four shapes and you already know forty-four words. Press a word to hear it, or <b>+</b> to add it to your phrase.</p>
     <div class="dm-tools">
-      <label class="dm-search">Search all 80 words<input id="word-search" type="search" placeholder="money, sorry, ga2 …" autocomplete="off"></label>
+      <label class="dm-search">Search all 80 words<input id="word-search" type="search" placeholder="home, love, do …" autocomplete="off"></label>
       <label>Mood<select id="mood-select"></select></label>
       <span id="word-count" class="muted" aria-live="polite"></span>
     </div>
@@ -277,106 +277,103 @@ const SHAPES = [
 const VOWELS = { a: "wide open", o: "round", e: "half open", i: "narrow and bright", u: "pursed and dark", m: "closed, a hum" };
 // zh: how the online brain spells each quack (its text goes through pypinyin); the hum is typed as it is.
 const ROOTS = [
-  { id: "ga", idea: "me", hard: true, vowel: "a", zh: ["嘎", "噶", "尕", "尬"],
-    en: ["I, me, my", "pick me! may I?", "oops — my mistake, sorry", "yes! I'm on it"],
-    cn: ["我、我的", "选我！让我来？", "哎呀，我错了，对不起", "好！我来办"] },
-  { id: "ko", idea: "coin", hard: true, vowel: "o", zh: ["锅", "国", "果", "过"],
-    en: ["coin, money", "pay me, please; how much?", "broke — no money, a loss", "paid! earned"],
-    cn: ["钱、硬币", "请付钱；多少钱？", "没钱了、亏了", "收到钱了、赚到了"] },
-  { id: "ke", idea: "work", hard: true, vowel: "e", zh: ["科", "壳", "可", "克"],
-    en: ["work, a job", "any work? hire me", "too hard — a slog", "job done, finished"],
-    cn: ["工作、活儿", "有活吗？雇我吧", "太难了、干不动", "活干完了"] },
+  { id: "ga", idea: "me", hard: true, vowel: "a", zh: ["嘎", "", "尕", "尬"],
+    en: ["I, me, my", "", "oops — my mistake, sorry", "yes! I'm on it"],
+    cn: ["我、我的", "", "哎呀，我错了，对不起", "好！我来办"], skip: [2] },
+  { id: "ko", idea: "coin", hard: true, vowel: "o", zh: ["锅", "", "果", "过"],
+    en: ["coin, money", "", "small", "big"],
+    cn: ["钱、硬币", "", "小", "大"], skip: [2] },
+  { id: "ke", idea: "work", hard: true, vowel: "e", zh: ["科", "", "可", "克"],
+    en: ["work, a job", "", "again", "job done, finished"],
+    cn: ["工作、活儿", "", "再来", "活干完了"], skip: [2] },
   { id: "ti", idea: "idea", hard: true, vowel: "i", zh: ["踢", "提", "体", "替"],
-    en: ["an idea", "look? show me, what is it?", "confused — I don't get it", "got it! learned"],
-    cn: ["主意、点子", "给我看看？是什么？", "没懂、糊涂了", "懂了！学会了"] },
-  { id: "bu", idea: "build", hard: true, vowel: "u", zh: ["嘟", "读", "堵", "度"],
-    en: ["company, the thing we build", "the dream, the goal", "broken — it failed", "build, make, fix"],
-    cn: ["公司", "梦想、目标", "坏了、失败了", "做、造、修"] },
+    en: ["an idea, a plan", "look, watch, show me", "confused — I don't get it", "got it, learned, a skill"],
+    cn: ["主意、计划", "看、给我看看", "没懂、糊涂了", "懂了、学会了、手艺"] },
+  { id: "bu", idea: "home", hard: true, vowel: "u", zh: ["嘟", "读", "堵", "度"],
+    en: ["home", "the dream, the goal", "broken — it failed", "build, make, fix"],
+    cn: ["家", "梦想、目标", "坏了、失败了", "做、造、修"] },
   { id: "ma", idea: "you", hard: false, vowel: "a", zh: ["妈", "麻", "马", "纳"],
-    en: ["you", "hello? anyone there?", "I miss you — lonely", "friend, partner"],
-    cn: ["你", "喂？有人吗？", "想你、孤单", "朋友、伙伴"] },
-  { id: "lo", idea: "thing", hard: false, vowel: "o", zh: ["啰", "罗", "篓", "洛"],
-    en: ["a thing, goods", "I want that — buy", "lost — missing, none left", "here you go — give, sell, deliver"],
-    cn: ["东西、货", "我要那个、买", "丢了、没货了", "给你、卖出、交货"] },
+    en: ["you", "hello, welcome", "I miss you — lonely", "friend, partner"],
+    cn: ["你", "你好、欢迎", "想你、孤单", "朋友、伙伴"] },
+  { id: "lo", idea: "thing", hard: false, vowel: "o", zh: ["啰", "", "篓", "洛"],
+    en: ["a thing, goods", "", "lost, none left, broke", "give, deliver"],
+    cn: ["东西", "", "丢了、没有了、没钱", "给、送到"], skip: [2] },
   { id: "he", idea: "heart", hard: false, vowel: "e", zh: ["嘿", "河", "很", "贺"],
-    en: ["happy, good", "hopeful, excited", "sad, worried", "proud, sure"],
-    cn: ["开心、好", "期待、兴奋", "难过、担心", "得意、有把握"] },
+    en: ["happy, good, hopeful, proud", "want", "sad, worried", "pretty"],
+    cn: ["开心、好、有希望、得意", "要", "难过、担心", "好看"] },
   { id: "ni", idea: "time", hard: false, vowel: "i", zh: ["妮", "泥", "你", "腻"],
-    en: ["now, today", "soon, later, tomorrow", "late — too slow", "before, already, yesterday"],
-    cn: ["现在、今天", "一会儿、明天", "晚了、太慢", "以前、昨天"] },
+    en: ["now, today", "later, soon, tomorrow, late", "wait", "before, already, yesterday"],
+    cn: ["现在、今天", "一会儿、明天、晚了", "等", "以前、已经、昨天"] },
   { id: "wu", idea: "body", hard: false, vowel: "u", zh: ["呜", "无", "五", "雾"],
-    en: ["energy — battery, food", "hungry — need a charge", "tired, too hot", "rest, sleep"],
-    cn: ["力气、电量、吃的", "饿了、要充电", "累了、太热", "休息、睡觉"] },
-  { id: "hm", idea: "mind", hard: false, vowel: "m", zh: [" hm1 ", " hm2 ", " hm3 ", " hm4 "],
+    en: ["energy, food, hungry", "eat", "tired, too hard", "rest, sleep"],
+    cn: ["力气、吃的、饿了", "吃", "累了、太难", "休息、睡觉"] },
+  { id: "hm", idea: "mind", hard: false, vowel: "m", zh: ["hm1", "hm2", "hm3", "hm4"],
     en: ["hmm… let me think", "really? huh?", "no — I don't want to", "stop. enough."],
     cn: ["嗯，我想想", "真的吗？", "不、不要", "停、够了"] },
 ];
 const PARTICLES = [
-  { q: "de5", zh: "的", en: "of, 's — ga¯ de· bu¯ is “my company”", cn: "…的" },
-  { q: "le5", zh: "了", en: "already — it has happened", cn: "已经…了" },
-  { q: "ba5", zh: "吧", en: "let's… shall we?", cn: "…吧（提议）" },
+  { q: "de5", zh: "\u7684", en: "of, 's \u2014 ga\u00af de\u00b7 bu\u00af is \u201cmy home\u201d", cn: "\u2026\u7684" },
 ];
-const CATS = { people: "People", money: "Money", work: "Work", life: "Life", small: "Small words" };
+const CATS = {"people": "People", "family": "Family", "money": "Money", "work": "Work", "life": "Life", "number": "Numbers", "small": "Small words"};
 const COMPOUNDS = [
-  ["ga1 ma1", "we, us", "me + you", "people", "我们"],
-  ["ga1 ma4", "my human, the boss", "my + partner", "people", "我的主人（老板）"],
-  ["ke1 ma1", "a customer", "work + you", "people", "顾客"],
-  ["ke1 ma4", "workmate, team", "work + friend", "people", "同事、团队"],
-  ["ti4 ma4", "Codex, the coding partner", "got-it + friend", "people", "搭档 Codex，会写代码的伙伴"],
+  ["ga1 ma1", "we, us, together", "I + you", "people", "我们、一起"],
+  ["ga1 ma4", "my human, the boss", "me + partner", "people", "我的主人"],
+  ["ti4 ma4", "the AI coding partner, the team", "got it + partner", "people", "会写代码的伙伴、团队"],
   ["ma1 ma1", "everybody; the internet", "you + you", "people", "大家、网上的人"],
   ["he1 ma1", "thank you", "happy + you", "people", "谢谢你"],
-  ["he2 ma1", "please", "hope + you", "people", "请、拜托"],
-  ["ma2 ma2", "welcome! come in", "hello + hello", "people", "欢迎光临"],
-  ["ma1 wu4", "goodbye, good night", "you + rest", "people", "再见、晚安"],
-  ["ko1 lo1", "price", "coin + thing", "money", "价钱"],
-  ["ko1 wu4", "savings", "coin + sleep", "money", "存款、储蓄罐"],
-  ["ko4 ko4", "profit; a great deal", "paid + paid", "money", "赚大了、利润"],
-  ["bu1 ko1", "start-up fund", "company + coin", "money", "开公司的本钱"],
-  ["lo1 bu1", "shop, stall", "goods + company", "money", "小店"],
-  ["bu2 bu1", "start-up; my dream company", "dream + company", "money", "梦想中的公司"],
-  ["ke4 ko4", "payday", "job done + paid", "money", "发工钱"],
-  ["lo4 ko4", "a sale!", "delivered + paid", "money", "卖出去了"],
-  ["ti1 ko1", "an opportunity", "idea + coin", "money", "商机"],
-  ["ma2 ke1", "a request, an order", "hello + work", "work", "新订单、有人来找活"],
-  ["ti1 bu4", "a plan", "idea + build", "work", "计划"],
-  ["bu4 lo1", "a website; a product", "built + thing", "work", "网站、做出来的东西"],
+  ["he2 ma1", "please", "want + you", "people", "请"],
+  ["ma2 ma2", "come", "hello + hello", "people", "来"],
+  ["ma1 wu4", "goodbye", "you + rest", "people", "再见"],
+  ["bu2 ma4", "wife", "dream + partner", "family", "妻子"],
+  ["ma4 lo1", "duckling", "friend + little thing", "family", "小鸭子"],
+  ["he2 lo1", "baby", "want + little thing", "family", "宝宝"],
+  ["bu2 bu1", "family", "dream + home", "family", "家人"],
+  ["ni1 ni1", "day", "now + now", "family", "一天"],
+  ["ni2 wu4", "night", "later + sleep", "family", "夜晚"],
+  ["he1 ma4", "kiss", "happy + partner", "family", "亲"],
+  ["ma4 ma4", "hug", "partner + partner", "family", "拥抱"],
+  ["he1 he1", "love", "happy + happy", "family", "爱"],
+  ["bu4 ma4", "help", "fix + partner", "family", "帮忙"],
+  ["bu1 ko1", "family fund", "home + coin", "money", "家用的钱"],
+  ["he1 wu1", "play", "happy + energy", "life", "玩"],
+  ["wu1 lo1", "water", "energy + thing", "life", "水"],
+  ["wu4 ni1", "sit", "rest + now", "life", "坐下"],
+  ["ti2 ma4", "find", "look + partner", "life", "找"],
+  ["bu2 lo1", "ball", "dream + thing", "life", "球"],
+  ["wu1 lo4", "swim", "energy + motion", "life", "游泳"],
+  ["ni1 lo1", "here", "now + thing", "life", "这里"],
+  ["wu1 ni2", "fly", "energy + later", "life", "飞"],
+  ["ga4 ni1", "go, start", "yes + now", "work", "走、开始"],
+  ["ni2 ni1", "so, then, next", "later + now", "work", "然后、接下来"],
+  ["bu4 lo1", "a landing page, a site", "build + thing", "work", "落地页、网站"],
   ["ti2 lo1", "a video, a show", "look + thing", "work", "视频、表演"],
-  ["ni1 ni2", "a habit; every day", "today + tomorrow", "work", "习惯、每天都做"],
-  ["ti4 ke1", "a skill", "learned + work", "work", "手艺、技能"],
-  ["ti2 ti4", "to learn", "look + get it", "work", "学习"],
-  ["he1 ke1", "good job!", "happy + work", "work", "干得好"],
-  ["ni1 ni1", "hurry, right now", "now + now", "work", "马上、快"],
-  ["bu3 bu4", "repair", "broken + fix", "work", "修理"],
-  ["ke4 wu4", "break time", "job done + rest", "work", "收工休息"],
-  ["ke3 wu3", "worn out", "slog + tired", "work", "累坏了"],
-  ["wu1 lo1", "food, a snack", "energy + thing", "life", "吃的"],
 ].map(([q, en, lit, cat, cn]) => ({ q, en, lit, cat, cn, kind: "compound" }));
-const LAUGH = { q: "ga1 ga1 ga1", en: "ha ha ha! (a laugh)", lit: "three of the same quack", cat: "life", cn: "哈哈哈（大笑）", kind: "laugh" };
-
+const LAUGH = {"q": "ga1 ga1 ga1", "en": "ha ha ha! (a laugh)", "lit": "three of the same quack", "cat": "life", "cn": "哈哈哈（大笑）", "kind": "laugh"};
+const NOTES = [
+  {"q": "a5", "id": "do", "en": "one", "cn": "一", "zh": "哆", "cat": "number", "kind": "note", "note": "C4", "hz": 261.63},
+  {"q": "o5", "id": "re", "en": "two", "cn": "二", "zh": "唻", "cat": "number", "kind": "note", "note": "D4", "hz": 293.66},
+  {"q": "bo5", "id": "mi", "en": "three", "cn": "三", "zh": "咪", "cat": "number", "kind": "note", "note": "E4", "hz": 329.63},
+  {"q": "i5", "id": "fa", "en": "four", "cn": "四", "zh": "珐", "cat": "number", "kind": "note", "note": "F4", "hz": 349.23},
+  {"q": "bi5", "id": "so", "en": "five", "cn": "五", "zh": "唆", "cat": "number", "kind": "note", "note": "G4", "hz": 392.0},
+  {"q": "u5", "id": "la", "en": "six, a pile", "cn": "六、一堆", "zh": "啦", "cat": "number", "kind": "note", "note": "A4", "hz": 440.0},
+  {"q": "bu5", "id": "ti", "en": "lots, a box", "cn": "很多、一盒", "zh": "啼", "cat": "number", "kind": "note", "note": "B4", "hz": 493.88},
+];
 const WORDS = [
-  ...ROOTS.flatMap((r) => SHAPES.map((s, i) => (
-    { q: r.id + s.tone, en: r.en[i], cn: r.cn[i], cat: "root", kind: "root", root: r, shape: s }))),
+  ...ROOTS.flatMap((r) => SHAPES.map((s, i) => (r.skip && r.skip.includes(s.tone) ? null : { q: r.id + s.tone, en: r.en[i], cn: r.cn[i], cat: "root", kind: "root", root: r, shape: s })).filter(Boolean)),
   ...COMPOUNDS,
   LAUGH,
+  ...NOTES,
   ...PARTICLES.map((p) => ({ ...p, cat: "small", kind: "particle" })),
 ];
 const BY_Q = new Map(WORDS.map((w) => [w.q, w]));
 const ROOT_BY_ID = new Map(ROOTS.map((r) => [r.id, r]));
 const PARTICLE_ZH = new Map(PARTICLES.map((p) => [p.q, p.zh]));
-
-const PRESETS = [
-  ["ga4 !", "Yes! I'm on it!"],
-  ["ma2 ke1 ! ga2 ?", "A request! May I?"],
-  ["ti4 ma4 , bu4 bu4 lo1 !", "Codex, build the website!"],
-  ["ke4 , ko4 , ko1 wu4 !", "Job done, paid, into savings!"],
-  ["ke3 . ga1 ma4 , lo4 .", "Too hard. Boss, over to you."],
-  ["wu3 . ke4 wu4 ba5 ?", "Tired. Break time, shall we?"],
-];
-
+const NOTE_ZH = new Map(NOTES.map((n) => [n.q, n.zh]));
+const PRESETS = [["ga4 !", "Yes! I'm on it!"], ["ga4 ni1 bu4 bu4 lo1", "Go. Build a site."], ["ti4 ma4 , bu4 bu4 lo1 !", "Team, build a site!"], ["bu3 , bu4 , ke3", "Bad. Fix. Again."], ["he1 he1", "Love."], ["a5 o5 bo5 i5 bi5 u5 bu5", "One, two, three, four, five, six, lots."]];
 // What he may say before he has the whole table: levels 0 and 2 of buck/quackish.json, the one word
 // file. This page keeps a copy; buck/systems/tests/test_pages.cjs fails if the two disagree.
-const STARTING = ["ma2", "ga4", "ko2", "wu3"];
-const EVERYDAY = [...STARTING, "hm1", "ti4", "ti2", "ti3", "hm3", "he1 ma1", "he4", "ke4", "ko4"];
+const STARTING = ["ma2", "ga4", "hm3", "wu4"];
+const EVERYDAY = ["ma2", "ga4", "hm3", "wu4", "hm1", "ti4", "ti2", "ti3", "he1 ma1", "he4", "he2 ma1", "ke4", "ke4 ko1"];
 
 // The robot's own reading of a phrase (sounds/src/speak.rs): what survives of a syllable is its
 // tone, its vowel and whether it starts hard.
@@ -402,13 +399,25 @@ function vowelOf(body) {
   return "m";
 }
 
+const NOTE_HZ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+  C5: 523.26, D5: 587.32, E5: 659.26, F5: 698.46, G5: 784.00, A5: 880.00, B5: 987.76 };
+function noteHz(ann) {
+  if (Object.prototype.hasOwnProperty.call(NOTE_HZ, ann)) return NOTE_HZ[ann];
+  const n = Number(ann);
+  if (ann && Number.isFinite(n) && n > 0) return n;
+  throw new Error(`not a note: ${ann}`);
+}
 function syllable(text) {
-  const s = text.toLowerCase();
+  const at = text.indexOf("@");
+  const ann = at >= 0 ? text.slice(at + 1) : "";
+  const s = (at >= 0 ? text.slice(0, at) : text).toLowerCase();
   const last = s[s.length - 1];
   const hasTone = last >= "0" && last <= "5";
   const body = hasTone ? s.slice(0, -1) : s;
   if (!body || !/^[a-zü]+$/.test(body)) throw new Error(`not a syllable: ${text}`);
-  return { type: "syl", tone: hasTone ? Number(last) % 5 : 0, vowel: vowelOf(body), hard: "bpdtgk".includes(body[0]), bare: body };
+  const syl = { type: "syl", tone: hasTone ? Number(last) % 5 : 0, vowel: vowelOf(body), hard: "bpdtgk".includes(body[0]), bare: body };
+  if (ann) syl.hz = noteHz(ann);
+  return syl;
 }
 
 function parse(spec) {
@@ -416,6 +425,7 @@ function parse(spec) {
   for (const word of spec.split(/\s+/).filter(Boolean)) {
     let syl = "";
     for (const c of word) {
+      if (syl.includes("@") && (/[0-9.a-zA-Z]/.test(c))) { syl += c; continue; }
       const pause = PAUSES[c];
       if (!pause) { syl += c; continue; }
       if (syl) { out.push(syllable(syl)); syl = ""; }
@@ -457,6 +467,7 @@ function zhOf(q) {
   return pieces(q).map((p) => {
     const m = /^([a-z]+)([1-5])$/.exec(p);
     if (!m) return marks[p] || p;
+    if (NOTE_ZH.has(p)) return NOTE_ZH.get(p);
     if (PARTICLE_ZH.has(p)) return PARTICLE_ZH.get(p);
     const root = ROOT_BY_ID.get(m[1]);
     if (!root) throw new Error(`no such quack: ${p}`);
@@ -466,7 +477,7 @@ function zhOf(q) {
 
 const gloss = (w) => w.en.split(/[;,—(!?.…]/)[0].trim();
 
-// A phrase word by word, longest word first: "ko1 wu4" is savings, not coin + rest.
+// A phrase word by word, longest word first: "wu1 lo1" is water, not hungry and thing.
 function words(q) {
   const ps = pieces(q);
   const out = [];
@@ -566,7 +577,8 @@ const Voice = (() => {
       if (tok.tone === 0) len *= 0.65;
       if (final) len *= 1.35 + drawl;
       segs.push({ start: t, len, laugh: null, tone: tok.tone, vowel: tok.vowel, hard: tok.hard, final,
-        lift: final && pause === "question" ? 4 : 0, phraseStart, loud: pause === "exclaim" ? 1 : 0.9 });
+        lift: tok.hz ? 0 : (final && pause === "question" ? 4 : 0), phraseStart, loud: pause === "exclaim" ? 1 : 0.9,
+        hz: tok.hz || null });
       t += len;
     });
     return { segs, total: t + 0.15 };
@@ -606,11 +618,15 @@ const Voice = (() => {
       const hz = new Float32Array(POINTS), amp = new Float32Array(POINTS);
       for (let k = 0; k < POINTS; k += 1) {
         const u = k / (POINTS - 1);
-        const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
-        const st = seg.laugh != null
-          ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
-          : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
-        hz[k] = centre * 2 ** (st / 12);
+        if (seg.hz) {
+          hz[k] = seg.hz;
+        } else {
+          const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
+          const st = seg.laugh != null
+            ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
+            : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
+          hz[k] = centre * 2 ** (st / 12);
+        }
         amp[k] = k === POINTS - 1 ? 0 : level * seg.loud * LEVEL[seg.vowel] * envelope(seg, u);
       }
       const osc = ctx.createOscillator();
@@ -659,7 +675,13 @@ const Stage = (() => {
 
 const moodSelect = $("#mood-select");
 Voice.moods.forEach((m) => moodSelect.append(h("option", { value: m, text: m, selected: m === "happy" })));
-const say = (q, mood) => Voice.play(q, mood || moodSelect.value);
+function voiced(q) {
+  return q.split(/\s+/).filter(Boolean).map((p) => {
+    const w = BY_Q.get(p);
+    return w && w.note ? `${p}@${w.note}` : p;
+  }).join(" ");
+}
+const say = (q, mood) => Voice.play(voiced(q), mood || moodSelect.value);
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-say]");
   if (btn) say(btn.dataset.say, btn.dataset.mood);
@@ -742,17 +764,18 @@ if (saved.persona) {
     if (field.type === "checkbox") field.checked = Boolean(v); else field.value = v;
   }
 }
-const VOCAB = { 0: "his four starting phrases", 2: "thirteen everyday phrases", 4: "the 44 root words", 6: "all 80 words of Quackish" };
+const VOCAB = { 0: "his four starting phrases", 2: "thirteen everyday phrases", 4: "the 40 root words", 6: "all 80 words of Quackish" };
 // The word list the language model is given: only what he has unlocked on the skill ladder.
 function lexiconLines(level) {
   const pair = (w) => `${zhOf(w.q)}＝${w.cn}`;
   const kind = (k) => WORDS.filter((w) => w.kind === k);
   const head = "- 你有自己的语言「鸭语」。say 只用下面词表里的字来拼，不用词表以外的字；meaning 写出这句鸭语的意思。\n";
-  const earned = "- 「克」（活干完了）只在主人确认活做完以后说；「过」（收到钱了）只在主人确认收到钱以后说。\n";
+  const earned = "- 「克」（活干完了）只在主人确认活做完以后说；「克锅」（做完加一枚硬币，表示收到钱了）只在主人确认收到钱以后说。「过」是大，不是收到钱。\n";
+  const lineOf = (q) => { const w = BY_Q.get(q); return w ? pair(w) : zhOf(q); };
   if (level < 4) {
-    const known = (level < 2 ? STARTING : EVERYDAY).map((q) => BY_Q.get(q));
+    const known = level < 2 ? STARTING : EVERYDAY;
     return [head,
-      `- 你现在只会这 ${known.length} 句，一次说一句，别的还没学会（字＝意思）：${known.map(pair).join("；")}。\n`,
+      `- 你现在只会这 ${known.length} 句，一次说一句，别的还没学会（字＝意思）：${known.map(lineOf).join("；")}。\n`,
       ...(level < 2 ? [] : ["- hm1、hm3 是哼声，直接写字母和数字，前后留空格。\n", earned])];
   }
   const roots = kind("root");
@@ -761,7 +784,8 @@ function lexiconLines(level) {
     `- 哼声直接写字母和数字，前后留空格：${roots.filter((w) => w.root.id === "hm").map(pair).join("；")}。\n`,
     ...(level < 6 ? ["- 一次说一两个字；问句末尾加「？」。固定搭配还没学会。\n"] : [
       `- 固定搭配：${kind("compound").map(pair).join("；")}。\n`,
-      `- 小词：${kind("particle").map(pair).join("；")}。同一个字说两遍是「很」；嘎嘎嘎是大笑；问句末尾加「？」。\n`]),
+      `- 数字是固定音高：${kind("note").map((w) => `${w.id}（${w.note}）＝${w.cn}`).join("；")}。\n`,
+      `- 小词：${kind("particle").map(pair).join("；")}。嘎嘎嘎是大笑；嘿嘿是爱，不是大笑；问句末尾加「？」。\n`]),
     earned];
 }
 function persona() {
@@ -823,7 +847,7 @@ function addToTray(q) { tray.push(q); paintTray(); }
 function demo(el, items) {
   items.forEach(([q, label, mood]) => el.append(h("button", { type: "button", "data-say": q, "data-mood": mood || "neutral" }, h("b", { class: "q", text: show(q) }), h("span", { text: label }))));
 }
-demo($("#start-demo"), [["ma2", "Hello?", "curious"], ["ga4", "Yes! I'm on it.", "happy"], ["ko2", "Pay me, please?", "curious"], ["wu3", "I need a break.", "sleepy"]]);
+demo($("#start-demo"), [["ma2", "Hello, welcome.", "curious"], ["ga4", "Yes! I'm on it.", "happy"], ["hm3", "No.", "shy"], ["wu4", "Rest, sleep.", "sleepy"]]);
 demo($("#shape-demo"), SHAPES.map((s, i) => [`ga${s.tone}`, `${s.name}: ${ROOTS[0].en[i].split(/[,—]/)[0]}`]));
 demo($("#vowel-demo"), ["ga", "ko", "ke", "ti", "bu", "hm"].map((id) => [`${id}1`, `${ROOT_BY_ID.get(id).vowel === "m" ? "hum" : ROOT_BY_ID.get(id).vowel} · ${ROOT_BY_ID.get(id).idea}`]));
 demo($("#kick-demo"), [["ga1", "hard: me"], ["ma1", "soft: you"], ["ke4", "hard: job done"], ["he4", "soft: proud"]]);
@@ -844,6 +868,7 @@ ROOTS.forEach((r) => {
       h("small", { text: `${r.hard ? "kick" : "soft"} · ${VOWELS[r.vowel]}` })));
   SHAPES.forEach((s) => {
     const w = BY_Q.get(r.id + s.tone);
+    if (!w) { row.append(h("div", { class: `dm-cell t${s.tone}`, role: "cell" })); return; }
     row.append(h("div", { class: `dm-cell t${s.tone}`, role: "cell", "data-q": w.q }, ...wordButtons(w)));
   });
   tableEl.append(row);

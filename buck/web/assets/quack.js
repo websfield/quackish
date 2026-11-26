@@ -17,6 +17,17 @@
   const LAUGHS = ["ha", "he", "hei", "hi", "xi", "ga", "gua"];
   const PUNCTUATION = [",", ".", "?", "!"];
   const LONGEST_WORD = 3;
+  // Equal-tempered pitches for number words. C4–B4 are the word file; C5–B5 are the same scale
+  // one octave up (each frequency doubled) for a speaker that rolls off near 300 Hz.
+  const NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.26, D5: 587.32, E5: 659.26, F5: 698.46, G5: 784.00, A5: 880.00, B5: 987.76 };
+
+  function noteHz(ann) {
+    if (Object.prototype.hasOwnProperty.call(NOTES, ann)) return NOTES[ann];
+    const n = Number(ann);
+    if (ann && Number.isFinite(n) && n > 0) return n;
+    throw new Error(`not a note: ${ann}`);
+  }
 
   function vowelOf(body) {
     const initial = INITIALS.find((i) => body.startsWith(i)) || "";
@@ -34,12 +45,16 @@
   }
 
   function syllable(text) {
-    const s = text.toLowerCase();
+    const at = text.indexOf("@");
+    const ann = at >= 0 ? text.slice(at + 1) : "";
+    const s = (at >= 0 ? text.slice(0, at) : text).toLowerCase();
     const last = s[s.length - 1];
     const hasTone = last >= "0" && last <= "5";
     const body = hasTone ? s.slice(0, -1) : s;
     if (!body || !/^[a-zü]+$/.test(body)) throw new Error(`not a syllable: ${text}`);
-    return { type: "syl", tone: hasTone ? Number(last) % 5 : 0, vowel: vowelOf(body), hard: "bpdtgk".includes(body[0]), bare: body };
+    const syl = { type: "syl", tone: hasTone ? Number(last) % 5 : 0, vowel: vowelOf(body), hard: "bpdtgk".includes(body[0]), bare: body };
+    if (ann) syl.hz = noteHz(ann);
+    return syl;
   }
 
   function parse(line) {
@@ -47,6 +62,7 @@
     for (const word of line.split(/\s+/).filter(Boolean)) {
       let syl = "";
       for (const c of word) {
+        if (syl.includes("@") && (/[0-9.a-zA-Z]/.test(c))) { syl += c; continue; }
         const pause = PAUSES[c];
         if (!pause) { syl += c; continue; }
         if (syl) { out.push(syllable(syl)); syl = ""; }
@@ -71,7 +87,8 @@
     return parse(line).map((t) => (t.type === "syl" ? `${t.tone}${t.vowel}${t.hard ? "!" : "."}` : t.type === "laugh" ? `L${t.run}` : t.kind)).join(" ");
   }
 
-  const pieces = (line) => line.split(/\s+/).filter(Boolean);
+  const plainPiece = (p) => p.split("@")[0];
+  const pieces = (line) => line.split(/\s+/).filter(Boolean).map(plainPiece);
   const tidy = (text) => text.replace(/ ([,.?!])/g, "$1");
 
   // ---- the word file ------------------------------------------------------------------------
@@ -134,7 +151,18 @@
         if (!hit) throw new Error(`'${id}' is not in the word file`);
         return hit.tokens;
       });
-      return parts.join(" ");
+      return parts.map((p) => {
+        const w = byTokens.get(p);
+        return w && w.note ? `${p}@${w.note}` : p;
+      }).join(" ");
+    }
+
+    // The line Voice should play: number words carry @C4 so the preview hits the pinned pitch.
+    function voice(line) {
+      return pieces(line).map((p) => {
+        const w = byTokens.get(p);
+        return w && w.note ? `${p}@${w.note}` : p;
+      }).join(" ");
     }
 
     // null if Buck may say this at his vocabulary level, else the reason he may not.
@@ -155,7 +183,7 @@
       words: data.words.filter((w) => w.level <= level),
     });
 
-    return { data, version: data.version, byId, byTokens, phraseById, phraseByTokens, split, unknown, gloss, caption, show, compose, allowed, available };
+    return { data, version: data.version, byId, byTokens, phraseById, phraseByTokens, split, unknown, gloss, caption, show, compose, voice, allowed, available };
   }
 
   // ---- keyword rules: the front desk and the rehearsal brain ----------------------------------
@@ -303,7 +331,8 @@
         if (tok.tone === 0) len *= 0.65;
         if (final) len *= 1.35 + drawl;
         segs.push({ start: t, len, laugh: null, tone: tok.tone, vowel: tok.vowel, hard: tok.hard, final,
-          lift: final && pause === "question" ? 4 : 0, phraseStart, loud: pause === "exclaim" ? 1 : 0.9 });
+          lift: tok.hz ? 0 : (final && pause === "question" ? 4 : 0), phraseStart, loud: pause === "exclaim" ? 1 : 0.9,
+          hz: tok.hz || null });
         t += len;
       });
       return { segs, total: t + 0.15 };
@@ -349,11 +378,15 @@
           const hz = new Float32Array(POINTS), amp = new Float32Array(POINTS);
           for (let k = 0; k < POINTS; k += 1) {
             const u = k / (POINTS - 1);
-            const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
-            const st = seg.laugh != null
-              ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
-              : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
-            hz[k] = centre * 2 ** (st / 12);
+            if (seg.hz) {
+              hz[k] = seg.hz; // pinned note: level envelope only, no glide and no mood shift
+            } else {
+              const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
+              const st = seg.laugh != null
+                ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
+                : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
+              hz[k] = centre * 2 ** (st / 12);
+            }
             amp[k] = k === POINTS - 1 ? 0 : level * seg.loud * LEVEL[seg.vowel] * envelope(seg, u);
           }
           const osc = ctx.createOscillator();
@@ -387,7 +420,24 @@
       frame = requestAnimationFrame(tick);
       return total;
     }
-    return { play, stop, moods: Object.keys(MOODS) };
+
+    // The pitch at the middle of each syllable, so a test can see a pinned note stay put.
+    function frequencies(line, moodName) {
+      const mood = MOODS[moodName] || MOODS.neutral;
+      const [pitchSt, , spread] = mood;
+      const { segs } = layout(parse(line), mood);
+      const centre = CENTRE_HZ * 2 ** (pitchSt / 12);
+      return segs.map((seg) => {
+        if (seg.hz) return seg.hz;
+        const u = 0.5;
+        const blip = (seg.hard ? 2.5 : 1.2) * Math.exp(-(u * seg.len) / 0.025);
+        const st = seg.laugh != null
+          ? 5 - 7 * seg.laugh + 2 * Math.sin(Math.PI * u) + blip
+          : -DECLINE * (seg.start - seg.phraseStart) + spread * toneSt(seg.tone, u, seg.final) + seg.lift * u * u + blip + (seg.loud >= 1 ? 1.5 : 0);
+        return centre * 2 ** (st / 12);
+      });
+    }
+    return { play, stop, moods: Object.keys(MOODS), frequencies };
   })();
 
   const Quack = { parse, signature, words, matches, triage, think, glyph, stage, Voice, esc };

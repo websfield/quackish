@@ -319,7 +319,8 @@ WORDS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quackish.
 PUNCTUATION = (",", ".", "?", "!")
 MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
 LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")   # three of one in a row: the voice laughs
-EARNED = {"ke4": "job done", "ko4": "paid"}             # said only once his human has confirmed it
+# ke4 is job done. Paid is the phrase ke4 ko1 (done + coin), not ko4 — ko4 means big.
+EARNED = {"ke4": "job done"}
 
 
 def _words():
@@ -327,10 +328,32 @@ def _words():
         return json.load(f)
 
 
+def _plain_piece(piece):
+    return piece.split("@", 1)[0]
+
+
+def _plain(line):
+    return " ".join(_plain_piece(p) for p in line.split())
+
+
+def _annotate(line, words):
+    """Pin a number word: `a5` becomes `a5@C4` so robot.speak hits that note."""
+    by_tokens = {w["tokens"]: w for w in words["words"]}
+    out = []
+    for p in line.split():
+        base = _plain_piece(p)
+        word = by_tokens.get(base)
+        if word and word.get("note") and "@" not in p:
+            out.append(f"{base}@{word['note']}")
+        else:
+            out.append(p)
+    return " ".join(out)
+
+
 def _split(line, words):
-    """The line word by word, longest word first: "ko1 wu4" is savings, not coin and rest."""
+    """The line word by word, longest word first: "wu1 lo1" is water, not hungry and thing."""
     known = {w["tokens"] for w in words["words"]}
-    pieces, out, i = line.split(), [], 0
+    pieces, out, i = _plain(line).split(), [], 0
     while i < len(pieces):
         for n in (3, 2, 1):
             chunk = " ".join(pieces[i:i + n])
@@ -354,7 +377,7 @@ def _line(ids, words):
         raise ValueError("a line needs at least one word")
     line = " ".join(i if i in PUNCTUATION else tokens_of[i] for i in ids)
     laugh = next(w["tokens"] for w in words["words"] if w["kind"] == "laugh")
-    pieces, i = line.split(), 0
+    pieces, i = _plain(line).split(), 0
     while i < len(pieces):
         j = i
         while j < len(pieces) and pieces[j][:-1] in LAUGHS and pieces[j][:-1] == pieces[i][:-1]:
@@ -362,14 +385,32 @@ def _line(ids, words):
         if j - i >= 3 and " ".join(pieces[i:j]) != laugh:
             raise ValueError(f"'{' '.join(pieces[i:j])}' would come out as a laugh: three of the same quack in a row is one")
         i = max(j, i + 1)
-    phrase = next((p for p in words["phrases"] if p["tokens"] == line), None)
+    plain = _plain(line)
+    phrase = next((p for p in words["phrases"] if p["tokens"] == plain), None)
     if phrase:
-        return line, phrase["text"]
-    gloss = {w["tokens"]: w["gloss"] for w in words["words"]}
-    caption = " ".join(gloss.get(chunk, chunk) for chunk in _split(line, words))
-    for mark in PUNCTUATION:
-        caption = caption.replace(" " + mark, mark)
-    return line, caption
+        caption = phrase["text"]
+    else:
+        gloss = {w["tokens"]: w["gloss"] for w in words["words"]}
+        caption = " ".join(gloss.get(chunk, chunk) for chunk in _split(plain, words))
+        for mark in PUNCTUATION:
+            caption = caption.replace(" " + mark, mark)
+    return _annotate(plain, words), caption
+
+
+def _earned(line, words):
+    """'job done' if the line says ke4, or 'paid' where ke4 is followed by ko1. ko4 is big."""
+    chunks = [c for c in _split(line, words) if c not in PUNCTUATION]
+    found, i = [], 0
+    while i < len(chunks):
+        if chunks[i] == "ke4" and i + 1 < len(chunks) and chunks[i + 1] == "ko1":
+            found.append("paid")
+            i += 2
+        elif chunks[i] in EARNED:
+            found.append(EARNED[chunks[i]])
+            i += 1
+        else:
+            i += 1
+    return found
 
 
 @mcp.tool()
@@ -390,19 +431,20 @@ def phrasebook() -> dict:
 def say(ids: list[str], mood: str = "neutral", confirmed_by_human: bool = False) -> dict:
     """Say one line of Quackish in the duck's own voice. `ids` are phrase or word IDs from
     `phrasebook`, in order, with , . ? ! allowed between them: ["hello"], ["thanks"],
-    ["ko1_wu4", "!"]. Nothing else can be said, so every line has a caption.
+    ["wu1_lo1", "!"]. Nothing else can be said, so every line has a caption.
     mood: neutral, happy, curious, coy, shy, sleepy, sad or surprised.
     Returns `caption`, the plain-English meaning to show as the subtitle, and `sent`: the robot
     accepted the line. Sent is not heard: after an unclear result, ask a person before saying it
-    again. The words for "job done" (ke4) and "paid" (ko4) are refused unless
+    again. "Job done" (ke4) and "paid" (the phrase ke4 ko1, done + coin) are refused unless
     `confirmed_by_human` is true: set it only when the duck's human has told you, in this
-    conversation, that the job was checked or the payment arrived."""
+    conversation, that the job was checked or the payment arrived. ko4 means big and is not earned.
+    A number word is sent as its syllable plus `@C4` (or whichever note it is pinned to)."""
     if mood not in MOODS:
         return {"sent": False, "why": f"unknown mood; use one of: {', '.join(MOODS)}"}
     try:
         words = _words()
         line, caption = _line(ids, words)
-        earned = [EARNED[w] for w in _split(line, words) if w in EARNED]
+        earned = _earned(line, words)
         if earned and not confirmed_by_human:
             raise ValueError(f"he says '{earned[0]}' only after his human has confirmed it; ask them, then pass "
                              "confirmed_by_human=true")

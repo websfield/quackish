@@ -33,7 +33,7 @@
     const note = $("#frame-note");
     note.hidden = !card;
     note.textContent = card || "";
-    Q.Voice.play(line, mood || "happy", { open: duck.open });
+    Q.Voice.play(words.voice(line), mood || "happy", { open: duck.open });
     duck.gesture(gesture);
   }
 
@@ -84,7 +84,7 @@
       h("button", { class: "chip", type: "button", onclick: () => choose(i) }, h("span", { html: Q.glyph(i.say, words) }), h("span", { class: "means" }, i.text))));
   }
   function choose(item) {
-    const earned = { ke4: "checked", ko4: "paid" }[item.say];
+    const earned = item.say === "ke4 ko1" ? "paid" : item.say === "ke4" ? "checked" : null;
     const reached = { checked: ["checked", "delivered", "paid"], paid: ["paid"] }[earned] || [];
     if (earned && !(state.job && reached.includes(state.job.stage))) {
       $("#why").textContent = earned === "checked"

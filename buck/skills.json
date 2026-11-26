@@ -43,7 +43,7 @@
       "gain": "Answers a typed question",
       "uses": "The text box on his phone page and a language model with his character",
       "needs_robot": true,
-      "words": "The 44 root words",
+      "words": "The 40 root words",
       "test": "Ten typed questions get ten replies made only of words in the word file",
       "state": "idea"
     },

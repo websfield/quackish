@@ -4,7 +4,7 @@ Written by `python buck/buck.py build` from `skills.json` and `ledger.jsonl`. Ed
 
 **Skills unlocked:** 0 of 8  
 **Studio fund:** 0.00 set aside  
-**Vocabulary level:** 0 (quackish-v1)
+**Vocabulary level:** 0 (quackish-v2)
 
 | Rung | What Buck gains | State | How we know it works |
 |---|---|---|---|

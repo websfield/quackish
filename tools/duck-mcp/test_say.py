@@ -44,12 +44,21 @@ class SayTest(unittest.TestCase):
 
     def test_a_phrase_is_spoken_and_captioned(self):
         got = server.say(["rest"], mood="sleepy")
-        self.assertEqual(got, {"sent": True, "line": "wu3", "caption": "I need a break.", "mood": "sleepy"})
-        self.assertEqual(self.asked, [("robot.speak", {"pinyin": "wu3", "mood": "sleepy"})])
+        self.assertEqual(got, {"sent": True, "line": "wu4", "caption": "Rest, sleep.", "mood": "sleepy"})
+        self.assertEqual(self.asked, [("robot.speak", {"pinyin": "wu4", "mood": "sleepy"})])
 
     def test_ids_can_be_combined(self):
-        got = server.say(["ko1_wu4", "!"])
-        self.assertEqual((got["line"], got["caption"]), ("ko1 wu4 !", "savings!"))
+        got = server.say(["wu1_lo1", "!"])
+        self.assertEqual((got["line"], got["caption"]), ("wu1 lo1 !", "water!"))
+
+    def test_a_number_word_carries_its_note(self):
+        got = server.say(["do", "re", "mi", "fa", "so", "la", "ti", "ti"])
+        self.assertTrue(got["sent"])
+        self.assertEqual(got["line"], "a5@C4 o5@D4 bo5@E4 i5@F4 bi5@G4 u5@A4 bu5@B4 bu5@B4")
+        self.assertEqual(got["caption"], "one two three four five six lots lots")
+        self.assertEqual(self.asked[-1], ("robot.speak", {"pinyin": got["line"], "mood": "neutral"}))
+        one = server.say(["do"])
+        self.assertEqual((one["line"], one["caption"]), ("a5@C4", "one"))
 
     def test_nothing_outside_the_word_file_is_spoken(self):
         for ids in (["quack"], ["hello", "ni3 hao3"], ["!"], []):
@@ -59,11 +68,13 @@ class SayTest(unittest.TestCase):
         self.assertEqual(self.asked, [])
 
     def test_done_and_paid_wait_for_the_human(self):
-        for ids in (["done"], ["paid"], ["ke4"], ["hello", ",", "ko4", "!"]):
+        for ids in (["done"], ["paid"], ["ke4"], ["hello", ",", "paid", "!"]):
             self.assertFalse(server.say(ids)["sent"], ids)
         self.assertEqual(self.asked, [])
         self.assertTrue(server.say(["done"], confirmed_by_human=True)["sent"])
-        self.assertTrue(server.say(["ke4_wu4"])["sent"])            # break time is another word
+        self.assertTrue(server.say(["paid"], confirmed_by_human=True)["sent"])
+        self.assertEqual(server.say(["ko4"])["caption"], "big")     # big is not earned
+        self.assertTrue(server.say(["ma4_lo1"])["sent"])            # duckling is another word
 
     def test_a_run_that_would_be_laughed_is_refused(self):
         for ids in (["ga4", "ga4", "ga4"], ["he1", "he2", "he3"], ["ga1", "ga1_ga1_ga1"]):
@@ -76,7 +87,7 @@ class SayTest(unittest.TestCase):
     def test_a_refusal_from_the_robot_is_passed_on(self):
         self.answer = {"result": {"accepted": False, "reason": "this robot has no voice to speak in"}}
         got = server.say(["hello"])
-        self.assertEqual((got["sent"], got["why"], got["caption"]), (False, "this robot has no voice to speak in", "Hello?"))
+        self.assertEqual((got["sent"], got["why"], got["caption"]), (False, "this robot has no voice to speak in", "Hello, welcome."))
         self.answer = {"error": {"message": "unknown method"}}
         self.assertIn("unknown method", server.say(["hello"])["why"])
 
@@ -87,7 +98,9 @@ class SayTest(unittest.TestCase):
 
     def test_the_phrasebook_lists_every_id(self):
         book = server.phrasebook()
-        self.assertEqual(book["phrases"]["pay_me"], "Pay me, please?")
+        self.assertEqual(book["phrases"]["yes"], "Yes! I'm on it.")
+        self.assertNotIn("pay_me", book["phrases"])
+        self.assertEqual(book["words"]["ko4"], "big")
         self.assertEqual(len(book["words"]), 80)
 
     def test_captions_agree_with_the_studio_tools(self):
@@ -95,8 +108,12 @@ class SayTest(unittest.TestCase):
         with open(CASES, encoding="utf-8") as f:
             cases = json.load(f)["caption"]
         ids_of = {w["tokens"]: w["id"] for w in self.words["words"]}
+
+        def plain(line):
+            return " ".join(p.split("@", 1)[0] for p in line.split())
+
         for line, text in cases:
-            pieces, ids, i = line.split(), [], 0
+            pieces, ids, i = plain(line).split(), [], 0
             while i < len(pieces):          # rebuild the ID list the way a caller would give it
                 for n in (3, 2, 1):
                     chunk = " ".join(pieces[i:i + n])
@@ -104,7 +121,11 @@ class SayTest(unittest.TestCase):
                         ids.append(ids_of.get(chunk, chunk))
                         i += n
                         break
-            self.assertEqual(server._line(ids, self.words), (line, text))
+                else:
+                    self.fail(f"could not read {line!r} at {pieces[i]!r}")
+            spoken, caption = server._line(ids, self.words)
+            self.assertEqual(caption, text, line)
+            self.assertEqual(plain(spoken), plain(line), line)
 
 
 if __name__ == "__main__":

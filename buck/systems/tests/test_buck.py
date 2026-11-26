@@ -52,6 +52,24 @@ class Language(BuckCase):
         self.assertEqual(self.words.problems(), [])
         self.assertEqual(len(self.words.words), 80)
         self.assertEqual(len({quackish.signature(w["tokens"]) for w in self.words.words}), 80)
+        self.assertEqual(self.words.version, "quackish-v2")
+
+    def test_note_words_are_pinned_and_unique(self):
+        notes = [w for w in self.words.words if w.get("note")]
+        self.assertEqual([w["id"] for w in notes], [row[0] for row in CASES["notes"]])
+        for wid, tokens, note, hz, sig in CASES["notes"]:
+            word = self.words.by_id[wid]
+            self.assertEqual((word["tokens"], word["note"], word["hz"]), (tokens, note, hz), wid)
+            self.assertEqual(quackish.signature(tokens), sig, wid)
+            self.assertEqual(quackish.signature(f"{tokens}@{note}"), sig, wid)
+            self.assertEqual(self.words.caption(tokens), word["gloss"], wid)
+        self.assertEqual(self.words.compose(["do", "re", "mi", "fa", "so", "la", "ti"]),
+                         "a5@C4 o5@D4 bo5@E4 i5@F4 bi5@G4 u5@A4 bu5@B4")
+        self.assertEqual(self.words.caption("bu5 bu5"), "lots lots")
+        # two he is love; three he is a laugh, and the laugh word itself is still three ga
+        self.assertEqual(self.words.caption("he1 he1"), "love")
+        with self.assertRaises(ValueError):
+            self.words.caption("he1 he1 he1")
 
     def test_captions(self):
         for line, text in CASES["caption"]:
@@ -71,13 +89,13 @@ class Language(BuckCase):
     def test_vocabulary_levels(self):
         for line, level, ok in CASES["allowed"]:
             self.assertEqual(self.words.allowed(line, level) is None, ok, f"{line} at level {level}")
-        self.assertEqual([p["id"] for p in self.words.available(0)["phrases"]], ["hello", "ready", "pay_me", "rest"])
+        self.assertEqual([p["id"] for p in self.words.available(0)["phrases"]], ["hello", "yes", "no", "rest"])
         self.assertEqual(len(self.words.available(2)["phrases"]), 13)
-        self.assertEqual(len(self.words.available(4)["words"]), 44)
+        self.assertEqual(len(self.words.available(4)["words"]), 40)
         self.assertEqual(len(self.words.available(6)["words"]), 80)
 
     def test_compose_takes_ids_only(self):
-        self.assertEqual(self.words.compose(["done", ",", "paid", ",", "ko1_wu4", "!"]), "ke4 , ko4 , ko1 wu4 !")
+        self.assertEqual(self.words.compose(["done", ",", "paid", ",", "wu1_lo1", "!"]), "ke4 , ke4 ko1 , wu1 lo1 !")
         with self.assertRaises(ValueError):
             self.words.compose(["quack"])
         with self.assertRaises(ValueError):
@@ -88,7 +106,7 @@ class Language(BuckCase):
 
     def test_a_reply_is_captioned_from_what_the_model_wrote(self):
         self.assertEqual(self.words.from_model("可。嘎纳，洛。"), "ke3 . ga1 ma4 , lo4 .")
-        self.assertEqual(self.words.caption(self.words.from_model("嘎！嘎读嘟！")), "Me! My dream company!")
+        self.assertEqual(self.words.caption(self.words.from_model("嘎！嘎读嘟！")), "Me! Family!")
         self.assertEqual(self.words.from_model("hm1 ， 踢？"), "hm1 , ti2 ?".replace("ti2", self.words.from_model("踢")))
         for w in self.words.words:                      # every word survives the round trip
             self.assertEqual(self.words.from_model(self.words.hanzi(w["tokens"])), w["tokens"], w["id"])
@@ -116,9 +134,10 @@ class FrontDesk(BuckCase):
         frontdesk.accept(job, "one 20 second clip of the mug", 250)
         frontdesk.check(job)
         self.assertIsNone(frontdesk.may_say(["ke4"], job))
-        self.assertIsNotNone(frontdesk.may_say(["ko4"], job))       # checked is not paid
+        self.assertIsNotNone(frontdesk.may_say(["ke4", "ko1"], job))  # checked is not paid
+        self.assertIsNone(frontdesk.may_say(["ko4"], job))            # big is not earned
         frontdesk.paid(job, 250, costs=12.5)
-        self.assertIsNone(frontdesk.may_say(["ko4"], job))
+        self.assertIsNone(frontdesk.may_say(["ke4", "ko1"], job))
         self.assertEqual(meters.balance(), 237.5)
         self.assertEqual(frontdesk.jobs()[job]["state"], "paid")
 
@@ -134,8 +153,10 @@ class FrontDesk(BuckCase):
         self.assertEqual((meters.balance(), frontdesk.jobs()[job]["state"]), (0, "paid"))
 
     def test_done_and_paid_need_a_job(self):
-        self.assertIn("--job", frontdesk.may_say(["ko4"]))
-        self.assertIsNone(frontdesk.may_say(["ke4_wu4", "ko4_ko4"]))  # break time and profit are other words
+        self.assertIn("--job", frontdesk.may_say(["ke4"]))
+        self.assertIn("--job", frontdesk.may_say(["ke4", "ko1"]))
+        self.assertIsNone(frontdesk.may_say(["ko4"]))                 # big
+        self.assertIsNone(frontdesk.may_say(["ma4_lo1"]))             # duckling is another word
 
 
 class Meters(BuckCase):
@@ -193,8 +214,8 @@ class Conversation(BuckCase):
         ask, reply, card = transcript.read()
         self.assertEqual((ask["turn"], reply["turn"], card["turn"]), ("001", "001", "001"))
         self.assertEqual((reply["to"], reply["phrase_id"], reply["tokens"], reply["text"]),
-                         ("claude", "rest", "wu3", "I need a break."))
-        self.assertEqual((reply["chosen_by"], reply["played"], reply["words"]), ("human", "text_only", "quackish-v1"))
+                         ("claude", "rest", "wu4", "Rest, sleep."))
+        self.assertEqual((reply["chosen_by"], reply["played"], reply["words"]), ("human", "text_only", "quackish-v2"))
         buck.main(["hear", "codex", "What", "did", "you", "learn?"])
         self.assertEqual(transcript.read()[-1]["turn"], "002")
         self.assertEqual(transcript.problems(self.words), [])

@@ -174,6 +174,9 @@ pub struct Stream {
     /// How fast the pitch reaches a new target — [`PITCH_TAU_S`] unless a voice says otherwise
     /// ([`Stream::speaking`]: a tone has to happen inside one syllable).
     pitch_tau_s: f64,
+    /// A pinned note (a Quackish number): the carrier stays on the asked frequency. No vibrato,
+    /// jitter or wobble, which would make C4 not C4.
+    pin_pitch: bool,
 }
 
 impl Stream {
@@ -216,6 +219,7 @@ impl Stream {
             wobble_hz,
             wobble_depth: 0.0,
             pitch_tau_s: PITCH_TAU_S,
+            pin_pitch: false,
         };
         s.refresh_weights();
         s
@@ -330,7 +334,19 @@ impl Stream {
     /// - `open`: 0..1, how open the mouth is. Brightens the timbre; pass the *same* value
     ///   the mouth servo is being sent, so what is seen and what is heard are one gesture.
     pub fn set(&mut self, hz: f64, level: f64, open: f64) {
+        self.pin_pitch = false;
         self.freq_target = hz.clamp(30.0, f64::from(SR) / 3.0);
+        self.level_target = level.clamp(0.0, 1.0);
+        self.open_target = open.clamp(0.0, 1.0);
+    }
+
+    /// Hold one absolute pitch. Used for Quackish number words: the level envelope still moves,
+    /// and the pitch does not glide, follow the mood, or wobble.
+    pub fn set_pinned(&mut self, hz: f64, level: f64, open: f64) {
+        let hz = hz.clamp(30.0, f64::from(SR) / 3.0);
+        self.freq = hz;
+        self.freq_target = hz;
+        self.pin_pitch = true;
         self.level_target = level.clamp(0.0, 1.0);
         self.open_target = open.clamp(0.0, 1.0);
     }
@@ -387,15 +403,21 @@ impl Stream {
             self.formant_shift += (self.formant_shift_target - self.formant_shift) * a_open;
 
             // Pitch modulation: this duck's vibrato, its jitter, and the ride's wobble.
-            let vib = semitones(
-                self.vibrato_depth
-                    * (std::f64::consts::TAU * self.p.vibrato_rate_hz * self.t).sin(),
-            );
-            self.jitter += (self.rng.standard_normal() - self.jitter) * a_jitter;
-            let jit = semitones(self.jitter_depth * f64::from(self.jitter));
-            let wob = semitones(
-                self.wobble_depth * (std::f64::consts::TAU * self.wobble_hz * self.t).sin(),
-            );
+            // A pinned note skips all three so the frequency asked for is the frequency sung.
+            let (vib, jit, wob) = if self.pin_pitch {
+                (1.0, 1.0, 1.0)
+            } else {
+                let vib = semitones(
+                    self.vibrato_depth
+                        * (std::f64::consts::TAU * self.p.vibrato_rate_hz * self.t).sin(),
+                );
+                self.jitter += (self.rng.standard_normal() - self.jitter) * a_jitter;
+                let jit = semitones(self.jitter_depth * f64::from(self.jitter));
+                let wob = semitones(
+                    self.wobble_depth * (std::f64::consts::TAU * self.wobble_hz * self.t).sin(),
+                );
+                (vib, jit, wob)
+            };
 
             // Integrate frequency to phase. Wrapped, not accumulated: an unbounded phase
             // loses `sin`'s precision over a ride that can last minutes.
