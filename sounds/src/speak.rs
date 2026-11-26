@@ -235,7 +235,10 @@ fn note_hz(name: &str) -> Option<f64> {
 
 fn syllable_token(s: &str) -> Result<Token> {
     let (spelling, hz) = match s.split_once('@') {
-        Some((body, note)) => (body, Some(note_hz(note).ok_or_else(|| anyhow::anyhow!("not a note: {note}"))?)),
+        Some((body, note)) => (
+            body,
+            Some(note_hz(note).ok_or_else(|| anyhow::anyhow!("not a note: {note}"))?),
+        ),
         None => (s, None),
     };
     let s = spelling.to_lowercase();
@@ -355,7 +358,12 @@ pub fn render(
     let mut i = 0;
     while i < tokens.len() {
         match tokens[i] {
-            Token::Syllable { tone, vowel, hard, hz } => {
+            Token::Syllable {
+                tone,
+                vowel,
+                hard,
+                hz,
+            } => {
                 let next_pause = tokens.get(i + 1).map(|x| match x {
                     Token::Pause(p) => Some(*p),
                     Token::Syllable { .. } | Token::Laugh { .. } => None,
@@ -673,7 +681,11 @@ mod tests {
         let shift = if best_lag > min_lag && best_lag < last {
             let (y0, y1, y2) = (corr_at(best_lag - 1), best, corr_at(best_lag + 1));
             let denom = y0 - 2.0 * y1 + y2;
-            if denom.abs() > 1e-9 { 0.5 * (y0 - y2) / denom } else { 0.0 }
+            if denom.abs() > 1e-9 {
+                0.5 * (y0 - y2) / denom
+            } else {
+                0.0
+            }
         } else {
             0.0
         };
@@ -708,7 +720,8 @@ mod tests {
             let p = Personality::from_seed(seed);
             for (spec, want) in scale {
                 for mood in ["neutral", "happy", "sad"] {
-                    let (wav, _) = render(&p, &parse(spec).unwrap(), &Mood::named(mood).unwrap(), 0);
+                    let (wav, _) =
+                        render(&p, &parse(spec).unwrap(), &Mood::named(mood).unwrap(), 0);
                     let got = estimate_hz(&wav);
                     assert!(
                         (got - want).abs() < 8.0,
@@ -718,8 +731,20 @@ mod tests {
             }
         }
         let p = Personality::from_seed(1);
-        let happy = estimate_hz(&render(&p, &parse("ga1").unwrap(), &Mood::named("happy").unwrap(), 0).0);
-        let sad = estimate_hz(&render(&p, &parse("ga1").unwrap(), &Mood::named("sad").unwrap(), 0).0);
-        assert!(happy > sad + 10.0, "an ordinary quack still follows the mood ({happy} vs {sad})");
+        let happy = estimate_hz(
+            &render(
+                &p,
+                &parse("ga1").unwrap(),
+                &Mood::named("happy").unwrap(),
+                0,
+            )
+            .0,
+        );
+        let sad =
+            estimate_hz(&render(&p, &parse("ga1").unwrap(), &Mood::named("sad").unwrap(), 0).0);
+        assert!(
+            happy > sad + 10.0,
+            "an ordinary quack still follows the mood ({happy} vs {sad})"
+        );
     }
 }
