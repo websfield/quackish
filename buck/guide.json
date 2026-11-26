@@ -176,7 +176,7 @@
               "where": "computer"
             },
             {
-              "text": "Write each phrase on a card: the quack with its pitch mark on top, the English meaning underneath. The four are hello (ma↗, Hello?), ready (ga↘, Yes! I'm on it.), pay_me (ko↗, Pay me, please?) and rest (wu∨, I need a break.).",
+              "text": "Write each phrase on a card: the quack with its pitch mark on top, the English meaning underneath. The four are hello (ma↗, Hello, welcome.), yes (ga↘, Yes! I'm on it.), no (hm∨, No.) and rest (wu↘, Rest, sleep.).",
               "where": "desk"
             },
             {
@@ -451,7 +451,7 @@
             },
             {
               "if": "You want a word that is not a named phrase",
-              "then": "Single words unlock with the ladder: the 44 root words at rung 4, all 80 at rung 6. To rehearse one early, add --rehearse to the say command."
+              "then": "Single words unlock with the ladder: the 40 root words at rung 4, all 80 at rung 6. To rehearse one early, add --rehearse to the say command."
             }
           ],
           "kb": [
@@ -1248,7 +1248,7 @@
               "where": "computer"
             },
             {
-              "text": "Copy the packages, the server and the word file to the robot. The word file must sit beside the server.",
+              "text": "Copy the packages and the server to the robot. This install lives outside the repository, so also copy buck/quackish.json beside the server; a checkout reads that file itself and does not need the copy.",
               "cmd": "scp -r wheels tools/duck-mcp/server.py buck/quackish.json orangepi@duck-XXXX.local:duck-mcp/",
               "where": "computer"
             },
@@ -1294,7 +1294,7 @@
             },
             {
               "if": "say reports that there is no word file",
-              "then": "Copy buck/quackish.json into ~/duck-mcp on the robot, beside server.py."
+              "then": "From a checkout the server reads buck/quackish.json itself. If this server was copied out of the repository, put that file beside server.py."
             },
             {
               "if": "say reports sent: false with a reason from the robot",
@@ -1302,7 +1302,7 @@
             },
             {
               "if": "After changing the word file, the robot says old words",
-              "then": "Copy the new quackish.json to the robot again. It is a copy, not a link."
+              "then": "A checkout already reads buck/quackish.json. A server installed on its own still uses the file beside it, so replace that copy."
             }
           ],
           "kb": [
@@ -1432,7 +1432,7 @@
               "where": "computer"
             },
             {
-              "text": "When ten of ten resolve, mark the rung. This unlocks the 44 root words.",
+              "text": "When ten of ten resolve, mark the rung. This unlocks the 40 root words.",
               "cmd": "python buck/buck.py skill 4 works",
               "where": "computer"
             }

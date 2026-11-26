@@ -35,7 +35,7 @@
   const heroQuack = $("#hero-quack");
   const heroNote = $("#hero-note");
   function speak(line, mood, gesture) {
-    Q.Voice.play(line, mood || "happy", { open: duck.open });
+    Q.Voice.play(words.voice(line), mood || "happy", { open: duck.open });
     duck.gesture(gesture);
   }
   function heroSay(line, text, mood, gesture, note) {
@@ -85,7 +85,7 @@
     return chip(w.tokens, `${s.name}: ${w.gloss}`);
   }));
   $("#roots").append(...B.words.roots.map((r) => chip(`${r.id}1`, r.idea)));
-  $("#sums").append(...["ko1_wu4", "ke4_ko4", "bu2_bu1"].map((id) => {
+  $("#sums").append(...["bu2_bu1", "he1_he1", "ma4_lo1"].map((id) => {
     const w = word(id);
     return chip(w.tokens, `${w.built_from} = ${w.gloss}`, "happy", true);
   }));

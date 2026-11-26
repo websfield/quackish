@@ -57,6 +57,9 @@ Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at comm
 - `README.md`: the acknowledgement line, and a link to the Duck Manual in the header
 - `site/build.py`, `site/template.html`, `site/style.css`, `site/content/index.html`: the project site builds two more pages (the Duck Manual and an earlier character workshop)
 - `tools/duck-mcp/server.py`, `tools/duck-mcp/README.md`: a `say` tool that speaks Quackish word IDs, and a `phrasebook` tool
+- `sounds/src/speak.rs`: pinned pitch for Quackish number words (C5–B5, level envelope only)
+- `sounds/src/stream.rs`: `set_pinned` so a pinned note skips vibrato, jitter and pitch glide
+- `sounds/src/main.rs`: the `speak` help text shows the `@C5` annotation
 
 ## Added
 

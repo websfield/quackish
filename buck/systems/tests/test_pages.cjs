@@ -1,6 +1,7 @@
 // Run with:  node buck/systems/tests/test_pages.cjs
 // Holds the browser's copy of the rules (web/assets/quack.js) to the same cases as the Python tools,
 // and checks that the manual's own word list still agrees with the one word file.
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const assert = require("assert");
@@ -31,9 +32,29 @@ for (const c of cases.brain) {
 }
 same(words.allowed("he1 ma1", 0, ["thanks"]), null, "a taught phrase is allowed early");
 same(words.available(0, ["thanks"]).phrases.length, 5, "a taught phrase is listed");
-same(words.compose(["done", ",", "paid", ",", "ko1_wu4", "!"]), "ke4 , ko4 , ko1 wu4 !", "compose");
+same(words.compose(["done", ",", "paid", ",", "wu1_lo1", "!"]), "ke4 , ke4 ko1 , wu1 lo1 !", "compose");
+same(words.compose(["do", "re", "ti"]), "a5@C5 o5@D5 bu5@B5", "compose notes");
+for (const [ids, line] of cases.compose) same(words.compose(ids), line, `compose ${ids}`);
+same(Quack.LONGEST_WORD, cases.longest_word, "three-syllable cap");
+const wordBytes = fs.readFileSync(path.join(buck, "quackish.json"));
+same(Quack.WORDS_VERSION, words.data.version, "pinned word-file version");
+same(Quack.WORDS_SHA256, crypto.createHash("sha256").update(wordBytes).digest("hex"), "pinned word-file hash");
+for (const w of words.data.words) {
+  assert.ok(w.tokens.split(/\s+/).length <= cases.longest_word, `${w.id} is longer than ${cases.longest_word}`);
+  checked += 1;
+}
 same(new Set(words.data.words.map((w) => Quack.signature(w.tokens))).size, 80, "80 different sounds");
-assert.ok(Quack.glyph("ke4 , ko1 wu4 !", words).includes("q-word"), "a two-quack word is drawn as one");
+same(words.data.words.filter((w) => w.kind === "root").length, 40, "40 root words");
+for (const [id, tokens, note, hz, sig] of cases.notes) {
+  const w = words.byId.get(id);
+  same([w.tokens, w.note, w.hz], [tokens, note, hz], `note ${id}`);
+  same(Quack.signature(`${tokens}@${note}`), sig, `annotated ${id}`);
+  same(Quack.Voice.frequencies(`${tokens}@${note}`, "happy")[0], hz, `happy pin ${id}`);
+  same(Quack.Voice.frequencies(`${tokens}@${note}`, "sad")[0], hz, `sad pin ${id}`);
+}
+assert.ok(Quack.Voice.frequencies("ga1", "happy")[0] > Quack.Voice.frequencies("ga1", "sad")[0], "mood still moves an ordinary quack");
+checked += 1;
+assert.ok(Quack.glyph("ke4 , wu1 lo1 !", words).includes("q-word"), "a two-quack word is drawn as one");
 
 // The manual keeps its own copy of the word list. It must say what the word file says.
 const manual = path.resolve(buck, "..", "site", "content", "duck-builder.html");

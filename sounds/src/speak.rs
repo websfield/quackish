@@ -40,6 +40,8 @@ pub enum Token {
         tone: u8,
         vowel: Vowel,
         hard: bool,
+        /// A Quackish number word: sing this many hertz, not a tone relative to the duck.
+        hz: Option<f64>,
     },
     /// A laugh, from a run of `run` laughing syllables: more bursts than that, shorter.
     Laugh {
@@ -131,7 +133,29 @@ pub fn parse(spec: &str) -> Result<Vec<Token>> {
     let mut bare: Vec<Option<String>> = Vec::new();
     for word in spec.split_whitespace() {
         let mut syllable = String::new();
-        for c in word.chars() {
+        let mut in_note = false;
+        let chars: Vec<char> = word.chars().collect();
+        let mut i = 0;
+        while i < chars.len() {
+            let c = chars[i];
+            if c == '@' {
+                in_note = true;
+                syllable.push(c);
+                i += 1;
+                continue;
+            }
+            // `a5@523.25` keeps its decimal point. `a5@C5.` is a note and then a stop.
+            if in_note && c.is_ascii_alphanumeric() {
+                syllable.push(c);
+                i += 1;
+                continue;
+            }
+            if in_note && c == '.' && chars.get(i + 1).is_some_and(|n| n.is_ascii_digit()) {
+                syllable.push(c);
+                i += 1;
+                continue;
+            }
+            in_note = false;
             if let Some(p) = pause_of(c) {
                 if !syllable.is_empty() {
                     out.push(syllable_token(&syllable)?);
@@ -153,6 +177,7 @@ pub fn parse(spec: &str) -> Result<Vec<Token>> {
             } else {
                 syllable.push(c);
             }
+            i += 1;
         }
         if !syllable.is_empty() {
             out.push(syllable_token(&syllable)?);
@@ -199,8 +224,36 @@ fn pause_of(c: char) -> Option<Pause> {
     }
 }
 
+/// Concert pitches for a pinned syllable. Quackish numbers use C5–B5.
+fn note_hz(name: &str) -> Option<f64> {
+    match name {
+        "C4" => Some(261.63),
+        "D4" => Some(293.66),
+        "E4" => Some(329.63),
+        "F4" => Some(349.23),
+        "G4" => Some(392.00),
+        "A4" => Some(440.00),
+        "B4" => Some(493.88),
+        "C5" => Some(523.25),
+        "D5" => Some(587.33),
+        "E5" => Some(659.25),
+        "F5" => Some(698.46),
+        "G5" => Some(783.99),
+        "A5" => Some(880.00),
+        "B5" => Some(987.77),
+        _ => name.parse::<f64>().ok().filter(|hz| *hz > 0.0),
+    }
+}
+
 fn syllable_token(s: &str) -> Result<Token> {
-    let s = s.to_lowercase();
+    let (spelling, hz) = match s.split_once('@') {
+        Some((body, note)) => (
+            body,
+            Some(note_hz(note).ok_or_else(|| anyhow::anyhow!("not a note: {note}"))?),
+        ),
+        None => (s, None),
+    };
+    let s = spelling.to_lowercase();
     let (body, tone) = match s.chars().last() {
         Some(d @ '0'..='5') => (&s[..s.len() - 1], (d as u8 - b'0') % 5),
         _ => (s.as_str(), 0),
@@ -213,6 +266,7 @@ fn syllable_token(s: &str) -> Result<Token> {
         tone,
         vowel: vowel_of(body),
         hard,
+        hz,
     })
 }
 
@@ -302,6 +356,8 @@ pub fn render(
         tone: u8,
         vowel: Vowel,
         hard: bool,
+        /// Pinned pitch, hertz. None means a tone relative to this duck.
+        hz: Option<f64>,
         final_in_phrase: bool,
         lift_end_st: f64,
         phrase_start: f64,
@@ -314,7 +370,12 @@ pub fn render(
     let mut i = 0;
     while i < tokens.len() {
         match tokens[i] {
-            Token::Syllable { tone, vowel, hard } => {
+            Token::Syllable {
+                tone,
+                vowel,
+                hard,
+                hz,
+            } => {
                 let next_pause = tokens.get(i + 1).map(|x| match x {
                     Token::Pause(p) => Some(*p),
                     Token::Syllable { .. } | Token::Laugh { .. } => None,
@@ -345,6 +406,7 @@ pub fn render(
                     tone,
                     vowel,
                     hard,
+                    hz,
                     final_in_phrase,
                     lift_end_st,
                     phrase_start,
@@ -372,6 +434,7 @@ pub fn render(
                         tone: if last { 4 } else { 1 },
                         vowel: Vowel::Ah,
                         hard: true,
+                        hz: None,
                         final_in_phrase: last,
                         lift_end_st: 0.0,
                         phrase_start,
@@ -412,7 +475,7 @@ pub fn render(
         while k < segs.len() && now >= segs[k].start + segs[k].len {
             k += 1;
         }
-        let (hz, level, open, formant) = match segs.get(k) {
+        let (hz, level, open, formant, pinned) = match segs.get(k) {
             Some(s) if now >= s.start => {
                 let u = ((now - s.start) / s.len).clamp(0.0, 1.0);
                 let into = now - s.start;
@@ -431,7 +494,8 @@ pub fn render(
                             + if s.loud >= 1.0 { 1.5 } else { 0.0 }
                     }
                 };
-                let hz = centre * 2f64.powf(st / 12.0);
+                // A number word is the note itself: no tone glide, no declination, no mood shift.
+                let hz = s.hz.unwrap_or_else(|| centre * 2f64.powf(st / 12.0));
                 // the call's envelope, a quack's: a quick attack onto an accent that sags through
                 // the syllable (the greet's exponential decay, gentler), and a dip at the end so
                 // syllables separate
@@ -453,12 +517,17 @@ pub fn render(
                     mood.level * s.loud * s.vowel.level_scale() * env,
                     open,
                     0.5 * s.vowel.formant_shift(),
+                    s.hz.is_some(),
                 )
             }
-            _ => (last_hz, 0.0, 0.05, 0.0),
+            _ => (last_hz, 0.0, 0.05, 0.0, false),
         };
         stream.set_formant_shift(formant);
-        stream.set(hz, level, open);
+        if pinned {
+            stream.set_pinned(hz, level, open);
+        } else {
+            stream.set(hz, level, open);
+        }
         let end = (start + BLOCK).min(total);
         stream.block(&mut out[start..end]);
         let f = (now / 0.02) as usize;
@@ -481,7 +550,8 @@ mod tests {
             Token::Syllable {
                 tone: 1,
                 vowel: Vowel::Ah,
-                hard: true
+                hard: true,
+                hz: None
             }
         );
         assert_eq!(
@@ -489,7 +559,8 @@ mod tests {
             Token::Syllable {
                 tone: 1,
                 vowel: Vowel::Ee,
-                hard: false
+                hard: false,
+                hz: None
             }
         );
         assert_eq!(
@@ -497,7 +568,8 @@ mod tests {
             Token::Syllable {
                 tone: 0,
                 vowel: Vowel::Ah,
-                hard: false
+                hard: false,
+                hz: None
             }
         );
         assert_eq!(t[3], Token::Pause(Pause::Exclaim));
@@ -509,7 +581,8 @@ mod tests {
             Token::Syllable {
                 tone: 4,
                 vowel: Vowel::Ee,
-                hard: false
+                hard: false,
+                hz: None
             }
         );
         assert_eq!(
@@ -517,7 +590,8 @@ mod tests {
             Token::Syllable {
                 tone: 1,
                 vowel: Vowel::Eh,
-                hard: true
+                hard: true,
+                hz: None
             }
         );
         assert_eq!(
@@ -525,7 +599,8 @@ mod tests {
             Token::Syllable {
                 tone: 4,
                 vowel: Vowel::Oo,
-                hard: true
+                hard: true,
+                hz: None
             }
         );
         assert!(parse("ni3 h@o").is_err());
@@ -585,5 +660,117 @@ mod tests {
         let slow = render(&p, &t, &Mood::named("难过").unwrap(), 0).0.len();
         let fast = render(&p, &t, &Mood::named("开心").unwrap(), 0).0.len();
         assert!(slow > fast);
+    }
+
+    /// The fundamental period of a harmonic quack, in hertz. Lag resolution at 48 kHz is about
+    /// a hertz around C4, so the caller picks a tolerance.
+    fn estimate_hz(samples: &[f32]) -> f64 {
+        let sr = f64::from(SR);
+        let start = (0.10 * sr) as usize;
+        let end = (start + (0.10 * sr) as usize).min(samples.len());
+        let frame = &samples[start..end];
+        let min_lag = (sr / 1000.0) as usize;
+        let max_lag = (sr / 180.0) as usize;
+        let corr_at = |lag: usize| {
+            let n = frame.len() - lag;
+            let mut corr = 0.0;
+            for i in 0..n {
+                corr += f64::from(frame[i]) * f64::from(frame[i + lag]);
+            }
+            corr
+        };
+        let mut best_lag = min_lag;
+        let mut best = f64::MIN;
+        let last = max_lag.min(frame.len() / 2);
+        for lag in min_lag..=last {
+            let corr = corr_at(lag);
+            if corr > best {
+                best = corr;
+                best_lag = lag;
+            }
+        }
+        // Integer lag is about 20 Hz coarse near B5; a parabola on the neighbours recovers the peak.
+        let shift = if best_lag > min_lag && best_lag < last {
+            let (y0, y1, y2) = (corr_at(best_lag - 1), best, corr_at(best_lag + 1));
+            let denom = y0 - 2.0 * y1 + y2;
+            if denom.abs() > 1e-9 {
+                0.5 * (y0 - y2) / denom
+            } else {
+                0.0
+            }
+        } else {
+            0.0
+        };
+        sr / (best_lag as f64 + shift)
+    }
+
+    #[test]
+    fn a_pinned_note_stays_on_its_pitch() {
+        let scale = [
+            ("a5@C5", 523.25),
+            ("o5@D5", 587.33),
+            ("bo5@E5", 659.25),
+            ("i5@F5", 698.46),
+            ("bi5@G5", 783.99),
+            ("u5@A5", 880.00),
+            ("bu5@B5", 987.77),
+        ];
+        let parsed = parse("a5@C5").unwrap();
+        assert_eq!(
+            parsed[0],
+            Token::Syllable {
+                tone: 0,
+                vowel: Vowel::Ah,
+                hard: false,
+                hz: Some(523.25)
+            }
+        );
+        assert!(parse("a5@nope").is_err());
+        // A trailing stop is a pause. A dot inside a raw frequency is not.
+        let stopped = parse("a5@C5.").unwrap();
+        assert_eq!(stopped.len(), 2);
+        assert_eq!(
+            stopped[0],
+            Token::Syllable {
+                tone: 0,
+                vowel: Vowel::Ah,
+                hard: false,
+                hz: Some(523.25)
+            }
+        );
+        assert_eq!(stopped[1], Token::Pause(Pause::Stop));
+        assert_eq!(parse("a5@523.25").unwrap().len(), 1);
+        // three syllables is still the laugh length; a note does not raise that cap
+        assert_eq!(parse("bu5@B4 bu5@B4").unwrap().len(), 2);
+        for seed in [1_u32, 3_764_158_588] {
+            let p = Personality::from_seed(seed);
+            for (spec, want) in scale {
+                for mood in ["neutral", "happy", "sad"] {
+                    let (wav, _) =
+                        render(&p, &parse(spec).unwrap(), &Mood::named(mood).unwrap(), 0);
+                    let got = estimate_hz(&wav);
+                    assert!(
+                        (got - want).abs() < 8.0,
+                        "{spec} mood {mood} seed {seed}: {got} Hz, wanted {want}"
+                    );
+                }
+            }
+        }
+        let p = Personality::from_seed(1);
+        let happy = estimate_hz(
+            &render(
+                &p,
+                &parse("ga1").unwrap(),
+                &Mood::named("happy").unwrap(),
+                0,
+            )
+            .0,
+        );
+        let sad =
+            estimate_hz(&render(&p, &parse("ga1").unwrap(), &Mood::named("sad").unwrap(), 0).0);
+        assert!(
+            happy > sad + 10.0,
+            "an ordinary quack still follows the mood ({happy} vs {sad})"
+        );
     }
 }

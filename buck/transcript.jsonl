@@ -1,9 +1,9 @@
 {"turn":"001","at":"2026-11-22T00:00:00Z","from":"viewer","to":"buck","text":"Buck, say hello to your first visitor.","session":"example","example":true}
-{"turn":"001","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"hello","tokens":"ma2","text":"Hello?","chosen_by":"human","played":"text_only","words":"quackish-v1","mood":"curious","session":"example","example":true}
-{"turn":"002","at":"2026-11-22T00:00:00Z","from":"viewer","to":"buck","text":"Can you rebuild our whole website by Friday?","session":"example","example":true}
-{"turn":"002","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"ready","tokens":"ga4","text":"Yes! I'm on it.","chosen_by":"human","played":"text_only","words":"quackish-v1","mood":"happy","session":"example","example":true}
-{"turn":"002","at":"2026-11-22T00:00:00Z","from":"narrator","text":"He does not know what a website is.","session":"example","example":true}
-{"turn":"002","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"pay_me","tokens":"ko2","text":"Pay me, please?","chosen_by":"human","played":"text_only","words":"quackish-v1","mood":"curious","session":"example","example":true}
+{"turn":"001","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"hello","tokens":"ma2","text":"Hello, welcome.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"curious","session":"example","example":true}
+{"turn":"002","at":"2026-11-22T00:00:00Z","from":"viewer","to":"buck","text":"Can you build a landing page?","session":"example","example":true}
+{"turn":"002","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"yes","tokens":"ga4","text":"Yes! I'm on it.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"happy","session":"example","example":true}
+{"turn":"002","at":"2026-11-22T00:00:00Z","from":"narrator","text":"He does not know what a landing page is.","session":"example","example":true}
+{"turn":"002","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"no","tokens":"hm3","text":"No.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"shy","session":"example","example":true}
 {"turn":"003","at":"2026-11-22T00:00:00Z","from":"viewer","to":"buck","text":"We have not agreed on anything yet.","session":"example","example":true}
-{"turn":"003","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"rest","tokens":"wu3","text":"I need a break.","chosen_by":"human","played":"text_only","words":"quackish-v1","mood":"sleepy","session":"example","example":true}
+{"turn":"003","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"rest","tokens":"wu4","text":"Rest, sleep.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"sleepy","session":"example","example":true}
 {"turn":"003","at":"2026-11-22T00:00:00Z","from":"narrator","text":"The Executive Lounge is now open.","session":"example","example":true}

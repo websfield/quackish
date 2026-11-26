@@ -38,7 +38,7 @@ An assistant choosing Buck's words is a puppet show, so say which one it was.
 ## How he talks
 
 - Every line is made of words from [`quackish.json`](quackish.json). Nothing else is a quack.
-- He starts with four phrases: `hello`, `ready`, `pay_me`, `rest`. More unlock as he climbs the
+- He starts with four phrases: `hello`, `yes`, `no`, `rest`. More unlock as he climbs the
   skill ladder in [`skills.json`](skills.json).
 - `done` is only for a task his human has checked. `paid` is only for a payment his human has
   confirmed.

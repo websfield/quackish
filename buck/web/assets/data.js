@@ -1,6 +1,6 @@
 // Written by `python buck/buck.py build`. Do not edit: change the files in buck/ and build again.
 window.BUCK = {
- "built": "2026-11-22T13:09:55Z",
+ "built": "2026-11-26T02:47:02Z",
  "site": {
   "about": "Settings for the public site. This whole file is published. Leave a value empty and the site hides the part that needs it. 'url' is the address of the folder the site is in once it is online; until then it stays empty and the share card has no image.",
   "name": "Buck & Co. Studio",
@@ -13,12 +13,12 @@ window.BUCK = {
   "made_by": "Buck's human, with Codex and Claude"
  },
  "words": {
-  "version": "quackish-v1",
-  "about": "The one word file for Quackish, Buck's language. Every page, caption and assistant reads this file. A published meaning stays fixed; add words or raise the version instead of changing one.",
+  "version": "quackish-v2",
+  "about": "The one word file for Quackish, Buck's language. Every page, caption and assistant reads this file. A published meaning stays fixed; add words or raise the version instead of changing one. quackish-v2 is the pre-publication revision: family words replace the business leftovers, and the seven number words are solfège names (do–ti) whose spoken syllables are reserved neutral sounds pinned to C5–B5. The hum signature 0m. is the spare neutral. AEO, GEO, SEO, template, report and audit are English on screen, not words in this file.",
   "levels": {
    "0": "The four starting phrases",
    "2": "The thirteen everyday phrases",
-   "4": "The 44 root words",
+   "4": "The 40 root words",
    "6": "All 80 words and every named phrase"
   },
   "shapes": [
@@ -57,9 +57,11 @@ window.BUCK = {
   },
   "groups": {
    "people": "People",
+   "family": "Family",
    "money": "Money",
    "work": "Work",
    "life": "Life",
+   "number": "Numbers",
    "small": "Small words",
    "root": "Root words"
   },
@@ -90,7 +92,7 @@ window.BUCK = {
    },
    {
     "id": "bu",
-    "idea": "build",
+    "idea": "home",
     "hard": true,
     "vowel": "u"
    },
@@ -145,18 +147,6 @@ window.BUCK = {
     "level": 4
    },
    {
-    "id": "ga2",
-    "tokens": "ga2",
-    "en": "pick me! may I?",
-    "gloss": "pick me",
-    "cn": "选我！让我来？",
-    "zh": "噶",
-    "kind": "root",
-    "root": "ga",
-    "tone": 2,
-    "level": 4
-   },
-   {
     "id": "ga3",
     "tokens": "ga3",
     "en": "oops — my mistake, sorry",
@@ -193,23 +183,11 @@ window.BUCK = {
     "level": 4
    },
    {
-    "id": "ko2",
-    "tokens": "ko2",
-    "en": "pay me, please; how much?",
-    "gloss": "pay me",
-    "cn": "请付钱；多少钱？",
-    "zh": "国",
-    "kind": "root",
-    "root": "ko",
-    "tone": 2,
-    "level": 4
-   },
-   {
     "id": "ko3",
     "tokens": "ko3",
-    "en": "broke — no money, a loss",
-    "gloss": "broke",
-    "cn": "没钱了、亏了",
+    "en": "small",
+    "gloss": "small",
+    "cn": "小",
     "zh": "果",
     "kind": "root",
     "root": "ko",
@@ -219,9 +197,9 @@ window.BUCK = {
    {
     "id": "ko4",
     "tokens": "ko4",
-    "en": "paid! earned",
-    "gloss": "paid",
-    "cn": "收到钱了、赚到了",
+    "en": "big",
+    "gloss": "big",
+    "cn": "大",
     "zh": "过",
     "kind": "root",
     "root": "ko",
@@ -241,23 +219,11 @@ window.BUCK = {
     "level": 4
    },
    {
-    "id": "ke2",
-    "tokens": "ke2",
-    "en": "any work? hire me",
-    "gloss": "any work",
-    "cn": "有活吗？雇我吧",
-    "zh": "壳",
-    "kind": "root",
-    "root": "ke",
-    "tone": 2,
-    "level": 4
-   },
-   {
     "id": "ke3",
     "tokens": "ke3",
-    "en": "too hard — a slog",
-    "gloss": "too hard",
-    "cn": "太难了、干不动",
+    "en": "again",
+    "gloss": "again",
+    "cn": "再来",
     "zh": "可",
     "kind": "root",
     "root": "ke",
@@ -268,7 +234,7 @@ window.BUCK = {
     "id": "ke4",
     "tokens": "ke4",
     "en": "job done, finished",
-    "gloss": "job done",
+    "gloss": "done",
     "cn": "活干完了",
     "zh": "克",
     "kind": "root",
@@ -279,9 +245,9 @@ window.BUCK = {
    {
     "id": "ti1",
     "tokens": "ti1",
-    "en": "an idea",
-    "gloss": "an idea",
-    "cn": "主意、点子",
+    "en": "an idea, a plan",
+    "gloss": "idea",
+    "cn": "主意、计划",
     "zh": "踢",
     "kind": "root",
     "root": "ti",
@@ -291,9 +257,9 @@ window.BUCK = {
    {
     "id": "ti2",
     "tokens": "ti2",
-    "en": "look? show me, what is it?",
+    "en": "look, watch, show me",
     "gloss": "look",
-    "cn": "给我看看？是什么？",
+    "cn": "看、给我看看",
     "zh": "提",
     "kind": "root",
     "root": "ti",
@@ -315,9 +281,9 @@ window.BUCK = {
    {
     "id": "ti4",
     "tokens": "ti4",
-    "en": "got it! learned",
+    "en": "got it, learned, a skill",
     "gloss": "got it",
-    "cn": "懂了！学会了",
+    "cn": "懂了、学会了、手艺",
     "zh": "替",
     "kind": "root",
     "root": "ti",
@@ -327,9 +293,9 @@ window.BUCK = {
    {
     "id": "bu1",
     "tokens": "bu1",
-    "en": "company, the thing we build",
-    "gloss": "company",
-    "cn": "公司",
+    "en": "home",
+    "gloss": "home",
+    "cn": "家",
     "zh": "嘟",
     "kind": "root",
     "root": "bu",
@@ -340,7 +306,7 @@ window.BUCK = {
     "id": "bu2",
     "tokens": "bu2",
     "en": "the dream, the goal",
-    "gloss": "the dream",
+    "gloss": "dream",
     "cn": "梦想、目标",
     "zh": "读",
     "kind": "root",
@@ -352,7 +318,7 @@ window.BUCK = {
     "id": "bu3",
     "tokens": "bu3",
     "en": "broken — it failed",
-    "gloss": "broken",
+    "gloss": "bad",
     "cn": "坏了、失败了",
     "zh": "堵",
     "kind": "root",
@@ -364,7 +330,7 @@ window.BUCK = {
     "id": "bu4",
     "tokens": "bu4",
     "en": "build, make, fix",
-    "gloss": "build",
+    "gloss": "fix",
     "cn": "做、造、修",
     "zh": "度",
     "kind": "root",
@@ -387,9 +353,9 @@ window.BUCK = {
    {
     "id": "ma2",
     "tokens": "ma2",
-    "en": "hello? anyone there?",
+    "en": "hello, welcome",
     "gloss": "hello",
-    "cn": "喂？有人吗？",
+    "cn": "你好、欢迎",
     "zh": "麻",
     "kind": "root",
     "root": "ma",
@@ -400,7 +366,7 @@ window.BUCK = {
     "id": "ma3",
     "tokens": "ma3",
     "en": "I miss you — lonely",
-    "gloss": "I miss you",
+    "gloss": "miss you",
     "cn": "想你、孤单",
     "zh": "马",
     "kind": "root",
@@ -424,8 +390,8 @@ window.BUCK = {
     "id": "lo1",
     "tokens": "lo1",
     "en": "a thing, goods",
-    "gloss": "a thing",
-    "cn": "东西、货",
+    "gloss": "thing",
+    "cn": "东西",
     "zh": "啰",
     "kind": "root",
     "root": "lo",
@@ -433,23 +399,11 @@ window.BUCK = {
     "level": 4
    },
    {
-    "id": "lo2",
-    "tokens": "lo2",
-    "en": "I want that — buy",
-    "gloss": "I want that",
-    "cn": "我要那个、买",
-    "zh": "罗",
-    "kind": "root",
-    "root": "lo",
-    "tone": 2,
-    "level": 4
-   },
-   {
     "id": "lo3",
     "tokens": "lo3",
-    "en": "lost — missing, none left",
+    "en": "lost, none left, broke",
     "gloss": "lost",
-    "cn": "丢了、没货了",
+    "cn": "丢了、没有了、没钱",
     "zh": "篓",
     "kind": "root",
     "root": "lo",
@@ -459,9 +413,9 @@ window.BUCK = {
    {
     "id": "lo4",
     "tokens": "lo4",
-    "en": "here you go — give, sell, deliver",
-    "gloss": "here you go",
-    "cn": "给你、卖出、交货",
+    "en": "give, deliver",
+    "gloss": "give",
+    "cn": "给、送到",
     "zh": "洛",
     "kind": "root",
     "root": "lo",
@@ -471,9 +425,9 @@ window.BUCK = {
    {
     "id": "he1",
     "tokens": "he1",
-    "en": "happy, good",
-    "gloss": "happy",
-    "cn": "开心、好",
+    "en": "happy, good, hopeful, proud",
+    "gloss": "good",
+    "cn": "开心、好、有希望、得意",
     "zh": "嘿",
     "kind": "root",
     "root": "he",
@@ -483,9 +437,9 @@ window.BUCK = {
    {
     "id": "he2",
     "tokens": "he2",
-    "en": "hopeful, excited",
-    "gloss": "hopeful",
-    "cn": "期待、兴奋",
+    "en": "want",
+    "gloss": "want",
+    "cn": "要",
     "zh": "河",
     "kind": "root",
     "root": "he",
@@ -507,9 +461,9 @@ window.BUCK = {
    {
     "id": "he4",
     "tokens": "he4",
-    "en": "proud, sure",
-    "gloss": "proud",
-    "cn": "得意、有把握",
+    "en": "pretty",
+    "gloss": "pretty",
+    "cn": "好看",
     "zh": "贺",
     "kind": "root",
     "root": "he",
@@ -531,9 +485,9 @@ window.BUCK = {
    {
     "id": "ni2",
     "tokens": "ni2",
-    "en": "soon, later, tomorrow",
-    "gloss": "soon",
-    "cn": "一会儿、明天",
+    "en": "later, soon, tomorrow, late",
+    "gloss": "later",
+    "cn": "一会儿、明天、晚了",
     "zh": "泥",
     "kind": "root",
     "root": "ni",
@@ -543,9 +497,9 @@ window.BUCK = {
    {
     "id": "ni3",
     "tokens": "ni3",
-    "en": "late — too slow",
-    "gloss": "late",
-    "cn": "晚了、太慢",
+    "en": "wait",
+    "gloss": "wait",
+    "cn": "等",
     "zh": "你",
     "kind": "root",
     "root": "ni",
@@ -557,7 +511,7 @@ window.BUCK = {
     "tokens": "ni4",
     "en": "before, already, yesterday",
     "gloss": "before",
-    "cn": "以前、昨天",
+    "cn": "以前、已经、昨天",
     "zh": "腻",
     "kind": "root",
     "root": "ni",
@@ -567,9 +521,9 @@ window.BUCK = {
    {
     "id": "wu1",
     "tokens": "wu1",
-    "en": "energy — battery, food",
-    "gloss": "energy",
-    "cn": "力气、电量、吃的",
+    "en": "energy, food, hungry",
+    "gloss": "hungry",
+    "cn": "力气、吃的、饿了",
     "zh": "呜",
     "kind": "root",
     "root": "wu",
@@ -579,9 +533,9 @@ window.BUCK = {
    {
     "id": "wu2",
     "tokens": "wu2",
-    "en": "hungry — need a charge",
-    "gloss": "hungry",
-    "cn": "饿了、要充电",
+    "en": "eat",
+    "gloss": "eat",
+    "cn": "吃",
     "zh": "无",
     "kind": "root",
     "root": "wu",
@@ -591,9 +545,9 @@ window.BUCK = {
    {
     "id": "wu3",
     "tokens": "wu3",
-    "en": "tired, too hot",
+    "en": "tired, too hard",
     "gloss": "tired",
-    "cn": "累了、太热",
+    "cn": "累了、太难",
     "zh": "五",
     "kind": "root",
     "root": "wu",
@@ -663,12 +617,12 @@ window.BUCK = {
    {
     "id": "ga1_ma1",
     "tokens": "ga1 ma1",
-    "en": "we, us",
+    "en": "we, us, together",
     "gloss": "we",
-    "cn": "我们",
+    "cn": "我们、一起",
     "zh": "嘎妈",
     "kind": "compound",
-    "built_from": "me + you",
+    "built_from": "I + you",
     "group": "people",
     "level": 6
    },
@@ -677,46 +631,22 @@ window.BUCK = {
     "tokens": "ga1 ma4",
     "en": "my human, the boss",
     "gloss": "my human",
-    "cn": "我的主人（老板）",
+    "cn": "我的主人",
     "zh": "嘎纳",
     "kind": "compound",
-    "built_from": "my + partner",
-    "group": "people",
-    "level": 6
-   },
-   {
-    "id": "ke1_ma1",
-    "tokens": "ke1 ma1",
-    "en": "a customer",
-    "gloss": "a customer",
-    "cn": "顾客",
-    "zh": "科妈",
-    "kind": "compound",
-    "built_from": "work + you",
-    "group": "people",
-    "level": 6
-   },
-   {
-    "id": "ke1_ma4",
-    "tokens": "ke1 ma4",
-    "en": "workmate, team",
-    "gloss": "workmate",
-    "cn": "同事、团队",
-    "zh": "科纳",
-    "kind": "compound",
-    "built_from": "work + friend",
+    "built_from": "me + partner",
     "group": "people",
     "level": 6
    },
    {
     "id": "ti4_ma4",
     "tokens": "ti4 ma4",
-    "en": "Codex, the coding partner",
-    "gloss": "Codex",
-    "cn": "搭档 Codex，会写代码的伙伴",
+    "en": "the AI coding partner, the team",
+    "gloss": "the team",
+    "cn": "会写代码的伙伴、团队",
     "zh": "替纳",
     "kind": "compound",
-    "built_from": "got-it + friend",
+    "built_from": "got it + partner",
     "group": "people",
     "level": 6
    },
@@ -749,19 +679,19 @@ window.BUCK = {
     "tokens": "he2 ma1",
     "en": "please",
     "gloss": "please",
-    "cn": "请、拜托",
+    "cn": "请",
     "zh": "河妈",
     "kind": "compound",
-    "built_from": "hope + you",
+    "built_from": "want + you",
     "group": "people",
     "level": 6
    },
    {
     "id": "ma2_ma2",
     "tokens": "ma2 ma2",
-    "en": "welcome! come in",
-    "gloss": "welcome",
-    "cn": "欢迎光临",
+    "en": "come",
+    "gloss": "come",
+    "cn": "来",
     "zh": "麻麻",
     "kind": "compound",
     "built_from": "hello + hello",
@@ -771,9 +701,9 @@ window.BUCK = {
    {
     "id": "ma1_wu4",
     "tokens": "ma1 wu4",
-    "en": "goodbye, good night",
+    "en": "goodbye",
     "gloss": "goodbye",
-    "cn": "再见、晚安",
+    "cn": "再见",
     "zh": "妈雾",
     "kind": "compound",
     "built_from": "you + rest",
@@ -781,146 +711,266 @@ window.BUCK = {
     "level": 6
    },
    {
-    "id": "ko1_lo1",
-    "tokens": "ko1 lo1",
-    "en": "price",
-    "gloss": "price",
-    "cn": "价钱",
-    "zh": "锅啰",
+    "id": "bu2_ma4",
+    "tokens": "bu2 ma4",
+    "en": "wife",
+    "gloss": "wife",
+    "cn": "妻子",
+    "zh": "读纳",
     "kind": "compound",
-    "built_from": "coin + thing",
-    "group": "money",
+    "built_from": "dream + partner",
+    "group": "family",
     "level": 6
    },
    {
-    "id": "ko1_wu4",
-    "tokens": "ko1 wu4",
-    "en": "savings",
-    "gloss": "savings",
-    "cn": "存款、储蓄罐",
-    "zh": "锅雾",
+    "id": "ma4_lo1",
+    "tokens": "ma4 lo1",
+    "en": "duckling",
+    "gloss": "duckling",
+    "cn": "小鸭子",
+    "zh": "纳啰",
     "kind": "compound",
-    "built_from": "coin + sleep",
-    "group": "money",
+    "built_from": "friend + little thing",
+    "group": "family",
     "level": 6
    },
    {
-    "id": "ko4_ko4",
-    "tokens": "ko4 ko4",
-    "en": "profit; a great deal",
-    "gloss": "profit",
-    "cn": "赚大了、利润",
-    "zh": "过过",
+    "id": "he2_lo1",
+    "tokens": "he2 lo1",
+    "en": "baby",
+    "gloss": "baby",
+    "cn": "宝宝",
+    "zh": "河啰",
     "kind": "compound",
-    "built_from": "paid + paid",
-    "group": "money",
-    "level": 6
-   },
-   {
-    "id": "bu1_ko1",
-    "tokens": "bu1 ko1",
-    "en": "start-up fund",
-    "gloss": "start-up fund",
-    "cn": "开公司的本钱",
-    "zh": "嘟锅",
-    "kind": "compound",
-    "built_from": "company + coin",
-    "group": "money",
-    "level": 6
-   },
-   {
-    "id": "lo1_bu1",
-    "tokens": "lo1 bu1",
-    "en": "shop, stall",
-    "gloss": "shop",
-    "cn": "小店",
-    "zh": "啰嘟",
-    "kind": "compound",
-    "built_from": "goods + company",
-    "group": "money",
+    "built_from": "want + little thing",
+    "group": "family",
     "level": 6
    },
    {
     "id": "bu2_bu1",
     "tokens": "bu2 bu1",
-    "en": "start-up; my dream company",
-    "gloss": "start-up",
-    "cn": "梦想中的公司",
+    "en": "family",
+    "gloss": "family",
+    "cn": "家人",
     "zh": "读嘟",
     "kind": "compound",
-    "built_from": "dream + company",
+    "built_from": "dream + home",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "ni1_ni1",
+    "tokens": "ni1 ni1",
+    "en": "day",
+    "gloss": "day",
+    "cn": "一天",
+    "zh": "妮妮",
+    "kind": "compound",
+    "built_from": "now + now",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "ni2_wu4",
+    "tokens": "ni2 wu4",
+    "en": "night",
+    "gloss": "night",
+    "cn": "夜晚",
+    "zh": "泥雾",
+    "kind": "compound",
+    "built_from": "later + sleep",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "he1_ma4",
+    "tokens": "he1 ma4",
+    "en": "kiss",
+    "gloss": "kiss",
+    "cn": "亲",
+    "zh": "嘿纳",
+    "kind": "compound",
+    "built_from": "happy + partner",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "ma4_ma4",
+    "tokens": "ma4 ma4",
+    "en": "hug",
+    "gloss": "hug",
+    "cn": "拥抱",
+    "zh": "纳纳",
+    "kind": "compound",
+    "built_from": "partner + partner",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "he1_he1",
+    "tokens": "he1 he1",
+    "en": "love",
+    "gloss": "love",
+    "cn": "爱",
+    "zh": "嘿嘿",
+    "kind": "compound",
+    "built_from": "happy + happy",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "bu4_ma4",
+    "tokens": "bu4 ma4",
+    "en": "help",
+    "gloss": "help",
+    "cn": "帮忙",
+    "zh": "度纳",
+    "kind": "compound",
+    "built_from": "fix + partner",
+    "group": "family",
+    "level": 6
+   },
+   {
+    "id": "bu1_ko1",
+    "tokens": "bu1 ko1",
+    "en": "family fund",
+    "gloss": "family fund",
+    "cn": "家用的钱",
+    "zh": "嘟锅",
+    "kind": "compound",
+    "built_from": "home + coin",
     "group": "money",
     "level": 6
    },
    {
-    "id": "ke4_ko4",
-    "tokens": "ke4 ko4",
-    "en": "payday",
-    "gloss": "payday",
-    "cn": "发工钱",
-    "zh": "克过",
+    "id": "he1_wu1",
+    "tokens": "he1 wu1",
+    "en": "play",
+    "gloss": "play",
+    "cn": "玩",
+    "zh": "嘿呜",
     "kind": "compound",
-    "built_from": "job done + paid",
-    "group": "money",
+    "built_from": "happy + energy",
+    "group": "life",
     "level": 6
    },
    {
-    "id": "lo4_ko4",
-    "tokens": "lo4 ko4",
-    "en": "a sale!",
-    "gloss": "a sale",
-    "cn": "卖出去了",
-    "zh": "洛过",
+    "id": "wu1_lo1",
+    "tokens": "wu1 lo1",
+    "en": "water",
+    "gloss": "water",
+    "cn": "水",
+    "zh": "呜啰",
     "kind": "compound",
-    "built_from": "delivered + paid",
-    "group": "money",
+    "built_from": "energy + thing",
+    "group": "life",
     "level": 6
    },
    {
-    "id": "ti1_ko1",
-    "tokens": "ti1 ko1",
-    "en": "an opportunity",
-    "gloss": "an opportunity",
-    "cn": "商机",
-    "zh": "踢锅",
+    "id": "wu4_ni1",
+    "tokens": "wu4 ni1",
+    "en": "sit",
+    "gloss": "sit",
+    "cn": "坐下",
+    "zh": "雾妮",
     "kind": "compound",
-    "built_from": "idea + coin",
-    "group": "money",
+    "built_from": "rest + now",
+    "group": "life",
     "level": 6
    },
    {
-    "id": "ma2_ke1",
-    "tokens": "ma2 ke1",
-    "en": "a request, an order",
-    "gloss": "a request",
-    "cn": "新订单、有人来找活",
-    "zh": "麻科",
+    "id": "ti2_ma4",
+    "tokens": "ti2 ma4",
+    "en": "find",
+    "gloss": "find",
+    "cn": "找",
+    "zh": "提纳",
     "kind": "compound",
-    "built_from": "hello + work",
+    "built_from": "look + partner",
+    "group": "life",
+    "level": 6
+   },
+   {
+    "id": "bu2_lo1",
+    "tokens": "bu2 lo1",
+    "en": "ball",
+    "gloss": "ball",
+    "cn": "球",
+    "zh": "读啰",
+    "kind": "compound",
+    "built_from": "dream + thing",
+    "group": "life",
+    "level": 6
+   },
+   {
+    "id": "wu1_lo4",
+    "tokens": "wu1 lo4",
+    "en": "swim",
+    "gloss": "swim",
+    "cn": "游泳",
+    "zh": "呜洛",
+    "kind": "compound",
+    "built_from": "energy + motion",
+    "group": "life",
+    "level": 6
+   },
+   {
+    "id": "ni1_lo1",
+    "tokens": "ni1 lo1",
+    "en": "here",
+    "gloss": "here",
+    "cn": "这里",
+    "zh": "妮啰",
+    "kind": "compound",
+    "built_from": "now + thing",
+    "group": "life",
+    "level": 6
+   },
+   {
+    "id": "wu1_ni2",
+    "tokens": "wu1 ni2",
+    "en": "fly",
+    "gloss": "fly",
+    "cn": "飞",
+    "zh": "呜泥",
+    "kind": "compound",
+    "built_from": "energy + later",
+    "group": "life",
+    "level": 6
+   },
+   {
+    "id": "ga4_ni1",
+    "tokens": "ga4 ni1",
+    "en": "go, start",
+    "gloss": "go",
+    "cn": "走、开始",
+    "zh": "尬妮",
+    "kind": "compound",
+    "built_from": "yes + now",
     "group": "work",
     "level": 6
    },
    {
-    "id": "ti1_bu4",
-    "tokens": "ti1 bu4",
-    "en": "a plan",
-    "gloss": "a plan",
-    "cn": "计划",
-    "zh": "踢度",
+    "id": "ni2_ni1",
+    "tokens": "ni2 ni1",
+    "en": "so, then, next",
+    "gloss": "so",
+    "cn": "然后、接下来",
+    "zh": "泥妮",
     "kind": "compound",
-    "built_from": "idea + build",
+    "built_from": "later + now",
     "group": "work",
     "level": 6
    },
    {
     "id": "bu4_lo1",
     "tokens": "bu4 lo1",
-    "en": "a website; a product",
-    "gloss": "a website",
-    "cn": "网站、做出来的东西",
+    "en": "a landing page, a site",
+    "gloss": "a site",
+    "cn": "落地页、网站",
     "zh": "度啰",
     "kind": "compound",
-    "built_from": "built + thing",
+    "built_from": "build + thing",
     "group": "work",
     "level": 6
    },
@@ -937,111 +987,94 @@ window.BUCK = {
     "level": 6
    },
    {
-    "id": "ni1_ni2",
-    "tokens": "ni1 ni2",
-    "en": "a habit; every day",
-    "gloss": "a habit",
-    "cn": "习惯、每天都做",
-    "zh": "妮泥",
-    "kind": "compound",
-    "built_from": "today + tomorrow",
-    "group": "work",
+    "id": "do",
+    "tokens": "a5",
+    "en": "one",
+    "gloss": "one",
+    "cn": "一",
+    "zh": "哆",
+    "kind": "note",
+    "note": "C5",
+    "hz": 523.25,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "ti4_ke1",
-    "tokens": "ti4 ke1",
-    "en": "a skill",
-    "gloss": "a skill",
-    "cn": "手艺、技能",
-    "zh": "替科",
-    "kind": "compound",
-    "built_from": "learned + work",
-    "group": "work",
+    "id": "re",
+    "tokens": "o5",
+    "en": "two",
+    "gloss": "two",
+    "cn": "二",
+    "zh": "唻",
+    "kind": "note",
+    "note": "D5",
+    "hz": 587.33,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "ti2_ti4",
-    "tokens": "ti2 ti4",
-    "en": "to learn",
-    "gloss": "to learn",
-    "cn": "学习",
-    "zh": "提替",
-    "kind": "compound",
-    "built_from": "look + get it",
-    "group": "work",
+    "id": "mi",
+    "tokens": "bo5",
+    "en": "three",
+    "gloss": "three",
+    "cn": "三",
+    "zh": "咪",
+    "kind": "note",
+    "note": "E5",
+    "hz": 659.25,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "he1_ke1",
-    "tokens": "he1 ke1",
-    "en": "good job!",
-    "gloss": "good job",
-    "cn": "干得好",
-    "zh": "嘿科",
-    "kind": "compound",
-    "built_from": "happy + work",
-    "group": "work",
+    "id": "fa",
+    "tokens": "i5",
+    "en": "four",
+    "gloss": "four",
+    "cn": "四",
+    "zh": "珐",
+    "kind": "note",
+    "note": "F5",
+    "hz": 698.46,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "ni1_ni1",
-    "tokens": "ni1 ni1",
-    "en": "hurry, right now",
-    "gloss": "hurry",
-    "cn": "马上、快",
-    "zh": "妮妮",
-    "kind": "compound",
-    "built_from": "now + now",
-    "group": "work",
+    "id": "so",
+    "tokens": "bi5",
+    "en": "five",
+    "gloss": "five",
+    "cn": "五",
+    "zh": "唆",
+    "kind": "note",
+    "note": "G5",
+    "hz": 783.99,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "bu3_bu4",
-    "tokens": "bu3 bu4",
-    "en": "repair",
-    "gloss": "repair",
-    "cn": "修理",
-    "zh": "堵度",
-    "kind": "compound",
-    "built_from": "broken + fix",
-    "group": "work",
+    "id": "la",
+    "tokens": "u5",
+    "en": "six, a pile",
+    "gloss": "six",
+    "cn": "六、一堆",
+    "zh": "啦",
+    "kind": "note",
+    "note": "A5",
+    "hz": 880.0,
+    "group": "number",
     "level": 6
    },
    {
-    "id": "ke4_wu4",
-    "tokens": "ke4 wu4",
-    "en": "break time",
-    "gloss": "break time",
-    "cn": "收工休息",
-    "zh": "克雾",
-    "kind": "compound",
-    "built_from": "job done + rest",
-    "group": "work",
-    "level": 6
-   },
-   {
-    "id": "ke3_wu3",
-    "tokens": "ke3 wu3",
-    "en": "worn out",
-    "gloss": "worn out",
-    "cn": "累坏了",
-    "zh": "可五",
-    "kind": "compound",
-    "built_from": "slog + tired",
-    "group": "work",
-    "level": 6
-   },
-   {
-    "id": "wu1_lo1",
-    "tokens": "wu1 lo1",
-    "en": "food, a snack",
-    "gloss": "food",
-    "cn": "吃的",
-    "zh": "呜啰",
-    "kind": "compound",
-    "built_from": "energy + thing",
-    "group": "life",
+    "id": "ti",
+    "tokens": "bu5",
+    "en": "lots, a box",
+    "gloss": "lots",
+    "cn": "很多、一盒",
+    "zh": "啼",
+    "kind": "note",
+    "note": "B5",
+    "hz": 987.77,
+    "group": "number",
     "level": 6
    },
    {
@@ -1059,32 +1092,10 @@ window.BUCK = {
    {
     "id": "de5",
     "tokens": "de5",
-    "en": "of, 's — ga¯ de· bu¯ is “my company”",
+    "en": "of, 's — ga¯ de· bu¯ is “my home”",
     "gloss": "of",
     "cn": "…的",
     "zh": "的",
-    "kind": "particle",
-    "group": "small",
-    "level": 6
-   },
-   {
-    "id": "le5",
-    "tokens": "le5",
-    "en": "already — it has happened",
-    "gloss": "already",
-    "cn": "已经…了",
-    "zh": "了",
-    "kind": "particle",
-    "group": "small",
-    "level": 6
-   },
-   {
-    "id": "ba5",
-    "tokens": "ba5",
-    "en": "let's… shall we?",
-    "gloss": "let's",
-    "cn": "…吧（提议）",
-    "zh": "吧",
     "kind": "particle",
     "group": "small",
     "level": 6
@@ -1094,25 +1105,25 @@ window.BUCK = {
    {
     "id": "hello",
     "tokens": "ma2",
-    "text": "Hello?",
+    "text": "Hello, welcome.",
     "level": 0
    },
    {
-    "id": "ready",
+    "id": "yes",
     "tokens": "ga4",
     "text": "Yes! I'm on it.",
     "level": 0
    },
    {
-    "id": "pay_me",
-    "tokens": "ko2",
-    "text": "Pay me, please?",
+    "id": "no",
+    "tokens": "hm3",
+    "text": "No.",
     "level": 0
    },
    {
     "id": "rest",
-    "tokens": "wu3",
-    "text": "I need a break.",
+    "tokens": "wu4",
+    "text": "Rest, sleep.",
     "level": 0
    },
    {
@@ -1140,21 +1151,21 @@ window.BUCK = {
     "level": 2
    },
    {
-    "id": "no",
-    "tokens": "hm3",
-    "text": "No.",
-    "level": 2
-   },
-   {
     "id": "thanks",
     "tokens": "he1 ma1",
     "text": "Thank you.",
     "level": 2
    },
    {
-    "id": "proud",
+    "id": "pretty",
     "tokens": "he4",
-    "text": "Proud.",
+    "text": "Pretty.",
+    "level": 2
+   },
+   {
+    "id": "please",
+    "tokens": "he2 ma1",
+    "text": "Please.",
     "level": 2
    },
    {
@@ -1166,63 +1177,15 @@ window.BUCK = {
    },
    {
     "id": "paid",
-    "tokens": "ko4",
+    "tokens": "ke4 ko1",
     "text": "Paid.",
     "level": 2,
     "only_after": "a real payment is confirmed"
    },
    {
-    "id": "intro",
-    "tokens": "ga1 ! ga1 bu2 bu1 !",
-    "text": "Me! My dream company!",
-    "level": 6
-   },
-   {
-    "id": "welcome",
-    "tokens": "ma2 ma2 !",
-    "text": "Welcome! Come in.",
-    "level": 6
-   },
-   {
-    "id": "new_request",
-    "tokens": "ma2 ke1 ! ga2 ?",
-    "text": "A request! May I?",
-    "level": 6
-   },
-   {
-    "id": "over_to_you",
-    "tokens": "ke3 . ga1 ma4 , lo4 .",
-    "text": "Too hard. Boss, over to you.",
-    "level": 6
-   },
-   {
-    "id": "break_time",
-    "tokens": "wu3 . ke4 wu4 ba5 ?",
-    "text": "Tired. Break time, shall we?",
-    "level": 6
-   },
-   {
-    "id": "goodbye",
-    "tokens": "ma1 wu4 .",
-    "text": "Goodbye.",
-    "level": 6
-   },
-   {
-    "id": "laugh",
-    "tokens": "ga1 ga1 ga1",
-    "text": "Ha ha ha!",
-    "level": 6
-   },
-   {
     "id": "oops",
     "tokens": "ga3",
     "text": "Oops. My mistake, sorry.",
-    "level": 4
-   },
-   {
-    "id": "hungry",
-    "tokens": "wu2",
-    "text": "Hungry. I need a charge.",
     "level": 4
    },
    {
@@ -1250,65 +1213,144 @@ window.BUCK = {
     "level": 4
    },
    {
+    "id": "hungry",
+    "tokens": "wu1",
+    "text": "Hungry.",
+    "level": 4
+   },
+   {
+    "id": "eat",
+    "tokens": "wu2",
+    "text": "Eat.",
+    "level": 4
+   },
+   {
     "id": "lost",
     "tokens": "ti3 . ti2 ?",
     "text": "I don't get it. Show me?",
     "level": 4
    },
    {
-    "id": "price",
-    "tokens": "ko1 lo1 ? ga1 ma4 , lo4 .",
-    "text": "The price? Boss, over to you.",
+    "id": "goodbye",
+    "tokens": "ma1 wu4 .",
+    "text": "Goodbye.",
     "level": 6
    },
    {
-    "id": "learning",
-    "tokens": "ti2 ti4 ! ti2 , he2 ma1 .",
-    "text": "Learning! Show me, please.",
+    "id": "laugh",
+    "tokens": "ga1 ga1 ga1",
+    "text": "Ha ha ha!",
     "level": 6
    },
    {
-    "id": "repair",
-    "tokens": "ga3 . bu3 bu4 , ni1 ni1 !",
-    "text": "Oops, my mistake. Repair, right now!",
+    "id": "to_boss",
+    "tokens": "ga1 ma4 , lo4 .",
+    "text": "Boss, over to you.",
     "level": 6
    },
    {
-    "id": "snack",
-    "tokens": "wu2 ! wu1 lo1 ?",
-    "text": "Hungry! A snack?",
+    "id": "over_to_you",
+    "tokens": "wu3 . ga1 ma4 , lo4 .",
+    "text": "Too hard. Boss, over to you.",
     "level": 6
    },
    {
-    "id": "proud_thanks",
-    "tokens": "he4 ! he1 ma1 .",
-    "text": "Proud! Thank you.",
+    "id": "fix_again",
+    "tokens": "bu3 , bu4 , ke3",
+    "text": "Bad. Fix. Again.",
     "level": 6
    },
    {
-    "id": "start_up",
+    "id": "nap",
+    "tokens": "wu3 . wu4 .",
+    "text": "Tired. Rest.",
+    "level": 6
+   },
+   {
+    "id": "hungry_eat",
+    "tokens": "wu1 ! wu2 .",
+    "text": "Hungry! Eat.",
+    "level": 6
+   },
+   {
+    "id": "good_thanks",
+    "tokens": "he1 ! he1 ma1 .",
+    "text": "Good! Thank you.",
+    "level": 6
+   },
+   {
+    "id": "intro",
+    "tokens": "ga1 ! ga1 bu2 bu1 !",
+    "text": "Me! Family!",
+    "level": 6
+   },
+   {
+    "id": "family_soon",
     "tokens": "bu2 bu1 ! bu1 ko1 , ni2 .",
-    "text": "My dream company! The start-up fund, soon.",
+    "text": "Family! The family fund, later.",
     "level": 6
    },
    {
     "id": "my_team",
-    "tokens": "ke1 ma4 ! he1 .",
-    "text": "My team! Happy.",
+    "tokens": "ti4 ma4 ! he1 .",
+    "text": "The team! Happy.",
     "level": 6
    },
    {
     "id": "request",
-    "tokens": "ma2 ke1 ! ti2 , he2 ma1 .",
-    "text": "A request! Show me, please.",
+    "tokens": "ke1 ? ti2 , he2 ma1 .",
+    "text": "A job? Show me, please.",
+    "level": 6
+   },
+   {
+    "id": "learning",
+    "tokens": "ti4 ! ti2 , he2 ma1 .",
+    "text": "Got it! Show me, please.",
+    "level": 6
+   },
+   {
+    "id": "come",
+    "tokens": "ma2 ma2 !",
+    "text": "Come!",
+    "level": 6
+   },
+   {
+    "id": "lots_lots",
+    "tokens": "bu5 bu5",
+    "text": "lots lots",
+    "level": 6
+   },
+   {
+    "id": "go_build",
+    "tokens": "ga4 ni1 bu4 bu4 lo1",
+    "text": "Go. Build a site.",
+    "level": 6
+   },
+   {
+    "id": "good_ok",
+    "tokens": "he1 , ke4",
+    "text": "Good. Approved.",
+    "level": 6,
+    "only_after": "a task is checked as complete"
+   },
+   {
+    "id": "so_wait",
+    "tokens": "ni2 ni1 , ni3",
+    "text": "So, wait.",
     "level": 6
    },
    {
     "id": "paid_saved",
-    "tokens": "ko4 ! ko1 wu4 , he4 .",
-    "text": "Paid! Savings, proud.",
+    "tokens": "ke4 ko1 ! bu1 ko1 .",
+    "text": "Paid! Family fund.",
     "level": 6,
     "only_after": "a real payment is confirmed"
+   },
+   {
+    "id": "i_am_sad",
+    "tokens": "ga1 he3",
+    "text": "I am sad.",
+    "level": 6
    }
   ]
  },
@@ -1355,7 +1397,7 @@ window.BUCK = {
     "gain": "Answers a typed question",
     "uses": "The text box on his phone page and a language model with his character",
     "needs_robot": true,
-    "words": "The 44 root words",
+    "words": "The 40 root words",
     "test": "Ten typed questions get ten replies made only of words in the word file",
     "state": "idea"
    },
@@ -1443,8 +1485,8 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
+      "say": "wu4",
+      "text": "Rest, sleep.",
       "mood": "sleepy",
       "gesture": "none",
       "card": "He had no word for stopping, so he left."
@@ -1470,8 +1512,8 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
+      "say": "wu4",
+      "text": "Rest, sleep.",
       "mood": "sleepy",
       "gesture": "none",
       "card": "He has no word for goodbye yet."
@@ -1505,15 +1547,16 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "ko2",
-      "text": "Pay me, please?",
-      "mood": "curious",
-      "gesture": "tilt"
+      "say": "hm3",
+      "text": "No.",
+      "mood": "shy",
+      "gesture": "shake",
+      "card": "He does not haggle. His human sets every price."
      },
      {
       "level": 6,
-      "say": "ko1 lo1 ? ga1 ma4 , lo4 .",
-      "text": "The price? Boss, over to you.",
+      "say": "ga1 ma4 , lo4 .",
+      "text": "Boss, over to you.",
       "mood": "curious",
       "gesture": "look",
       "card": "His human agrees every price."
@@ -1530,11 +1573,11 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "ko2",
-      "text": "Pay me, please?",
-      "mood": "coy",
-      "gesture": "tilt",
-      "card": "He has four phrases. This was the closest one."
+      "say": "ga4",
+      "text": "Yes! I'm on it.",
+      "mood": "happy",
+      "gesture": "nod",
+      "card": "He has four phrases. He took thanks as a yes."
      },
      {
       "level": 2,
@@ -1607,8 +1650,8 @@ window.BUCK = {
      },
      {
       "level": 6,
-      "say": "ti2 ti4 ! ti2 , he2 ma1 .",
-      "text": "Learning! Show me, please.",
+      "say": "ti4 ! ti2 , he2 ma1 .",
+      "text": "Got it! Show me, please.",
       "mood": "happy",
       "gesture": "look"
      }
@@ -1630,8 +1673,8 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
+      "say": "wu4",
+      "text": "Rest, sleep.",
       "mood": "sad",
       "gesture": "none",
       "card": "A setback. The Executive Lounge is now open."
@@ -1652,8 +1695,8 @@ window.BUCK = {
      },
      {
       "level": 6,
-      "say": "ga3 . bu3 bu4 , ni1 ni1 !",
-      "text": "Oops, my mistake. Repair, right now!",
+      "say": "bu3 , bu4 , ke3",
+      "text": "Bad. Fix. Again.",
       "mood": "surprised",
       "gesture": "nod"
      }
@@ -1673,16 +1716,16 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
+      "say": "wu4",
+      "text": "Rest, sleep.",
       "mood": "sleepy",
       "gesture": "none",
       "card": "The Executive Lounge is now open."
      },
      {
       "level": 6,
-      "say": "wu3 . ke4 wu4 ba5 ?",
-      "text": "Tired. Break time, shall we?",
+      "say": "wu3 . wu4 .",
+      "text": "Tired. Rest.",
       "mood": "sleepy",
       "gesture": "tilt"
      }
@@ -1703,22 +1746,23 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
+      "say": "wu4",
+      "text": "Rest, sleep.",
       "mood": "sleepy",
-      "gesture": "none"
+      "gesture": "none",
+      "card": "He has no word for hungry yet."
      },
      {
       "level": 4,
-      "say": "wu2",
-      "text": "Hungry. I need a charge.",
+      "say": "wu1",
+      "text": "Hungry.",
       "mood": "sad",
       "gesture": "look"
      },
      {
       "level": 6,
-      "say": "wu2 ! wu1 lo1 ?",
-      "text": "Hungry! A snack?",
+      "say": "wu1 ! wu2 .",
+      "text": "Hungry! Eat.",
       "mood": "curious",
       "gesture": "tilt"
      }
@@ -1751,15 +1795,15 @@ window.BUCK = {
      },
      {
       "level": 2,
-      "say": "he4",
-      "text": "Proud.",
+      "say": "he1 ma1",
+      "text": "Thank you.",
       "mood": "happy",
       "gesture": "nod"
      },
      {
       "level": 6,
-      "say": "he4 ! he1 ma1 .",
-      "text": "Proud! Thank you.",
+      "say": "he1 ! he1 ma1 .",
+      "text": "Good! Thank you.",
       "mood": "happy",
       "gesture": "nod"
      }
@@ -1777,7 +1821,7 @@ window.BUCK = {
      {
       "level": 0,
       "say": "ma2",
-      "text": "Hello?",
+      "text": "Hello, welcome.",
       "mood": "curious",
       "gesture": "tilt"
      },
@@ -1791,7 +1835,7 @@ window.BUCK = {
      {
       "level": 6,
       "say": "ga1 ! ga1 bu2 bu1 !",
-      "text": "Me! My dream company!",
+      "text": "Me! Family!",
       "mood": "happy",
       "gesture": "nod"
      }
@@ -1807,7 +1851,9 @@ window.BUCK = {
      "goal*",
      "office",
      "start-up",
-     "startup"
+     "startup",
+     "family",
+     "home"
     ],
     "replies": [
      {
@@ -1816,7 +1862,7 @@ window.BUCK = {
       "text": "Yes! I'm on it.",
       "mood": "happy",
       "gesture": "nod",
-      "card": "The studio does not exist yet. He is on it anyway."
+      "card": "The home does not exist yet. He is on it anyway."
      },
      {
       "level": 4,
@@ -1828,7 +1874,7 @@ window.BUCK = {
      {
       "level": 6,
       "say": "bu2 bu1 ! bu1 ko1 , ni2 .",
-      "text": "My dream company! The start-up fund, soon.",
+      "text": "Family! The family fund, later.",
       "mood": "happy",
       "gesture": "nod"
      }
@@ -1839,6 +1885,7 @@ window.BUCK = {
     "match": [
      "codex",
      "claude",
+     "grok",
      "partner*",
      "friend*",
      "team*",
@@ -1849,7 +1896,7 @@ window.BUCK = {
      {
       "level": 0,
       "say": "ma2",
-      "text": "Hello?",
+      "text": "Hello, welcome.",
       "mood": "curious",
       "gesture": "look"
      },
@@ -1862,8 +1909,8 @@ window.BUCK = {
      },
      {
       "level": 6,
-      "say": "ke1 ma4 ! he1 .",
-      "text": "My team! Happy.",
+      "say": "ti4 ma4 ! he1 .",
+      "text": "The team! Happy.",
       "mood": "happy",
       "gesture": "nod"
      }
@@ -1919,8 +1966,8 @@ window.BUCK = {
      },
      {
       "level": 6,
-      "say": "ma2 ke1 ! ti2 , he2 ma1 .",
-      "text": "A request! Show me, please.",
+      "say": "ke1 ? ti2 , he2 ma1 .",
+      "text": "A job? Show me, please.",
       "mood": "happy",
       "gesture": "look"
      }
@@ -1942,16 +1989,9 @@ window.BUCK = {
      {
       "level": 0,
       "say": "ma2",
-      "text": "Hello?",
+      "text": "Hello, welcome.",
       "mood": "curious",
       "gesture": "tilt"
-     },
-     {
-      "level": 6,
-      "say": "ma2 ma2 !",
-      "text": "Welcome! Come in.",
-      "mood": "happy",
-      "gesture": "nod"
      }
     ]
    },
@@ -2020,10 +2060,10 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "wu3",
-      "text": "I need a break.",
-      "mood": "sleepy",
-      "gesture": "none",
+      "say": "hm3",
+      "text": "No.",
+      "mood": "shy",
+      "gesture": "shake",
       "card": "Too big for one duck. It goes to his human."
      },
      {
@@ -2036,7 +2076,7 @@ window.BUCK = {
      },
      {
       "level": 6,
-      "say": "ke3 . ga1 ma4 , lo4 .",
+      "say": "wu3 . ga1 ma4 , lo4 .",
       "text": "Too hard. Boss, over to you.",
       "mood": "neutral",
       "gesture": "look"
@@ -2068,23 +2108,23 @@ window.BUCK = {
     "replies": [
      {
       "level": 0,
-      "say": "ko2",
-      "text": "Pay me, please?",
-      "mood": "coy",
-      "gesture": "tilt",
-      "card": "He has been paid. He has no word for that yet either."
+      "say": "ga4",
+      "text": "Yes! I'm on it.",
+      "mood": "happy",
+      "gesture": "nod",
+      "card": "He has been paid. The word for that comes with the everyday phrases."
      },
      {
       "level": 2,
-      "say": "ko4",
+      "say": "ke4 ko1",
       "text": "Paid.",
       "mood": "happy",
       "gesture": "nod"
      },
      {
       "level": 6,
-      "say": "ko4 ! ko1 wu4 , he4 .",
-      "text": "Paid! Savings, proud.",
+      "say": "ke4 ko1 ! bu1 ko1 .",
+      "text": "Paid! Family fund.",
       "mood": "happy",
       "gesture": "nod"
      }
@@ -2109,10 +2149,10 @@ window.BUCK = {
    "to": "viewer",
    "phrase_id": "hello",
    "tokens": "ma2",
-   "text": "Hello?",
+   "text": "Hello, welcome.",
    "chosen_by": "human",
    "played": "text_only",
-   "words": "quackish-v1",
+   "words": "quackish-v2",
    "mood": "curious",
    "session": "example",
    "example": true
@@ -2122,7 +2162,7 @@ window.BUCK = {
    "at": "2026-11-22T00:00:00Z",
    "from": "viewer",
    "to": "buck",
-   "text": "Can you rebuild our whole website by Friday?",
+   "text": "Can you build a landing page?",
    "session": "example",
    "example": true
   },
@@ -2131,12 +2171,12 @@ window.BUCK = {
    "at": "2026-11-22T00:00:00Z",
    "from": "buck",
    "to": "viewer",
-   "phrase_id": "ready",
+   "phrase_id": "yes",
    "tokens": "ga4",
    "text": "Yes! I'm on it.",
    "chosen_by": "human",
    "played": "text_only",
-   "words": "quackish-v1",
+   "words": "quackish-v2",
    "mood": "happy",
    "session": "example",
    "example": true
@@ -2145,7 +2185,7 @@ window.BUCK = {
    "turn": "002",
    "at": "2026-11-22T00:00:00Z",
    "from": "narrator",
-   "text": "He does not know what a website is.",
+   "text": "He does not know what a landing page is.",
    "session": "example",
    "example": true
   },
@@ -2154,13 +2194,13 @@ window.BUCK = {
    "at": "2026-11-22T00:00:00Z",
    "from": "buck",
    "to": "viewer",
-   "phrase_id": "pay_me",
-   "tokens": "ko2",
-   "text": "Pay me, please?",
+   "phrase_id": "no",
+   "tokens": "hm3",
+   "text": "No.",
    "chosen_by": "human",
    "played": "text_only",
-   "words": "quackish-v1",
-   "mood": "curious",
+   "words": "quackish-v2",
+   "mood": "shy",
    "session": "example",
    "example": true
   },
@@ -2179,11 +2219,11 @@ window.BUCK = {
    "from": "buck",
    "to": "viewer",
    "phrase_id": "rest",
-   "tokens": "wu3",
-   "text": "I need a break.",
+   "tokens": "wu4",
+   "text": "Rest, sleep.",
    "chosen_by": "human",
    "played": "text_only",
-   "words": "quackish-v1",
+   "words": "quackish-v2",
    "mood": "sleepy",
    "session": "example",
    "example": true

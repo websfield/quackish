@@ -178,7 +178,7 @@ window.BUCK_STUDIO = {
         "where": "computer"
        },
        {
-        "text": "Write each phrase on a card: the quack with its pitch mark on top, the English meaning underneath. The four are hello (ma↗, Hello?), ready (ga↘, Yes! I'm on it.), pay_me (ko↗, Pay me, please?) and rest (wu∨, I need a break.).",
+        "text": "Write each phrase on a card: the quack with its pitch mark on top, the English meaning underneath. The four are hello (ma↗, Hello, welcome.), yes (ga↘, Yes! I'm on it.), no (hm∨, No.) and rest (wu↘, Rest, sleep.).",
         "where": "desk"
        },
        {
@@ -453,7 +453,7 @@ window.BUCK_STUDIO = {
        },
        {
         "if": "You want a word that is not a named phrase",
-        "then": "Single words unlock with the ladder: the 44 root words at rung 4, all 80 at rung 6. To rehearse one early, add --rehearse to the say command."
+        "then": "Single words unlock with the ladder: the 40 root words at rung 4, all 80 at rung 6. To rehearse one early, add --rehearse to the say command."
        }
       ],
       "kb": [
@@ -1250,7 +1250,7 @@ window.BUCK_STUDIO = {
         "where": "computer"
        },
        {
-        "text": "Copy the packages, the server and the word file to the robot. The word file must sit beside the server.",
+        "text": "Copy the packages and the server to the robot. This install lives outside the repository, so also copy buck/quackish.json beside the server; a checkout reads that file itself and does not need the copy.",
         "cmd": "scp -r wheels tools/duck-mcp/server.py buck/quackish.json orangepi@duck-XXXX.local:duck-mcp/",
         "where": "computer"
        },
@@ -1296,7 +1296,7 @@ window.BUCK_STUDIO = {
        },
        {
         "if": "say reports that there is no word file",
-        "then": "Copy buck/quackish.json into ~/duck-mcp on the robot, beside server.py."
+        "then": "From a checkout the server reads buck/quackish.json itself. If this server was copied out of the repository, put that file beside server.py."
        },
        {
         "if": "say reports sent: false with a reason from the robot",
@@ -1304,7 +1304,7 @@ window.BUCK_STUDIO = {
        },
        {
         "if": "After changing the word file, the robot says old words",
-        "then": "Copy the new quackish.json to the robot again. It is a copy, not a link."
+        "then": "A checkout already reads buck/quackish.json. A server installed on its own still uses the file beside it, so replace that copy."
        }
       ],
       "kb": [
@@ -1434,7 +1434,7 @@ window.BUCK_STUDIO = {
         "where": "computer"
        },
        {
-        "text": "When ten of ten resolve, mark the rung. This unlocks the 44 root words.",
+        "text": "When ten of ten resolve, mark the rung. This unlocks the 40 root words.",
         "cmd": "python buck/buck.py skill 4 works",
         "where": "computer"
        }
@@ -2380,7 +2380,7 @@ window.BUCK_STUDIO = {
    "details": [
     "The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.",
     "The character text follows the final concept: earnest and a little stubborn, says yes before he understands the job, calls the charging dock the Executive Lounge, and leaves prices and anything complicated to his human. There is no savings target in it.",
-    "The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 44 roots, or all 80.",
+    "The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 40 roots, or all 80.",
     "Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.",
     "The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.",
     "The robot's reply format limits each spoken line to a few syllables, which suits Quackish: a reply is one or two words.",
@@ -2533,7 +2533,7 @@ window.BUCK_STUDIO = {
    "title": "Quackish, Buck's language",
    "area": "voice-language",
    "kind": "concept",
-   "summary": "An 80-word language made only of sounds the robot can already produce. Eleven root sounds, each said in four pitch shapes, give 44 root words; 32 two-quack words, 3 small words and a laugh make 80.",
+   "summary": "An 80-word language made only of sounds the robot can already produce. Eleven root sounds give 40 root words (four pitches each, with four retired); the rest are two-quack words, seven pinned solfège notes, one small word and a laugh.",
    "details": [
     "The robot's voice keeps three things from a syllable: the pitch shape, the vowel, and whether it starts hard or soft. Quackish uses those three and nothing else, so no two words sound the same. A check enforces this.",
     "Pitch says what he means: flat names the thing, rising wants or asks for it, dipping is trouble with it, falling does it or it is done. 'ga' is me, pick me, oops, and yes I'm on it.",
@@ -2593,11 +2593,11 @@ window.BUCK_STUDIO = {
    "summary": "Every word and named phrase of Quackish in one file, with a version. The pages, the captions, the toolbox and the robot's say tool all read it, so a quack means the same thing everywhere.",
    "details": [
     "Each of the 80 words has an id, its tokens, the full English meaning, a short gloss used in captions, a Chinese meaning, the spelling a language model writes, its kind and the level that unlocks it.",
-    "A word's id is its tokens joined with an underscore: ga4, ko1_wu4.",
-    "The 36 named phrases have a friendly id, tokens, a fixed English caption and a level: hello, ready, pay_me, rest, thinking, got_it, show_me, confused, no, thanks, proud, done, paid, and 23 longer or later ones, including every line the rehearsal brain can say.",
+    "A word's id is its tokens joined with an underscore, except the seven number words. Their ids are the solfège names and their tokens are hidden neutral syllables, taken from the reserved pool in order (spare signature 0m.): do=a5 C5 523.25 Hz, re=o5 D5 587.33 Hz, mi=bo5 E5 659.25 Hz, fa=i5 F5 698.46 Hz, so=bi5 G5 783.99 Hz, la=u5 A5 880.00 Hz, ti=bu5 B5 987.77 Hz.",
+    "The named phrases have a friendly id, tokens, a fixed English caption and a level. The four starting phrases are hello, yes, no and rest. Everyday phrases include thinking, got_it, show_me, confused, thanks, pretty, please, done and paid. Longer lines, including every line the rehearsal brain can say, are named phrases too.",
     "done and paid carry an only_after note: a task checked as complete, a real payment confirmed.",
     "A published meaning stays fixed. Add a word or raise the version; do not change one, because old captions would become untrue.",
-    "The robot needs its own copy beside the say tool's server. After changing the file, copy it to the robot again."
+    "The say tool reads this file from the repository (buck/quackish.json, two directories above tools/duck-mcp/server.py). A server installed outside that tree falls back to a copy of the file beside server.py."
    ],
    "use": [
     {
@@ -2611,7 +2611,7 @@ window.BUCK_STUDIO = {
      "where": "computer"
     },
     {
-     "do": "Send the new copy to the robot",
+     "do": "On a server installed outside the repository, put the word file beside it",
      "cmd": "scp buck/quackish.json orangepi@<robot-ip>:duck-mcp/",
      "where": "computer"
     }
@@ -2640,7 +2640,7 @@ window.BUCK_STUDIO = {
    "kind": "concept",
    "summary": "Buck does not start with 80 words. He starts with four phrases and unlocks more as rungs of the skill ladder start working, or one phrase at a time when you teach him.",
    "details": [
-    "Level 0: the four starting phrases, hello, ready, pay_me and rest. Level 2: the thirteen everyday phrases. Level 4: the 44 root words. Level 6: all 80 words and every named phrase.",
+    "Level 0: the four starting phrases, hello, yes, no and rest. Level 2: the thirteen everyday phrases. Level 4: the 40 root words. Level 6: all 80 words and every named phrase. Numbers are do re mi fa so la (1–6) and ti (lots), pinned to C5–B5. The hidden syllables were taken from the reserved neutral pool in order (spare 0m.): do=a5 523.25 Hz, re=o5 587.33 Hz, mi=bo5 659.25 Hz, fa=i5 698.46 Hz, so=bi5 783.99 Hz, la=u5 880.00 Hz, ti=bu5 987.77 Hz. AEO, GEO, SEO, template, report and audit are English on screen, not Quackish words.",
     "His level is the highest of rungs 0, 2, 4 and 6 that is marked as working in buck/skills.json.",
     "teach unlocks one named phrase ahead of its level. This is the concept's 'add one, not the whole dictionary'.",
     "The four starting phrases were chosen for his character: he says yes too fast and he is very interested in being paid.",
@@ -3573,7 +3573,7 @@ window.BUCK_STUDIO = {
     "It sends the line to the control loop as robot.speak, the same call the life layer uses for duck-speak.",
     "It answers with sent, the line, the caption and the mood. sent: true means the control loop accepted the line; it does not mean anyone heard it.",
     "A refusal from the robot is passed on with its reason, for example that the robot has no voice to speak in.",
-    "It needs buck/quackish.json copied beside server.py on the robot. Without it the body tools still work and say explains what is missing.",
+    "It reads buck/quackish.json from the repository when server.py is still in tools/duck-mcp, and otherwise a copy beside server.py. Without either file the body tools still work and say explains what is missing.",
     "The words for 'job done' and 'paid' are refused unless the assistant passes confirmed_by_human, which it should only do when his human has said so in that conversation. The robot has no job list, so this is a prompt to ask, not proof. It does not enforce Buck's vocabulary level; that rule is in the character sheet.",
     "The concept called this the most valuable single build. It turns the human relay into a direct route."
    ],
@@ -3584,7 +3584,7 @@ window.BUCK_STUDIO = {
      "where": "computer"
     },
     {
-     "do": "Copy the server and the word file to the robot",
+     "do": "Copy the server to the robot; the word file rides along only when the server will not be inside the repository",
      "cmd": "scp tools/duck-mcp/server.py buck/quackish.json orangepi@<robot-ip>:duck-mcp/",
      "where": "computer"
     },
@@ -5336,7 +5336,7 @@ window.BUCK_STUDIO = {
    "summary": "duck-mcp is a small server that offers the robot's body to an AI assistant as tools, using the Model Context Protocol. The assistant asks; robotd keeps every safety rule.",
    "details": [
     "Tools in the source: status, look(yaw_deg, pitch_deg), nod(times), shake_head(times), tilt_head(direction), play_sound(tag), rest(deep), wake, phrasebook and say(ids, mood).",
-    "Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. They need buck/quackish.json copied beside the server. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.",
+    "Two tools were added for Buck: phrasebook lists the Quackish word file's IDs, and say speaks a line built from those IDs and returns its caption. From a checkout it reads buck/quackish.json; a server installed outside the repository falls back to a copy beside it. See the entry on the say tool. The README still lists a human-voice say(text) under 'next'.",
     "Deliberately absent: nothing turns the motors on or off, starts a policy or walks. A person does those.",
     "Head gestures are allowed only while the robot stands under its own balance, or while it is resting seated. They are refused when it has fallen, when a servo is at 67 C or more, or when the battery is under 10.8 V. Each refusal says why in plain words the assistant can repeat.",
     "look is limited to 70 degrees left or right and 35 degrees up or down. nod and shake_head take 1 to 4 repeats. play_sound accepts chirp, greet, inquire, coo, alarm and peck.",

@@ -105,16 +105,33 @@ def paid(job: str, amount: float, costs: float = 0.0) -> dict:
     return _event(job, "paid", amount=amount, costs=costs, kept=kept)
 
 
-EARNED = {"ke4": ("job done", ("checked", "paid")), "ko4": ("paid", ("paid",))}
+# `ko4` used to mean paid. In quackish-v2 it means big, and paid is the phrase `ke4 ko1`
+# (done + coin). Only that pair, and `ke4` on its own, are earned. A different word is not.
+EARNED = {"ke4": ("job done", ("checked", "paid"))}
+
+
+def _claims(word_ids):
+    """Earned claims in the id list. `ke4` then `ko1` is paid, which is stricter than job done."""
+    claims, i = [], 0
+    while i < len(word_ids):
+        word = word_ids[i]
+        if word == "ke4" and i + 1 < len(word_ids) and word_ids[i + 1] == "ko1":
+            claims.append(("paid", "paid", ("paid",)))
+            i += 2
+        elif word in EARNED:
+            meaning, needs = EARNED[word]
+            claims.append((word, meaning, needs))
+            i += 1
+        else:
+            i += 1
+    return claims
 
 
 def may_say(word_ids, job: str = ""):
-    """"Job done" and "paid" are earned: None if Buck may say these words, else why not. Only the
-    words on their own count; `ke4 wu4` (break time) is a different word."""
-    for word in word_ids:
-        if word not in EARNED:
-            continue
-        meaning, needs = EARNED[word]
+    """"Job done" and "paid" are earned: None if Buck may say these words, else why not.
+    `ke4` on its own is job done (the job checked or paid). `ke4` followed by `ko1` is the
+    paid phrase and waits until the payment is confirmed. `ko4` is big, and stays sayable."""
+    for word, meaning, needs in _claims(word_ids):
         if not job:
             return f"'{word}' ({meaning}) needs --job: he only says it for a job his human has confirmed"
         entry = jobs().get(job)
