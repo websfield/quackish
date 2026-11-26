@@ -134,14 +134,25 @@ pub fn parse(spec: &str) -> Result<Vec<Token>> {
     for word in spec.split_whitespace() {
         let mut syllable = String::new();
         let mut in_note = false;
-        for c in word.chars() {
+        let chars: Vec<char> = word.chars().collect();
+        let mut i = 0;
+        while i < chars.len() {
+            let c = chars[i];
             if c == '@' {
                 in_note = true;
                 syllable.push(c);
+                i += 1;
                 continue;
             }
-            if in_note && (c.is_ascii_alphanumeric() || c == '.') {
+            // `a5@523.25` keeps its decimal point. `a5@C5.` is a note and then a stop.
+            if in_note && c.is_ascii_alphanumeric() {
                 syllable.push(c);
+                i += 1;
+                continue;
+            }
+            if in_note && c == '.' && chars.get(i + 1).is_some_and(|n| n.is_ascii_digit()) {
+                syllable.push(c);
+                i += 1;
                 continue;
             }
             in_note = false;
@@ -166,6 +177,7 @@ pub fn parse(spec: &str) -> Result<Vec<Token>> {
             } else {
                 syllable.push(c);
             }
+            i += 1;
         }
         if !syllable.is_empty() {
             out.push(syllable_token(&syllable)?);
@@ -714,6 +726,20 @@ mod tests {
             }
         );
         assert!(parse("a5@nope").is_err());
+        // A trailing stop is a pause. A dot inside a raw frequency is not.
+        let stopped = parse("a5@C5.").unwrap();
+        assert_eq!(stopped.len(), 2);
+        assert_eq!(
+            stopped[0],
+            Token::Syllable {
+                tone: 0,
+                vowel: Vowel::Ah,
+                hard: false,
+                hz: Some(523.25)
+            }
+        );
+        assert_eq!(stopped[1], Token::Pause(Pause::Stop));
+        assert_eq!(parse("a5@523.25").unwrap().len(), 1);
         // three syllables is still the laugh length; a note does not raise that cap
         assert_eq!(parse("bu5@B4 bu5@B4").unwrap().len(), 2);
         for seed in [1_u32, 3_764_158_588] {

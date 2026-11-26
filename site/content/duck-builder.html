@@ -424,8 +424,10 @@ function parse(spec) {
   const out = [];
   for (const word of spec.split(/\s+/).filter(Boolean)) {
     let syl = "";
-    for (const c of word) {
-      if (syl.includes("@") && (/[0-9.a-zA-Z]/.test(c))) { syl += c; continue; }
+    for (let i = 0; i < word.length; i += 1) {
+      const c = word[i];
+      if (syl.includes("@") && /[0-9a-zA-Z]/.test(c)) { syl += c; continue; }
+      if (syl.includes("@") && c === "." && i + 1 < word.length && /[0-9]/.test(word[i + 1])) { syl += c; continue; }
       const pause = PAUSES[c];
       if (!pause) { syl += c; continue; }
       if (syl) { out.push(syllable(syl)); syl = ""; }

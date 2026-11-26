@@ -71,6 +71,16 @@ class Language(BuckCase):
         with self.assertRaises(ValueError):
             self.words.caption("he1 he1 he1")
 
+    def test_compose_pins_every_note_in_a_phrase(self):
+        for ids, line in CASES["compose"]:
+            self.assertEqual(self.words.compose(ids), line, ids)
+
+    def test_no_word_is_longer_than_three_syllables(self):
+        cap = CASES["longest_word"]
+        self.assertEqual(quackish.LONGEST_WORD, cap)
+        for w in self.words.words:
+            self.assertLessEqual(len(w["tokens"].split()), cap, w["id"])
+
     def test_captions(self):
         for line, text in CASES["caption"]:
             self.assertEqual(self.words.caption(line), text, line)

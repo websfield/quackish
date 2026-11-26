@@ -37,6 +37,8 @@
   ["hm3 ko1", "3m. 1o!"],
   ["a5", "0a."],
   ["a5@C5", "0a."],
+  ["a5@C5.", "0a. stop"],
+  ["a5@523.25", "0a."],
   ["o5", "0o."],
   ["bo5", "0o!"],
   ["i5", "0i."],
@@ -59,6 +61,11 @@
   ["a5", "a·"],
   ["ke3 . ga1 ma4 , lo4 .", "ke∨. ga¯ ma↘, lo↘."]
  ],
+ "compose": [
+  [["lots_lots"], "bu5@B5 bu5@B5"],
+  [["paid_saved"], "ke4 ko1 ! bu1 ko1 ."]
+ ],
+ "longest_word": 3,
  "not_quackish": [
   "ko1 wu4 ! zzz1",
   "hello there",

@@ -329,6 +329,21 @@ def _resolve_words_file():
 
 
 WORDS_FILE = _resolve_words_file()
+LONGEST_WORD = (3, 2, 1)  # syllables; the laugh is the longest word. _split tries these widths.
+
+
+def copy_drift(repo_path, beside_path):
+    """None if there is no copy beside the server, or that copy equals the repo file.
+    Otherwise the beside file is stale and must not be the one a robot speaks from."""
+    if not os.path.isfile(beside_path) or not os.path.isfile(repo_path):
+        return None
+    with open(repo_path, encoding="utf-8") as f:
+        repo = json.load(f)
+    with open(beside_path, encoding="utf-8") as f:
+        beside = json.load(f)
+    if repo == beside:
+        return None
+    return f"quackish.json beside the server is {beside.get('version')}, the repo file is {repo.get('version')}"
 PUNCTUATION = (",", ".", "?", "!")
 MOODS = ("neutral", "happy", "curious", "coy", "shy", "sleepy", "sad", "surprised")
 LAUGHS = ("ha", "he", "hei", "hi", "xi", "ga", "gua")   # three of one in a row: the voice laughs
@@ -368,7 +383,9 @@ def _split(line, words):
     known = {w["tokens"] for w in words["words"]}
     pieces, out, i = _plain(line).split(), [], 0
     while i < len(pieces):
-        for n in (3, 2, 1):
+        for n in LONGEST_WORD:
+            if n > len(pieces) - i:
+                continue
             chunk = " ".join(pieces[i:i + n])
             if chunk in known or n == 1:
                 out.append(chunk)

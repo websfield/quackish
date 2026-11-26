@@ -1,6 +1,6 @@
 // Written by `python buck/buck.py build`. Do not edit: change the files in buck/ and build again.
 window.BUCK = {
- "built": "2026-11-26T02:33:35Z",
+ "built": "2026-11-26T02:47:02Z",
  "site": {
   "about": "Settings for the public site. This whole file is published. Leave a value empty and the site hides the part that needs it. 'url' is the address of the folder the site is in once it is online; until then it stays empty and the share card has no image.",
   "name": "Buck & Co. Studio",

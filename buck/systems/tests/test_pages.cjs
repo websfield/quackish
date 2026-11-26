@@ -33,6 +33,12 @@ same(words.allowed("he1 ma1", 0, ["thanks"]), null, "a taught phrase is allowed 
 same(words.available(0, ["thanks"]).phrases.length, 5, "a taught phrase is listed");
 same(words.compose(["done", ",", "paid", ",", "wu1_lo1", "!"]), "ke4 , ke4 ko1 , wu1 lo1 !", "compose");
 same(words.compose(["do", "re", "ti"]), "a5@C5 o5@D5 bu5@B5", "compose notes");
+for (const [ids, line] of cases.compose) same(words.compose(ids), line, `compose ${ids}`);
+same(Quack.LONGEST_WORD, cases.longest_word, "three-syllable cap");
+for (const w of words.data.words) {
+  assert.ok(w.tokens.split(/\s+/).length <= cases.longest_word, `${w.id} is longer than ${cases.longest_word}`);
+  checked += 1;
+}
 same(new Set(words.data.words.map((w) => Quack.signature(w.tokens))).size, 80, "80 different sounds");
 same(words.data.words.filter((w) => w.kind === "root").length, 40, "40 root words");
 for (const [id, tokens, note, hz, sig] of cases.notes) {

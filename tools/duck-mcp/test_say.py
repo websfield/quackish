@@ -104,6 +104,38 @@ class SayTest(unittest.TestCase):
         self.assertIn("quackish.json", server.say(["hello"])["why"])
         self.assertIn("quackish.json", server.phrasebook()["error"])
 
+    def test_compose_pins_notes_inside_phrases(self):
+        with open(CASES, encoding="utf-8") as f:
+            cases = json.load(f)
+        for ids, line in cases["compose"]:
+            spoken, _caption = server._line(ids, self.words)
+            self.assertEqual(spoken, line, ids)
+        self.assertEqual(server.LONGEST_WORD, (3, 2, 1))
+        self.assertEqual(max(server.LONGEST_WORD), cases["longest_word"])
+        for w in self.words["words"]:
+            self.assertLessEqual(len(w["tokens"].split()), cases["longest_word"], w["id"])
+
+    def test_a_stale_copy_beside_the_server_is_caught(self):
+        repo = os.path.join(REPO, "buck", "quackish.json")
+        self.assertIsNone(server.copy_drift(repo, os.path.join(HERE, "quackish.json")))
+        with open(repo, encoding="utf-8") as f:
+            fresh = json.load(f)
+        stale = dict(fresh, version="quackish-v1")
+        beside = os.path.join(HERE, "stale-quackish.json")
+        with open(beside, "w", encoding="utf-8") as f:
+            json.dump(stale, f)
+        try:
+            self.assertIn("quackish-v1", server.copy_drift(repo, beside))
+        finally:
+            os.remove(beside)
+        same = os.path.join(HERE, "same-quackish.json")
+        with open(same, "w", encoding="utf-8") as f:
+            json.dump(fresh, f)
+        try:
+            self.assertIsNone(server.copy_drift(repo, same))
+        finally:
+            os.remove(same)
+
     def test_the_phrasebook_lists_every_id(self):
         book = server.phrasebook()
         self.assertEqual(book["phrases"]["yes"], "Yes! I'm on it.")

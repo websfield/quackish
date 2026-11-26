@@ -59,14 +59,23 @@ def parse(line: str) -> list:
     out = []
     for word in line.split():
         syl = ""
-        for c in word:
-            # `a5@523.26`: the dot is part of the frequency, not a full stop.
-            if "@" in syl and (c.isdigit() or c == "." or c.isalpha()):
+        chars = list(word)
+        i = 0
+        while i < len(chars):
+            c = chars[i]
+            # `a5@523.25` keeps its decimal point. `a5@C5.` is a note and then a stop.
+            if "@" in syl and (c.isdigit() or c.isalpha()):
                 syl += c
+                i += 1
+                continue
+            if "@" in syl and c == "." and i + 1 < len(chars) and chars[i + 1].isdigit():
+                syl += c
+                i += 1
                 continue
             pause = PAUSES.get(c)
             if not pause:
                 syl += c
+                i += 1
                 continue
             if syl:
                 out.append(_syllable(syl))
@@ -76,6 +85,7 @@ def parse(line: str) -> list:
                     out[-1]["kind"] = pause
             else:
                 out.append({"type": "pause", "kind": pause})
+            i += 1
         if syl:
             out.append(_syllable(syl))
     laughed, i = [], 0

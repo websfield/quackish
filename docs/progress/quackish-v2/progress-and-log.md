@@ -2,20 +2,32 @@
 
 ## Phase 1 — vocabulary and pinned notes
 
-The word file is `quackish-v2`: 80 words, family meanings, seven solfège number words. Each number word's id is the solfège name; its tokens are a reserved neutral syllable (`a5 o5 bo5 i5 bi5 u5 bu5`, spare signature `0m.`), taken from that pool in order. They are pinned to C5–B5. `say` and `compose` send `syllable@C5`. The synth and the page voice pin that pitch (level envelope only). The say tool reads `buck/quackish.json` from the checkout and falls back to a copy beside `server.py`.
+The word file is `quackish-v2`: 80 words. Number words are solfège ids spoken as hidden neutral syllables taken from the reserved pool in order (spare `0m.`): `do=a5`, `re=o5`, `mi=bo5`, `fa=i5`, `so=bi5`, `la=u5`, `ti=bu5`, pinned to C5–B5. `say` and `compose` send `syllable@C5`. The synth and the page voice pin that pitch with a level envelope only. No word is longer than three syllables.
+
+The say tool reads `buck/quackish.json` from the checkout and falls back to a copy beside `server.py`. A beside-copy that differs from the repo file is reported as stale.
 
 Paid is the phrase `ke4 ko1`. `ko4` means big and is not earned. `ke4` is still job done.
 
 AEO, GEO, SEO, template, report and audit are not Quackish words.
 
-least-confident: the hidden syllables are the reserved signatures in the order the notes listed them, with the hum left spare — the spec named the signature pool and not the spellings. C4 may be thin under the 300 Hz speaker rolloff; `scale_C5.wav` is the doubled-octave render.
+least-confident: the hidden syllables were chosen from the reserved pool in order; the spec named the pool and not the spellings.
+
+### Review
+
+quackreviewer (duckChat), on the C5–B5 revision: four findings and two nits. Fixed in the follow-up commit. Re-review not back yet.
+
+- compose pins notes inside a phrase, not only a single word (`lots_lots`, `paid_saved` in cases.json, checked by the Python, page and say tests)
+- a copy of the word file beside the server is compared with the repo file
+- every word is at most three syllables, and the server's split widths are `(3, 2, 1)`
+- `a5@C5.` is a note plus a stop in Python, JavaScript and Rust; `a5@523.25` keeps the decimal
+- `sounds/src/speak.rs`, `stream.rs` and `main.rs` are listed in `UPSTREAM-CHANGES.md`
 
 ### Evidence
 
-- `python3 -m unittest discover -s buck/systems/tests` · exit 0 · 43 tests, word file sound, 80 unique signatures, note Hz, earned `ke4` / `ke4 ko1`
-- `python3 tools/duck-mcp/test_say.py` · exit 0 · notes travel as `a5@C4` on `robot.speak`; `ko4` is sayable; done and paid wait for the human
-- `node buck/systems/tests/test_pages.cjs` · exit 0 · 213 checks, manual lexicon matches, pinned Hz ignores mood
-- `python3 buck/buck.py check` · exit 0 · 80 words, every word a different sound
-- `python3 buck/buck.py preflight` · exit 0 · buck/web ready to upload, nothing uploaded
-- `cargo +1.91 test -p sounds --lib` · exit 0 · 71 tests, pinned note stays on its pitch (Rust 1.83 cannot parse edition 2024)
-- rendered `/opt/cursor/artifacts/scale_C4.wav` and `scale_C5.wav` · first syllable about 262 Hz and 522 Hz
+- `python3 -m unittest discover -s buck/systems/tests` · exit 0
+- `python3 tools/duck-mcp/test_say.py` · exit 0
+- `node buck/systems/tests/test_pages.cjs` · exit 0
+- `python3 buck/buck.py check` · exit 0
+- `python3 buck/buck.py preflight` · exit 0
+- `cargo +1.91 test -p sounds --lib` · exit 0
+- `cargo +1.91 fmt --all --check` · exit 0

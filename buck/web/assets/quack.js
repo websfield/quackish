@@ -60,8 +60,11 @@
     const out = [];
     for (const word of line.split(/\s+/).filter(Boolean)) {
       let syl = "";
-      for (const c of word) {
-        if (syl.includes("@") && (/[0-9.a-zA-Z]/.test(c))) { syl += c; continue; }
+      for (let i = 0; i < word.length; i += 1) {
+        const c = word[i];
+        // `a5@523.25` keeps its decimal point. `a5@C5.` is a note and then a stop.
+        if (syl.includes("@") && /[0-9a-zA-Z]/.test(c)) { syl += c; continue; }
+        if (syl.includes("@") && c === "." && i + 1 < word.length && /[0-9]/.test(word[i + 1])) { syl += c; continue; }
         const pause = PAUSES[c];
         if (!pause) { syl += c; continue; }
         if (syl) { out.push(syllable(syl)); syl = ""; }
@@ -150,9 +153,9 @@
         if (!hit) throw new Error(`'${id}' is not in the word file`);
         return hit.tokens;
       });
-      return parts.map((p) => {
-        const w = byTokens.get(p);
-        return w && w.note ? `${p}@${w.note}` : p;
+      return parts.join(" ").split(/\s+/).filter(Boolean).map((p) => {
+        const w = byTokens.get(plainPiece(p));
+        return w && w.note && !p.includes("@") ? `${plainPiece(p)}@${w.note}` : p;
       }).join(" ");
     }
 
@@ -439,7 +442,7 @@
     return { play, stop, moods: Object.keys(MOODS), frequencies };
   })();
 
-  const Quack = { parse, signature, words, matches, triage, think, glyph, stage, Voice, esc };
+  const Quack = { parse, signature, words, matches, triage, think, glyph, stage, Voice, esc, LONGEST_WORD };
   root.Quack = Quack;
   if (typeof module !== "undefined" && module.exports) module.exports = Quack;
 })(typeof window !== "undefined" ? window : globalThis);
