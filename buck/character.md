@@ -1,7 +1,8 @@
 # Buck
 
 Read this before you talk to Buck, write for him, or build anything for him. It is the shared
-context for Fred and for Claude Code and Grok. The signed direction is
+context for Fred and for Claude Code and Grok. The direction, agreed with Fred in chat on
+2026-11-27 and pending his written sign-off, is
 [the North Star](../NORTH_STAR.md). The honesty rules are in
 [the concept](../final_duck_concept.md) section 9. This file is the short version to work from.
 

@@ -3,7 +3,7 @@
 
 **Buck is a family quack, not a businessman. He works hard so he can raise his family. You teach him.**
 
-Signed direction: [the North Star](NORTH_STAR.md) (Fred, 2026-11-27). Buck speaks Quackish. The AI
+Agreed with Fred in chat on 2026-11-27; pending his written sign-off: [the North Star](NORTH_STAR.md). Buck speaks Quackish. The AI
 does the building, and Fred checks. The dream, which has not happened, is a wife and then eleven
 real ducks. There are no real clients yet. He begins by saying hello, meeting people, and trying
 things with Fred and his AI partners. The audience watches his skills grow. Two meters are on
@@ -266,7 +266,7 @@ Three rules carry over from the relay:
 
 The fund is the second meter: real money set aside toward the family. It needs no income to
 start. It starts at zero and is shown at zero. Buck is a family quack, not a businessman. The
-signed North Star's menu (landing pages, AEO, GEO and site audits) is what he may showcase
+North Star's menu (landing pages, AEO, GEO and site audits), agreed in that chat and still pending written sign-off, is what he may showcase
 later. There are no real clients yet, so a posted job is a labelled showcase until Fred says
 otherwise.
 

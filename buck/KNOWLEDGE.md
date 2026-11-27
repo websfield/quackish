@@ -247,7 +247,7 @@ One page that says who Buck is, how he talks and the rules for an assistant work
 The robot becomes Buck by loading one JSON file. The Duck Manual's character chapter writes it, including the whole Quackish word list spelled the way a language model has to write it.
 
 - The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.
-- The character text the Duck Manual writes still says he dreams of opening the studio named in the form, says yes before he understands a job, and leaves prices to his human. The signed North Star (2026-11-27) is a family quack. The form has not been changed to match it.
+- The character text the Duck Manual writes still says he dreams of opening the studio named in the form, says yes before he understands a job, and leaves prices to his human. The North Star agreed with Fred in chat on 2026-11-27, pending his written sign-off, is a family quack. The form has not been changed to match it.
 - The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 40 roots, or all 80.
 - Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.
 - The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.

@@ -4,8 +4,8 @@
 > `/create-plan` and `/go` read this file: a feature that hits a **Non-goal** or doesn't advance the
 > **Goal** / **Current focus** gets flagged before any code is written.
 >
-> Signed by Fred on 2026-11-27. Rewrites the 2026-11-22 version from Fred's interview answers,
-> keeping every rule from that version that still holds.
+> Agreed with Fred in chat on 2026-11-27; pending his written sign-off. Rewrites the 2026-11-22
+> version from Fred's interview answers, keeping every rule from that version that still holds.
 
 ## Goal
 Buck is a hard-working little robot duck who speaks fewer than 100 words of Quackish and runs a
@@ -32,7 +32,7 @@ way round.
 - **Clients:** people buying from the product menu, who know Buck is a family quack, not a businessman: he works hard so he can raise his family, the AI does the build, and Fred checks.
 
 ## Where Buck lives
-- Public GitHub https://github.com/coding-quack (repo https://github.com/coding-quack/quackyard). Socials on TikTok and Instagram under the handle gitquack.
+- Public GitHub https://github.com/coding-quack (repo https://github.com/coding-quack/quackyard). Planned handles, not yet confirmed as live accounts: TikTok and Instagram, gitquack.
 
 ## Success looks like
 - **Month one: 1,000 followers** across TikTok and Instagram, counted from the platforms, not estimated.

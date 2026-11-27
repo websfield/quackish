@@ -71,5 +71,20 @@ if (fs.existsSync(manual)) {
     assert.ok(ours, `the manual's ${w.q} is missing from the word file`);
     same(ours.en, w.en, `meaning of ${w.q}`);
   }
+  // Prose captions on the manual are lookups too, not a second word list.
+  const marks = Object.fromEntries(words.data.shapes.map((s) => [s.mark, String(s.tone)]));
+  marks["·"] = "5";
+  const tokensFromShown = (shown) => shown.trim().split(/\s+/).map((p) => {
+    if ([",", ".", "?", "!"].includes(p)) return p;
+    const chars = [...p];
+    const mark = chars[chars.length - 1];
+    assert.ok(marks[mark], `manual quack ${p} has no tone mark`);
+    return chars.slice(0, -1).join("") + marks[mark];
+  }).join(" ");
+  const prose = [...html.matchAll(/<span class="q">([^<]+)<\/span>[^<]{0,40}(?:is|means) “([^”]+)”/g)];
+  same(prose.length, 6, "the manual's prose captions");
+  for (const [, shown, meaning] of prose) same(words.caption(tokensFromShown(shown)), meaning, `manual caption ${shown}`);
+  assert.ok(!html.includes("Pay me, please?"), "the manual does not invent a pay-me caption");
+  checked += 1;
 }
 console.log(`OK: ${checked} checks`);
