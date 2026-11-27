@@ -1,6 +1,8 @@
 # Claude's duck concept: Buck, Quackish, and a duck that earns on camera
 
-> **Status: an input to [the final concept](final_duck_concept.md), which is the agreed direction.**
+> **Superseded as direction.** Fred signed [the North Star](NORTH_STAR.md) on 2026-11-27: Buck is a family quack, not a businessman. He works hard so he can raise his family, the AI does the build, and Fred checks. This file stays as the earlier proposal.
+>
+> **Status: an input to [the final concept](final_duck_concept.md).**
 > This document is still the reference for two things: the full Quackish tables in section 2, and the
 > ranked ways of earning in section 3. Where the two differ, the final concept wins:
 >

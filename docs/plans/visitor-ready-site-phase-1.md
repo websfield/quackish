@@ -27,6 +27,8 @@ Eleven production rows are one phase because eight of them are one visitor outco
 - Each `@font-face`: `font-family: "Archivo"`, `font-weight: 100 900`, `font-stretch: 62% 125%`, `font-display: swap`, `src: url("fonts/<file>") format("woff2")`, with `font-style: normal` or `italic`. The path is relative to `buck.css`, so it resolves for the studio pages too.
 
 ## The copy (pinned; every sentence has its source)
+
+> The character sentences below are what this phase shipped. Fred signed `NORTH_STAR.md` on 2026-11-27: Buck is a family quack, not a businessman. The live page follows the North Star.
 `#meet`, static HTML:
 - Heading: "Meet Buck"
 - "Buck is a small robot duck with a big plan: to open his own studio." (`buck/character.md`, *Who he is*: "a small robot duck with an oversized ambition: to open his own studio")

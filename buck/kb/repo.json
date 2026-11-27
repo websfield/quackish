@@ -406,7 +406,7 @@
     ],
     "status": "exists",
     "tested": "The README lists 3S LiPo 1500 mAh and 3S LiHV 2800 mAh as in daily use; nothing was run on a robot in this session.",
-    "for_buck": "Buck calls the charging dock the Executive Lounge, and half an hour per pack is the real length of a recording session.",
+    "for_buck": "Half an hour per pack is the real length of a recording session.",
     "related": [
       "pdb-imu-board",
       "robotd",

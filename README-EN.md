@@ -96,10 +96,10 @@ flowchart TB
 
 ## Create a duck character
 
-**Buck** is this repository's worked example of a character: a small robot duck learning to run a
-business, one quack at a time. He speaks Quackish, an 80-word language built only from sounds the
+**Buck** is this repository's worked example of a character: a family quack who works so he can
+raise a family, one quack at a time. He speaks Quackish, an 80-word language built only from sounds the
 robot's voice can make, so every quack has a meaning and can be subtitled. He starts with four
-phrases and learns one new thing at a time, with his human, Codex and Claude.
+phrases and learns one new thing at a time. The AI does the build, and Fred checks.
 
 - [`buck/`](buck/README.md) is the current work: a step-by-step guide, an on-screen prototype, a
   public site, a toolbox and a knowledge base. Run `python buck/buck.py build`, then open
