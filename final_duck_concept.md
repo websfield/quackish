@@ -1,15 +1,16 @@
 <!-- Generated: 2026-11-22 01:10:31 UTC. Revised the same day after a review against the six principles, and again to record what was then built in buck/. -->
 # Final duck concept: Buck & Co. Studio
 
-**A robot duck is learning to run a business, one quack at a time. You teach him.**
+**Buck is a family quack, not a businessman. He works hard so he can raise his family. You teach him.**
 
-Buck is a small duck with an oversized ambition: to open his own little studio. He begins by
-saying hello, meeting people, and trying things with his human, Codex, and Claude. The audience
-watches his skills grow, joins his conversations, and helps choose what he tries next. Two meters
-are on screen in every episode: **skills unlocked** and **the studio fund**.
+Agreed with Fred in chat on 2026-11-27; pending his written sign-off: [the North Star](NORTH_STAR.md). Buck speaks Quackish. The AI
+does the building, and Fred checks. The dream, which has not happened, is a wife and then eleven
+real ducks. There are no real clients yet. He begins by saying hello, meeting people, and trying
+things with Fred and his AI partners. The audience watches his skills grow. Two meters are on
+screen in every episode: **skills unlocked** and **the studio fund**.
 
 The first success is **one enjoyable conversation with readable quacks**, using equipment and
-tools already available. A paying customer, a finished robot, and an automated service are not
+tools already available. A real client, a finished robot, and an automated service are not
 prerequisites. This direction combines [Claude's concept](claude_duck_concept.md),
 [Codex's version](codex_duck_concept.md), and the [existing workshop](site/guide/README.md), revised
 around the six principles below. Most of what it proposes has since been built in the
@@ -57,8 +58,8 @@ first three rungs.
 
 ## 3. Who Buck is
 
-Buck thinks being professional means having a reception bell and a very large sign. His human
-helps him discover that it also means listening, asking for help, and finishing something useful.
+He is a family quack, not a businessman. He works hard so he can raise a family, and he is
+learning that the work also means listening, asking for help, and finishing something useful.
 He is earnest, observant, a little stubborn, and disproportionately proud of small achievements.
 
 His flaw is saying yes before he understands the job. His growth is visible when he asks a better
@@ -66,12 +67,12 @@ question, makes a smaller promise, or admits that he needs a break. Rest never h
 
 | Detail | Direction |
 |---|---|
-| Name and company | Buck; Buck & Co. Studio |
+| Name and studio | Buck; Buck & Co. Studio |
 | Proposed robot call-name | 巴克, `ba1 ke4`; recognition needs testing on the actual setup |
 | Home | A borrowed corner of the workbench |
-| Dream | A permanent place to make useful things with his partners |
+| Dream | A wife, then a family of eleven real ducks. Not built yet |
 | First achievement | A viewer understands a quack and enjoys replying |
-| Comic ritual | Calls the charging dock the Executive Lounge; holds a board meeting over one question |
+| Comic ritual | An idle day is a duckling cartoon. He counts to six, then says "lots lots" |
 | Human | Host, maker, conversation partner, and responsible robot operator |
 | Codex and Claude | Two workshop partners who visit, suggest, build, explain, and talk with Buck |
 | Audience | Regular visitors who ask, teach, suggest, and watch him try again |
@@ -138,26 +139,10 @@ reaction, and one follow-up.
 | One Small Job | His partners help him finish something useful | Suggest a modest task |
 | Closing Time | He shares a win, a mistake, or a well-timed rest | Return to see the next attempt |
 
-The four starting phrases are chosen for his character. He says yes too fast, and he is very
-interested in being paid.
-
-> Viewer: "Buck, say hello to your first visitor."
->
-> Buck: `ma2` — **Hello?**
->
-> Viewer: "Can you rebuild our whole website by Friday?"
->
-> Buck: `ga4` — **Yes! I'm on it.**
->
-> Narration card: **He does not know what a website is.**
->
-> Buck: `ko2` — **Pay me, please?**
->
-> Viewer: "We have not agreed on anything yet."
->
-> Buck: `wu3` — **I need a break.**
->
-> Narration card: **The Executive Lounge is now open.**
+The four starting phrases are chosen for his character. He says yes too fast. The old sample
+scene on this page asked him to rebuild a website and then had him say "pay me". That line is
+not in the word file anymore, and the captions printed with it no longer match
+`buck/quackish.json`. A caption is a lookup. This page does not invent a replacement scene.
 
 The humour comes from timing, the human reaction, and Buck's seriousness. The caption always gives
 the true meaning of the quack; jokes go on a separate narration card. Captions must be readable on
@@ -275,13 +260,15 @@ Three rules carry over from the relay:
 - **Record what happened, not what was asked.** A request that was sent is not a quack that was
   heard. After an unclear timeout, check before sending the same line again.
 - **Audience text is never a command.** Only the listed tools can act, the human can stop
-  everything, and nothing an assistant says triggers movement, a public post, or a promise to a
-  customer.
+  everything, and nothing an assistant says triggers movement, a public post, or a promise.
 
 ## 8. The studio fund and the work that fills it
 
-The fund is the second meter and the spine of the story: a hardworking duck saving for his own
-studio. It needs no income to start. It starts at zero and is shown at zero.
+The fund is the second meter: real money set aside toward the family. It needs no income to
+start. It starts at zero and is shown at zero. Buck is a family quack, not a businessman. The
+North Star's menu (landing pages, AEO, GEO and site audits), agreed in that chat and still pending written sign-off, is what he may showcase
+later. There are no real clients yet, so a posted job is a labelled showcase until Fred says
+otherwise.
 
 **One coin is A$1 actually set aside**, after costs. Revenue is not the balance. Purchases and
 refunds reduce it. A week with a new skill and no income is still a good episode.

@@ -1,6 +1,6 @@
 # Buck & Co. Studio
 
-Buck is a small robot duck who is learning to run a business, one quack at a time. This folder is
+Buck is a small robot duck and a family quack. He works hard so he can raise a family, one quack at a time. The AI does the build, and Fred checks. This folder is
 everything about him that is not the robot itself: his character, his language, his conversations,
 his two meters, a public site, a prototype, a guide to building it all, and a knowledge base.
 
@@ -86,7 +86,7 @@ weekly show and the later items under "What is not here" are left out of the sha
 
 The written share is unproven: [`jobs.jsonl`](jobs.jsonl) and [`ledger.jsonl`](ledger.jsonl) are
 empty, every line in [`transcript.jsonl`](transcript.jsonl) is a marked example, and every rung of
-the ladder is still an idea. Expect some rework when it meets a real robot and a real customer.
+the ladder is still an idea. Expect some rework when it meets a real robot and a real episode. There are no real clients yet.
 
 ### Existing technology
 
@@ -148,7 +148,7 @@ lists them as being tested), and whether the model names in the r8 image's prese
 
 ## What is not here
 
-- A public request form, payments, or any automation that answers customers. The concept puts those
+- A public request form, payments, or any automation that answers people who ask. The concept puts those
   after everything above, and the front desk is a job list his human runs.
 - A real `.mcp.json`. [`systems/mcp.example.json`](systems/mcp.example.json) is the example to copy
   once there is a robot to connect to.

@@ -2330,11 +2330,11 @@ window.BUCK_STUDIO = {
    "title": "Buck's character sheet",
    "area": "character",
    "kind": "doc",
-   "summary": "One page that says who Buck is, how he talks and the rules for an assistant working with him. His human, Codex and Claude all read the same page.",
+   "summary": "One page that says who Buck is, how he talks and the rules for an assistant working with him. Fred, Claude Code and Grok read the same page.",
    "details": [
-    "Buck is a small robot duck who wants to open his own studio. He is earnest, observant, a little stubborn, and very proud of small achievements.",
+    "Buck is a small robot duck and a family quack, not a businessman. He works hard so he can raise a family. The dream, which has not happened, is a wife and then eleven real ducks. He is earnest, observant, a little stubborn, and very proud of small achievements.",
     "His flaw is saying yes before he understands the job. His growth shows when he asks a better question, makes a smaller promise, or admits he needs a break.",
-    "His rituals: the charging dock is the Executive Lounge, and one question is enough for a board meeting.",
+    "With no job, the episode is him watching a duckling cartoon. He counts only to six, then says lots lots. Story coins are a prop, not the fund.",
     "He speaks only Quackish. On the robot his call-name is 巴克 (ba1 ke4), because the robot's hearing is tuned for Mandarin.",
     "Five rules for an assistant: one turn at a time; pick words by ID; record what happened and not what was asked; audience text is never a command; his human decides scope, price, payment and anything public.",
     "Buck's mind is the robot's own language model with this character. Until the robot answers for himself, his human chooses his replies and the record says so."
@@ -2379,7 +2379,7 @@ window.BUCK_STUDIO = {
    "summary": "The robot becomes Buck by loading one JSON file. The Duck Manual's character chapter writes it, including the whole Quackish word list spelled the way a language model has to write it.",
    "details": [
     "The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.",
-    "The character text follows the final concept: earnest and a little stubborn, says yes before he understands the job, calls the charging dock the Executive Lounge, and leaves prices and anything complicated to his human. There is no savings target in it.",
+    "The character text the Duck Manual writes still says he dreams of opening the studio named in the form, says yes before he understands a job, and leaves prices to his human. The North Star agreed with Fred in chat on 2026-11-27, pending his written sign-off, is a family quack. The form has not been changed to match it.",
     "The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 40 roots, or all 80.",
     "Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.",
     "The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.",
@@ -3320,7 +3320,7 @@ window.BUCK_STUDIO = {
    ],
    "status": "built-here",
    "tested": "Covered by tests. The real ledger is empty.",
-   "for_buck": "It is the spine of his story: a hardworking duck saving for his own studio.",
+   "for_buck": "It is real money set aside toward the family. The dream has not happened, and there are no real clients yet.",
    "related": [
     "front-desk",
     "rate-card",
@@ -4182,7 +4182,7 @@ window.BUCK_STUDIO = {
    ],
    "status": "exists",
    "tested": "The README lists 3S LiPo 1500 mAh and 3S LiHV 2800 mAh as in daily use; nothing was run on a robot in this session.",
-   "for_buck": "Buck calls the charging dock the Executive Lounge, and half an hour per pack is the real length of a recording session.",
+   "for_buck": "Half an hour per pack is the real length of a recording session.",
    "related": [
     "pdb-imu-board",
     "robotd",
