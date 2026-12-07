@@ -81,7 +81,7 @@ def balance(entries: list = None) -> float:
 
 
 def fund_add(amount: float, what: str, job: str = "") -> dict:
-    """A positive amount is money set aside; a negative one is a purchase or a refund."""
+    """A positive amount is money set aside; a negative one is a purchase or money spent."""
     if not what.strip():
         raise ValueError("say what the money is for")
     if amount == 0:

@@ -31,7 +31,7 @@ lang: en
     <a href="#path">2 · Build path</a>
     <a href="#character">3 · Buck's character</a>
     <a href="#language">4 · Quackish</a>
-    <a href="#business">5 · The studio fund</a>
+    <a href="#jobs">5 · The family fund</a>
     <a href="#robot">6 · On the robot</a>
   </nav>
 
@@ -176,8 +176,8 @@ lang: en
     </div>
   </section>
 
-  <section class="dm-section" id="business" aria-labelledby="business-title">
-    <h2 id="business-title">5 · The studio fund and the work that fills it</h2>
+  <section class="dm-section" id="jobs" aria-labelledby="jobs-title">
+    <h2 id="jobs-title">5 · The family fund and the jobs that fill it</h2>
     <p>Buck is a family quack, saving toward a family that has not been built. The fund needs no income to begin: <strong>the fund starts at zero and is shown at zero</strong>. A week with a new skill and no job is still a good week. There are no real clients yet. This chapter says what counts as a coin, what he may take on, and what goes straight to his human. Nothing on this page takes real requests or money.</p>
 
     <div class="dm-cols">
@@ -185,29 +185,29 @@ lang: en
         <h3>The two meters</h3>
         <ul>
           <li><b>Skills unlocked.</b> A ladder of eight rungs that follows what the robot can already do, one new thing at a time. A rung counts when he can do it again in the same conditions.</li>
-          <li><b>The studio fund.</b> One coin is one unit of real money actually set aside, after costs. Revenue is not the balance, and purchases and refunds reduce it.</li>
+          <li><b>The family fund.</b> One coin is one unit of real money actually set aside, after costs. Revenue is not the balance, and what is spent reduces it.</li>
         </ul>
       </article>
       <article>
-        <h3>The first paid offers</h3>
+        <h3>The job menu</h3>
         <ul>
-          <li><b>A personal greeting.</b> One named greeting, up to 15 seconds, with captions.</li>
-          <li><b>Buck Meets Your Thing.</b> One product, one 15 to 30 second clip, an agreed script, one round of changes. He inspects it and quacks. The caption is the looked-up meaning of that quack.</li>
+          <li><b>A landing page, AEO, GEO, or a site audit.</b> Templated work. Pay what you want: $1 to $6, or lots lots. It goes to the family fund.</li>
+          <li><b>A personal greeting</b> and <b>a short clip</b> stay as smaller practice offers, on the same terms. The caption on a clip is the looked-up meaning of the quack.</li>
         </ul>
-        <p>Offer one of these only when people ask for something you can reliably make. Small websites made with Codex or Claude stay learning projects.</p>
+        <p>There are no real clients yet. A posted job is a labelled showcase until Fred says otherwise. Small custom websites stay learning projects.</p>
       </article>
       <article>
         <h3>Standard: Buck's</h3>
         <ul>
           <li>One bounded item from the offers above.</li>
-          <li>His human still agrees the scope and the price, checks the work, confirms the payment and releases the result.</li>
-          <li>He says “job done” (<span class="q">ke↘</span>) only for work his human has checked, and “paid” (<span class="q">ko↘</span>) only for a payment his human has confirmed.</li>
+          <li>Fred agrees the scope and the amount ($1 to $6, or lots lots), checks the work, confirms the payment and releases the result. The money goes to the family fund.</li>
+          <li>He says “Job done.” (<span class="q">ke↘</span>) only for work Fred has checked, and “Paid.” (<span class="q">ke↘ ko¯</span>) only for a payment Fred has confirmed.</li>
         </ul>
       </article>
       <article>
         <h3>Complicated: straight to his human</h3>
         <ul>
-          <li>A custom price, a contract or exclusivity.</li>
+          <li>An amount outside $1 to $6 or lots lots, a contract, or exclusivity.</li>
           <li>Anything live, or away from the workbench.</li>
           <li>Several brands, or an ongoing arrangement.</li>
           <li>A subject that needs care: alcohol, health claims, things for children.</li>
@@ -215,7 +215,7 @@ lang: en
         </ul>
       </article>
     </div>
-    <p class="dm-note"><strong>Where this is built.</strong> The repository's <code>buck</code> folder has the job list and the fund as tools (<code>python buck/buck.py desk</code> and <code>python buck/buck.py fund</code>), and its prototype walks a request through the desk in the browser. Start with an inbox you already have and that job list; a public request form comes much later. Time each part of the first few jobs before you set a lasting price.</p>
+    <p class="dm-note"><strong>Where this is built.</strong> The repository's <code>buck</code> folder has the job list and the fund as tools (<code>python buck/buck.py desk</code> and <code>python buck/buck.py fund</code>), and its prototype walks a request through the desk in the browser. Start with an inbox you already have and that job list; a public request form comes much later. The amount is pay what you want, $1 to $6 or lots lots, into the family fund.</p>
 
     <h3 id="roi-title">Later: which work to offer next</h3>
     <p>When real requests arrive, this ranking suggests what to add. Change any number and it updates. <strong>The numbers are starting guesses, not market data</strong>: replace them with what your first jobs show.</p>
@@ -369,7 +369,7 @@ const BY_Q = new Map(WORDS.map((w) => [w.q, w]));
 const ROOT_BY_ID = new Map(ROOTS.map((r) => [r.id, r]));
 const PARTICLE_ZH = new Map(PARTICLES.map((p) => [p.q, p.zh]));
 const NOTE_ZH = new Map(NOTES.map((n) => [n.q, n.zh]));
-const PRESETS = [["ga4 !", "Yes! I'm on it!"], ["ga4 ni1 bu4 bu4 lo1", "Go. Build a site."], ["ti4 ma4 , bu4 bu4 lo1 !", "Team, build a site!"], ["bu3 , bu4 , ke3", "Bad. Fix. Again."], ["he1 he1", "Love."], ["a5 o5 bo5 i5 bi5 u5 bu5", "One, two, three, four, five, six, lots."]];
+const PRESETS = [["ga4", "Yes! I'm on it."], ["ga4 ni1 bu4 bu4 lo1", "Go. Build a site."], ["ti4 ma4 , bu4 bu4 lo1 !", "the team, fix a site!"], ["bu3 , bu4 , ke3", "Bad. Fix. Again."], ["he1 he1", "love"], ["a5 o5 bo5 i5 bi5 u5 bu5", "one two three four five six lots"]];
 // What he may say before he has the whole table: levels 0 and 2 of buck/quackish.json, the one word
 // file. This page keeps a copy; buck/systems/tests/test_pages.cjs fails if the two disagree.
 const STARTING = ["ma2", "ga4", "hm3", "wu4"];

@@ -23,7 +23,7 @@ AREAS = {
     "voice-language": "Voice and language",
     "show": "The show and the public site",
     "assistants": "Codex and Claude",
-    "business": "Fund and front desk",
+    "jobs": "Jobs and the family fund",
     "robot-body": "Robot: body",
     "robot-software": "Robot: software",
     "build-tools": "Build and bring-up tools",

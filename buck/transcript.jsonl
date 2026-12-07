@@ -6,4 +6,4 @@
 {"turn":"002","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"no","tokens":"hm3","text":"No.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"shy","session":"example","example":true}
 {"turn":"003","at":"2026-11-22T00:00:00Z","from":"viewer","to":"buck","text":"We have not agreed on anything yet.","session":"example","example":true}
 {"turn":"003","at":"2026-11-22T00:00:00Z","from":"buck","to":"viewer","phrase_id":"rest","tokens":"wu4","text":"Rest, sleep.","chosen_by":"human","played":"text_only","words":"quackish-v2","mood":"sleepy","session":"example","example":true}
-{"turn":"003","at":"2026-11-22T00:00:00Z","from":"narrator","text":"The Executive Lounge is now open.","session":"example","example":true}
+{"turn":"003","at":"2026-11-22T00:00:00Z","from":"narrator","text":"The nest is open.","session":"example","example":true}

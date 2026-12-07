@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -224,7 +225,7 @@ class Conversation(BuckCase):
     def test_a_relayed_exchange(self):
         buck.main(["hear", "claude", "Ready", "for", "another", "attempt?"])
         buck.main(["say", "rest", "--played", "text_only"])
-        buck.main(["card", "The Executive Lounge is now open."])
+        buck.main(["card", "The nest is open."])
         ask, reply, card = transcript.read()
         self.assertEqual((ask["turn"], reply["turn"], card["turn"]), ("001", "001", "001"))
         self.assertEqual((reply["to"], reply["phrase_id"], reply["tokens"], reply["text"]),
@@ -428,6 +429,139 @@ class Site(WebCase):
                        {"video_url": "https://video.example/@buck/1?t=3"}):
             store.write_json("site.json", {**original, **change})
             self.assertEqual(site_problems(), [], change)
+
+
+# Buck-facing copy: what a visitor, the manual, the knowledge base or the front desk says.
+# Matcher patterns (ratecard keywords and forward-rule patterns) are not copy. Superseded
+# proposal documents are not this voice. quackish.json is the vocabulary and is not scanned.
+BANNED_BUSINESS = ("refund", "negotiat", "haggl", "executive", "lounge", "invoice", "pay me")
+FACING_FILES = (
+    "brain.json", "site.json", "guide.json", "character.md", "transcript.jsonl",
+    "KNOWLEDGE.md", "kb/buck.json", "web/index.html", "web/assets/site.js", "web/assets/data.js",
+)
+
+
+def _shown_tokens(words, shown: str):
+    marks = {s["mark"]: str(s["tone"]) for s in words.data["shapes"]}
+    marks["·"] = "5"
+    out = []
+    for piece in shown.strip().split():
+        if piece in {",", ".", "?", "!"}:
+            out.append(piece)
+            continue
+        mark = piece[-1]
+        if mark not in marks:
+            raise ValueError(f"no tone mark on {piece}")
+        out.append(piece[:-1] + marks[mark])
+    return " ".join(out)
+
+
+class FamilyQuack(BuckCase):
+    """MP1 and MB1 for the family-quack cleanup. Both fail while the site still teaches a
+    meaning the word file does not have, or still speaks in the old business voice."""
+
+    def test_mp1_captions_and_phrases_stay_inside_v2(self):
+        problems = []
+        brain = json.loads((BUCK / "brain.json").read_text(encoding="utf-8"))
+        for intent in brain["intents"] + [brain["fallback"]] + brain["desk"]:
+            for reply in intent["replies"]:
+                try:
+                    caption = self.words.caption(reply["say"])
+                except ValueError as error:
+                    problems.append(f"brain {intent['id']} {reply['say']}: {error}")
+                    continue
+                if caption != reply["text"]:
+                    problems.append(f"brain {intent['id']} {reply['say']}: {caption!r} != {reply['text']!r}")
+        transcript = (BUCK / "transcript.jsonl").read_text(encoding="utf-8")
+        for raw in transcript.split("\n"):
+            if not raw.strip():
+                continue
+            line = json.loads(raw)
+            if line.get("from") == "buck" and line.get("tokens"):
+                try:
+                    caption = self.words.caption(line["tokens"])
+                except ValueError as error:
+                    problems.append(f"transcript {line.get('turn')}: {error}")
+                    continue
+                if caption != line.get("text"):
+                    problems.append(f"transcript {line.get('turn')}: {caption!r} != {line.get('text')!r}")
+        manual = (BUCK.parent / "site/content/duck-builder.html").read_text(encoding="utf-8")
+        pairings = re.findall(
+            r'<span class="q">([^<]+)</span>[^<]{0,80}(?:is|means) “([^”]+)”', manual)
+        pairings += [(shown, meaning) for meaning, shown in re.findall(
+            r'“([^”]+)”\s*\(<span class="q">([^<]+)</span>\)', manual)]
+        presets = json.loads(re.search(r"const PRESETS = (\[.*?\]);", manual, re.S).group(1))
+        for shown, meaning in pairings:
+            try:
+                caption = self.words.caption(_shown_tokens(self.words, shown))
+            except ValueError as error:
+                problems.append(f"manual {shown}: {error}")
+                continue
+            if caption != meaning:
+                problems.append(f"manual {shown}: {caption!r} != {meaning!r}")
+        for line, meaning in presets:
+            try:
+                caption = self.words.caption(line)
+            except ValueError as error:
+                problems.append(f"preset {line}: {error}")
+                continue
+            if caption != meaning:
+                problems.append(f"preset {line}: {caption!r} != {meaning!r}")
+        concept = (BUCK.parent / "final_duck_concept.md").read_text(encoding="utf-8")
+        rows = re.findall(r"^\| `([^`]+)` \| `([^`]+)` \| ([^|]+?) \|", concept, re.M)
+        everyday = {p["id"]: p for p in self.words.phrases if p["level"] <= 2}
+        if {row[0] for row in rows} != set(everyday):
+            problems.append("concept phrase table is not the v2 phrases of level 0 and 2")
+        for phrase_id, tokens, english in rows:
+            phrase = self.words.phrase_by_id.get(phrase_id)
+            if phrase is None:
+                problems.append(f"concept {phrase_id}: not a phrase in quackish.json")
+                continue
+            if phrase["tokens"] != tokens or phrase["text"] != english.strip():
+                problems.append(f"concept {phrase_id}: table {tokens!r} {english.strip()!r} "
+                                f"!= {phrase['tokens']!r} {phrase['text']!r}")
+        self.assertEqual(problems, [])
+
+    def test_the_pitch_row_uses_a_root_that_has_every_tone(self):
+        # ga has no rising tone. The old pitch row asked for it and the thrown error
+        # stopped the job menu, the conversation log and the footer from being drawn.
+        site = (BUCK / "web/assets/site.js").read_text(encoding="utf-8")
+        self.assertNotIn("ga${s.tone}", site)
+        tones = [s["tone"] for s in self.words.data["shapes"]]
+        complete = [r["id"] for r in self.words.data["roots"]
+                    if all(f"{r['id']}{tone}" in self.words.by_id for tone in tones)]
+        self.assertTrue(complete)
+        self.assertIn("shapes.every", site)
+
+    def test_mb1_buck_facing_copy_blocks_business_terms(self):
+        problems = []
+        for name in FACING_FILES:
+            text = (BUCK / name).read_text(encoding="utf-8")
+            problems += _banned_hits(name, text)
+        concept = BUCK.parent / "final_duck_concept.md"
+        problems += _banned_hits(concept.name, concept.read_text(encoding="utf-8"))
+        manual = BUCK.parent / "site/content/duck-builder.html"
+        problems += _banned_hits(manual.name, manual.read_text(encoding="utf-8"))
+        card = json.loads((BUCK / "ratecard.json").read_text(encoding="utf-8"))
+        facing = [card.get("about", "")]
+        facing += [o["name"] + "\n" + o["what"] for o in card["offers"]]
+        facing += [r["public"] for r in card["forward_rules"] if r.get("public")]
+        problems += _banned_hits("ratecard.json public copy", "\n".join(facing))
+        self.assertEqual(problems, [])
+
+
+def _banned_hits(name: str, text: str) -> list:
+    low = text.lower()
+    hits = []
+    for term in BANNED_BUSINESS:
+        start = 0
+        while True:
+            found = low.find(term, start)
+            if found < 0:
+                break
+            hits.append(f"{name}:{text.count(chr(10), 0, found) + 1}: {term}")
+            start = found + len(term)
+    return hits
 
 
 if __name__ == "__main__":

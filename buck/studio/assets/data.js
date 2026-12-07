@@ -1860,12 +1860,12 @@ window.BUCK_STUDIO = {
         "where": "computer"
        },
        {
-        "text": "If it says standard, agree the scope, the price, the delivery date and how the result may be used, in writing, with the customer. Then accept it.",
-        "cmd": "python buck/buck.py desk accept J001 --scope \"one 20 second clip, one round of changes\" --price 250",
+        "text": "If it says standard, agree the scope and the amount the client chooses: $1 to $6, or lots lots. It goes to the family fund. Then accept it.",
+        "cmd": "python buck/buck.py desk accept J001 --scope \"one landing page\" --price 6",
         "where": "computer"
        },
        {
-        "text": "Do the work with your partners and time each part. The prices in the rate card are guesses until you have.",
+        "text": "Do the work with your partners. The amount is what the client chose, $1 to $6 or lots lots, and it goes to the family fund.",
         "cmd": "buck/ratecard.json",
         "where": "computer"
        },
@@ -1914,8 +1914,8 @@ window.BUCK_STUDIO = {
         "then": "It waits for desk check and desk paid. Those are yours to give, and they are what make the words true."
        },
        {
-        "if": "A customer wants a refund",
-        "then": "Add a negative entry: python buck/buck.py fund -250 \"refund for J001\". The fund is what is really set aside."
+        "if": "A job cost more than it brought in",
+        "then": "Add a negative entry for what was spent: python buck/buck.py fund -4.50 \"paper for the sign\". The fund is what is really set aside."
        },
        {
         "if": "You are selling under the robot project's name",
@@ -2379,7 +2379,7 @@ window.BUCK_STUDIO = {
    "summary": "The robot becomes Buck by loading one JSON file. The Duck Manual's character chapter writes it, including the whole Quackish word list spelled the way a language model has to write it.",
    "details": [
     "The file sets name 巴克, name_pinyin 'ba1 ke4', a description, his character in the first person, his speaking style, example replies, and two dials: lively and talkative.",
-    "The character text the Duck Manual writes still says he dreams of opening the studio named in the form, says yes before he understands a job, and leaves prices to his human. The North Star agreed with Fred in chat on 2026-11-27, pending his written sign-off, is a family quack. The form has not been changed to match it.",
+    "The character text the Duck Manual writes still says he dreams of opening the studio named in the form, says yes before he understands a job, and leaves prices to his human. The North Star, signed off by Fred in chat on 2026-11-28, is a family quack. The form has not been changed to match it.",
     "The word list goes into the express_style field, so the online language model learns to answer in Quackish. Each word is given as a Chinese character that the robot's pinyin step turns back into the right quack. The list is limited to the vocabulary level you choose: four phrases, thirteen, the 40 roots, or all 80.",
     "Leave name_aliases empty. The loader has a bug that splits each alternative spelling into single characters, which would make him answer to stray syllables.",
     "The loader refuses a field name it does not know, so a typo stops the service with a clear error and does not fall back silently.",
@@ -3085,7 +3085,7 @@ window.BUCK_STUDIO = {
    "details": [
     "Each intent has keywords and a ladder of replies. The first intent with a matching keyword wins, and Buck uses the richest reply his vocabulary level allows.",
     "A reply has the quack, its caption, a mood, a head gesture and sometimes a narration card.",
-    "The replies carry his character: at level 0 he answers thanks with 'Pay me, please?' because it is the closest of his four phrases; at level 2 he can say thank you.",
+    "The replies carry his character: at level 0 he answers thanks with 'Yes! I'm on it.' because it is the closest of his four phrases; at level 2 he can say thank you.",
     "A keyword matches a whole word or phrase. One ending in * matches any word that starts with it.",
     "Every line it can say is a named phrase in the word file, so its caption is fixed there and a rehearsal's record passes the transcript's caption check. The build refuses a reply that is not one, or that sits above its stated level.",
     "It is not Buck deciding for himself. That starts when the robot's own model, with his persona, writes the reply."
@@ -3280,12 +3280,12 @@ window.BUCK_STUDIO = {
   {
    "id": "studio-fund",
    "title": "The studio fund",
-   "area": "business",
+   "area": "jobs",
    "kind": "data",
-   "summary": "The second meter: real money actually set aside for Buck's studio, after costs. It starts at zero and is shown at zero.",
+   "summary": "The second meter: real money actually set aside for the family, after costs. It starts at zero and is shown at zero.",
    "details": [
     "One coin is one unit of the currency in the rate card (A$ as shipped) that has really been set aside.",
-    "Revenue is not the balance. The desk's paid step adds what is left after costs; purchases and refunds are negative entries.",
+    "Revenue is not the balance. The desk's paid step adds what is left after costs; what is spent is a negative entry.",
     "The entries are in buck/ledger.jsonl, one line each, with a date, an amount, what it was for, and the job if there was one.",
     "Only the balance is published. The entries can name customers, so they stay private.",
     "It needs no income to start, and a week with a new skill and no income is still a good week.",
@@ -3303,7 +3303,7 @@ window.BUCK_STUDIO = {
      "where": "computer"
     },
     {
-     "do": "Record a purchase or a refund",
+     "do": "Record a cost",
      "cmd": "python buck/buck.py fund -4.50 \"paper for the sign\"",
      "where": "computer"
     }
@@ -3331,14 +3331,14 @@ window.BUCK_STUDIO = {
   {
    "id": "front-desk",
    "title": "The front desk and the job list",
-   "area": "business",
+   "area": "jobs",
    "kind": "tool",
    "summary": "A request is sorted into 'standard, Buck's' or 'forward to his human', then followed through four steps that are all his human's: accept, check, paid, or decline.",
    "details": [
     "desk add lists a request and sorts it with the rate card. Nothing is promised and no work starts.",
     "It is forwarded when any forward rule matches, when it is too short to judge, when it matches no offer, or when it matches more than one. The reasons are printed.",
     "The request's text is only ever matched against keywords. It is never followed as instructions, and text that reads like instructions to an assistant is itself a reason to forward.",
-    "desk accept records the scope and price his human agreed with the customer. desk check records that his human looked at the finished work. desk paid records the real payment and its costs, and adds the rest to the fund.",
+    "desk accept records the scope and the amount the client chose ($1 to $6, or lots lots) for the family fund. desk check records that Fred looked at the finished work. desk paid records the real payment and its costs, and adds the rest to the fund.",
     "Buck can say 'job done' only for a checked job and 'paid' only for a paid one.",
     "The list is an event log, buck/jobs.jsonl: one line per thing that happened. It is private.",
     "The concept's advice stands: use an inbox you already have and this list before building any public request form. There is no public form."
@@ -3389,12 +3389,12 @@ window.BUCK_STUDIO = {
   {
    "id": "rate-card",
    "title": "ratecard.json, the rate card",
-   "area": "business",
+   "area": "jobs",
    "kind": "data",
-   "summary": "What Buck may take on by himself and what goes straight to his human. Three bounded offers, eight forward rules, and the currency.",
+   "summary": "What Buck may take on by himself and what goes straight to his human. The job menu is landing pages, AEO, GEO and site audits, plus a greeting and a short clip, and the currency.",
    "details": [
-    "Offers: a personal greeting (one named greeting, up to 15 seconds); Buck Meets Your Thing (one product, one 15 to 30 second clip, an agreed script, one round of changes); and one small web page, which is a learning project and not for sale.",
-    "price_guess is a guess. Time each part of the first few jobs before setting a lasting price.",
+    "Offers: a landing page, AEO, GEO and a site audit, plus a personal greeting and a short clip. Pay what you want: $1 to $6, or lots lots. It goes to the family fund.",
+    "price_guess is not published and is not a price he names. The amount is what the client chooses.",
     "Forward rules: instructions aimed at an assistant; a custom price; a contract; anything live or away from the workbench; several brands or an ongoing arrangement; a subject that needs care; a rush; anything bigger than one bounded item.",
     "A keyword matches a whole word or phrase. One ending in * matches any word that starts with it.",
     "public is how a rule is worded on the public site. A rule without it is not listed there.",
@@ -3437,7 +3437,7 @@ window.BUCK_STUDIO = {
   {
    "id": "earning-ranking",
    "title": "Ways of earning, ranked",
-   "area": "business",
+   "area": "jobs",
    "kind": "concept",
    "summary": "An earlier ranking of what a robot duck can be paid for, ordered by return on his human's time. Work on camera ranks first; small websites rank last.",
    "details": [
@@ -6605,7 +6605,7 @@ window.BUCK_STUDIO = {
   "voice-language": "Voice and language",
   "show": "The show and the public site",
   "assistants": "Codex and Claude",
-  "business": "Fund and front desk",
+  "jobs": "Jobs and the family fund",
   "robot-body": "Robot: body",
   "robot-software": "Robot: software",
   "build-tools": "Build and bring-up tools",
@@ -6613,14 +6613,14 @@ window.BUCK_STUDIO = {
   "external": "Outside this repository"
  },
  "ratecard": {
-  "about": "What Buck may take on by himself, and what goes straight to his human. Matching is plain keyword matching on the request text, which is read as data and never followed as instructions. Prices are guesses until the first real jobs have been timed. A keyword matches a whole word or phrase; one ending in * matches any word that starts with it. 'public' is how a rule is worded on the public site; a rule without it is not listed there.",
+  "about": "What Buck may take on by himself, and what goes straight to his human. Matching is plain keyword matching on the request text, which is read as data and never followed as instructions. Pay what you want: $1, $2, $3, $4, $5, $6, or lots lots (any amount above $6). The money goes to the family fund. price_guess is not published and is not a price he names. A keyword matches a whole word or phrase; one ending in * matches any word that starts with it. 'public' is how a rule is worded on the public site; a rule without it is not listed there.",
   "currency": "A$",
   "open": false,
   "offers": [
    {
     "id": "greeting",
     "name": "A personal greeting from Buck",
-    "what": "One named greeting, up to 15 seconds, with captions",
+    "what": "One named greeting, up to 15 seconds, with captions. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
     "price_guess": 20,
     "rounds": 1,
     "paid": true,
@@ -6639,7 +6639,7 @@ window.BUCK_STUDIO = {
    {
     "id": "clip",
     "name": "Buck Meets Your Thing",
-    "what": "One product, one 15 to 30 second edited clip, an agreed script, one round of changes",
+    "what": "One product, one 15 to 30 second edited clip, an agreed script, one round of changes. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
     "price_guess": 250,
     "rounds": 1,
     "paid": true,
@@ -6655,11 +6655,11 @@ window.BUCK_STUDIO = {
    },
    {
     "id": "page",
-    "name": "One small web page",
-    "what": "Your words and pictures on one static page, with at most one simple interaction. A learning project, not a paid service",
-    "price_guess": 0,
+    "name": "A landing page",
+    "what": "One templated landing page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "price_guess": 6,
     "rounds": 1,
-    "paid": false,
+    "paid": true,
     "keywords": [
      "web page",
      "webpage",
@@ -6667,6 +6667,42 @@ window.BUCK_STUDIO = {
      "one page",
      "habit tracker",
      "hobby page"
+    ]
+   },
+   {
+    "id": "aeo",
+    "name": "AEO",
+    "what": "One templated answer-engine page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "price_guess": 6,
+    "rounds": 1,
+    "paid": true,
+    "keywords": [
+     "aeo",
+     "answer engine"
+    ]
+   },
+   {
+    "id": "geo",
+    "name": "GEO",
+    "what": "One templated generative-engine page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "price_guess": 6,
+    "rounds": 1,
+    "paid": true,
+    "keywords": [
+     "geo",
+     "generative engine"
+    ]
+   },
+   {
+    "id": "audit",
+    "name": "A site audit",
+    "what": "One templated site audit. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "price_guess": 6,
+    "rounds": 1,
+    "paid": true,
+    "keywords": [
+     "site audit",
+     "audit"
     ]
    }
   ],
@@ -6687,7 +6723,7 @@ window.BUCK_STUDIO = {
    },
    {
     "id": "custom_price",
-    "reason": "It asks for a custom price, a discount or a bulk deal",
+    "reason": "It asks for a discount, a bulk deal, or an amount outside $1 to $6 or lots lots",
     "patterns": [
      "discount*",
      "bulk",
@@ -6699,7 +6735,7 @@ window.BUCK_STUDIO = {
      "in exchange",
      "exposure"
     ],
-    "public": "A custom price, a discount or a bulk deal"
+    "public": "An amount outside $1 to $6 or lots lots, a discount, or a bulk deal"
    },
    {
     "id": "contract",
