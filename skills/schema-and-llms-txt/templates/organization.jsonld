@@ -1,0 +1,6 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "REPLACE with the organisation name the page shows",
+  "url": "https://example.com/"
+}

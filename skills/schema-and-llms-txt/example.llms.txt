@@ -1,0 +1,17 @@
+# Example site
+
+> One or two sentences a person could say about the site. This file is a shape example. It describes no real site.
+
+Base URL: https://example.com/
+
+Replace every line before you publish a file like this. The proposal is https://llmstxt.org/ (v2.1).
+
+## Docs
+
+Pages an agent should open first. Point at a markdown version when you have one.
+
+- [Getting started](docs/start.md): Replace with what that page actually contains
+
+## Elsewhere
+
+- [A spec you rely on](https://schema.org/): Absolute URLs are fine beside relative ones

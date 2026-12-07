@@ -53,8 +53,8 @@ Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at comm
 - `NOTICE`: the acknowledgement of DuckBuddy, placed above DuckBuddy's own notice
 - `.gitignore`: Buck's private job list and ledger, Python caches and local tool state are kept out of git
 - `UPSTREAM-CHANGES.md`: this section
-- `README-EN.md`: the acknowledgement line, a link to the Duck Manual, and a section pointing at the duck character built here
-- `README.md`: the acknowledgement line, and a link to the Duck Manual in the header
+- `README-EN.md`: the acknowledgement line, a link to the Duck Manual, a section pointing at the duck character built here, and a link to the studio's agent skills
+- `README.md`: the acknowledgement line, a link to the Duck Manual in the header, and a link to the studio's agent skills
 - `site/build.py`, `site/template.html`, `site/style.css`, `site/content/index.html`: the project site builds two more pages (the Duck Manual and an earlier character workshop)
 - `tools/duck-mcp/server.py`, `tools/duck-mcp/README.md`: a `say` tool that speaks Quackish word IDs, and a `phrasebook` tool
 - `sounds/src/speak.rs`: pinned pitch for Quackish number words (C5–B5, level envelope only)
@@ -64,6 +64,7 @@ Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at comm
 ## Added
 
 - `buck/`: Buck & Co. Studio, a duck character with his own language, tools, public site, guide and knowledge base
+- `skills/`: portable agent skills for SEO, GEO, and AEO, built for the studio's workshop partners
 - `final_duck_concept.md`, `claude_duck_concept.md`, `codex_duck_concept.md`: the concept documents behind it
 - `site/content/duck-builder.html`, `site/content/duck-workshop.html`, `site/guide/`, `site/test_workshop.cjs`: the Duck Manual and the earlier workshop
 - `tools/duck-mcp/test_say.py`: tests for the `say` tool
