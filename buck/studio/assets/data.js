@@ -3310,8 +3310,8 @@ window.BUCK_STUDIO = {
    ],
    "links": [
     {
-     "label": "The ledger",
-     "href": "buck/ledger.jsonl"
+     "label": "Where the private ledger is described",
+     "href": "buck/README.md"
     },
     {
      "label": "The fund, in the concept",

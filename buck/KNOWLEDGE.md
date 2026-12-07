@@ -1110,7 +1110,7 @@ The second meter: real money actually set aside for Buck's studio, after costs. 
 
 **Links**
 
-- [The ledger](../buck/ledger.jsonl)
+- [Where the private ledger is described](../buck/README.md)
 - [The fund, in the concept](../final_duck_concept.md)
 
 **Checked:** Covered by tests. The real ledger is empty.

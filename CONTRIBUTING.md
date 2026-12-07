@@ -1,7 +1,8 @@
 # Contributing
 
-For working on the daemons themselves. To use a robot rather than change it, see the
-[README](README.md).
+**Ask Buck for a job.** Write to Fred on X: <https://x.com/qingfengWang>. Fred decides whether Buck takes it. No client job has been done. Buck's toolbox is [`buck/README.md`](buck/README.md). The repository front page is [`README.md`](README.md).
+
+The rest of this file is the DuckBuddy guide for the robot daemons, kept from upstream under the Apache License 2.0. Quackish is not affiliated with or endorsed by the DuckBuddy project. To use a robot rather than change it, see [`README-EN.md`](README-EN.md).
 
 ## Building and testing
 
