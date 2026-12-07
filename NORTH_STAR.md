@@ -4,7 +4,7 @@
 > `/create-plan` and `/go` read this file: a feature that hits a **Non-goal** or doesn't advance the
 > **Goal** / **Current focus** gets flagged before any code is written.
 >
-> Agreed with Fred in chat on 2026-11-27; Signed off by Fred in chat on 2026-11-28 (chat confirmation, not a cryptographic signature). Rewrites the 2026-11-22
+> Signed off by Fred in chat on 2026-11-28. Rewrites the 2026-11-22
 > version from Fred's interview answers, keeping every rule from that version that still holds.
 
 ## Goal

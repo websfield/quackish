@@ -80,8 +80,11 @@
   const chip = (line, text, mood, wide) => h("button", { class: `chip${wide ? " wide" : ""}`, type: "button",
     onclick: () => speak(line, mood || "happy") }, h("span", { html: Q.glyph(line, words) }), h("span", { class: "means" }, text));
   const word = (id) => words.byId.get(id);
+  // A root such as ga has no rising tone in quackish-v2. Asking for that missing word
+  // threw and stopped the rest of the page, including the job menu and the footer.
+  const shapeRoot = B.words.roots.find((r) => B.words.shapes.every((s) => words.byId.has(`${r.id}${s.tone}`)));
   $("#shapes").append(...B.words.shapes.map((s) => {
-    const w = word(`ga${s.tone}`);
+    const w = word(`${shapeRoot.id}${s.tone}`);
     return chip(w.tokens, `${s.name}: ${w.gloss}`);
   }));
   $("#roots").append(...B.words.roots.map((r) => chip(`${r.id}1`, r.idea)));
@@ -206,7 +209,7 @@
 
   // ---- working with Buck ----------------------------------------------------------------------------------------
   $("#work-status").textContent = B.offers.open
-    ? "Buck takes a small number of bounded jobs. His human agrees the scope and the price, and checks everything before it leaves."
+    ? "Buck takes templated jobs for the family fund: landing pages, AEO, GEO and site audits. Pay what you want, $1 to $6 or lots lots. Fred checks everything before it leaves."
     : "Buck is not taking paid work yet. He is practising, and a week with a new skill and no income is still a good week.";
   $("#offers").append(...B.offers.list.map((o) => h("div", { class: "card stack", style: "--gap:.3rem" },
     h("h4", {}, o.name), h("p", {}, `${o.what}.`), o.paid ? null : h("p", { class: "small soft" }, "Not for sale."))));

@@ -1858,12 +1858,12 @@
               "where": "computer"
             },
             {
-              "text": "If it says standard, agree the scope, the price, the delivery date and how the result may be used, in writing, with the customer. Then accept it.",
-              "cmd": "python buck/buck.py desk accept J001 --scope \"one 20 second clip, one round of changes\" --price 250",
+              "text": "If it says standard, agree the scope and the amount the client chooses: $1 to $6, or lots lots. It goes to the family fund. Then accept it.",
+              "cmd": "python buck/buck.py desk accept J001 --scope \"one landing page\" --price 6",
               "where": "computer"
             },
             {
-              "text": "Do the work with your partners and time each part. The prices in the rate card are guesses until you have.",
+              "text": "Do the work with your partners. The amount is what the client chose, $1 to $6 or lots lots, and it goes to the family fund.",
               "cmd": "buck/ratecard.json",
               "where": "computer"
             },
@@ -1912,8 +1912,8 @@
               "then": "It waits for desk check and desk paid. Those are yours to give, and they are what make the words true."
             },
             {
-              "if": "A customer wants a refund",
-              "then": "Add a negative entry: python buck/buck.py fund -250 \"refund for J001\". The fund is what is really set aside."
+              "if": "A job cost more than it brought in",
+              "then": "Add a negative entry for what was spent: python buck/buck.py fund -4.50 \"paper for the sign\". The fund is what is really set aside."
             },
             {
               "if": "You are selling under the robot project's name",

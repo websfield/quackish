@@ -21,8 +21,8 @@
    "id": "money",
    "match": ["pay*", "price*", "cost*", "how much", "money", "free", "dollar*", "coin*", "fund*", "afford*", "cheap*", "budget*", "fee*"],
    "replies": [
-    {"level": 0, "say": "hm3", "text": "No.", "mood": "shy", "gesture": "shake", "card": "He does not haggle. His human sets every price."},
-    {"level": 6, "say": "ga1 ma4 , lo4 .", "text": "Boss, over to you.", "mood": "curious", "gesture": "look", "card": "His human agrees every price."}
+    {"level": 0, "say": "hm3", "text": "No.", "mood": "shy", "gesture": "shake", "card": "He has no word for a price. Coins go to the family fund."},
+    {"level": 6, "say": "bu2 bu1 ! bu1 ko1 , ni2 .", "text": "Family! The family fund, later.", "mood": "happy", "gesture": "nod", "card": "Fred checks the amount. It goes to the family fund."}
    ]
   },
   {
@@ -55,7 +55,7 @@
    "id": "trouble",
    "match": ["wrong", "mistake*", "oops", "broke*", "fail*", "bug*", "error*", "not right", "fell over"],
    "replies": [
-    {"level": 0, "say": "wu4", "text": "Rest, sleep.", "mood": "sad", "gesture": "none", "card": "A setback. The Executive Lounge is now open."},
+    {"level": 0, "say": "wu4", "text": "Rest, sleep.", "mood": "sad", "gesture": "none", "card": "A setback. He went back to the nest."},
     {"level": 2, "say": "ti3", "text": "I don't get it.", "mood": "sad", "gesture": "shake"},
     {"level": 4, "say": "ga3", "text": "Oops. My mistake, sorry.", "mood": "shy", "gesture": "none"},
     {"level": 6, "say": "bu3 , bu4 , ke3", "text": "Bad. Fix. Again.", "mood": "surprised", "gesture": "nod"}
@@ -65,7 +65,7 @@
    "id": "rest",
    "match": ["tired", "sleep*", "break", "rest", "nap", "exhausted", "bed"],
    "replies": [
-    {"level": 0, "say": "wu4", "text": "Rest, sleep.", "mood": "sleepy", "gesture": "none", "card": "The Executive Lounge is now open."},
+    {"level": 0, "say": "wu4", "text": "Rest, sleep.", "mood": "sleepy", "gesture": "none", "card": "The nest is open."},
     {"level": 6, "say": "wu3 . wu4 .", "text": "Tired. Rest.", "mood": "sleepy", "gesture": "tilt"}
    ]
   },

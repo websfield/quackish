@@ -3,7 +3,7 @@
 
 **Buck is a family quack, not a businessman. He works hard so he can raise his family. You teach him.**
 
-Agreed with Fred in chat on 2026-11-27; pending his written sign-off: [the North Star](NORTH_STAR.md). Buck speaks Quackish. The AI
+Signed off by Fred in chat on 2026-11-28: [the North Star](NORTH_STAR.md). Buck speaks Quackish. The AI
 does the building, and Fred checks. The dream, which has not happened, is a wife and then eleven
 real ducks. There are no real clients yet. He begins by saying hello, meeting people, and trying
 things with Fred and his AI partners. The audience watches his skills grow. Two meters are on
@@ -139,10 +139,10 @@ reaction, and one follow-up.
 | One Small Job | His partners help him finish something useful | Suggest a modest task |
 | Closing Time | He shares a win, a mistake, or a well-timed rest | Return to see the next attempt |
 
-The four starting phrases are chosen for his character. He says yes too fast. The old sample
-scene on this page asked him to rebuild a website and then had him say "pay me". That line is
+The four starting phrases are chosen for his character. He says yes too fast. An older sample
+scene on this page asked him to rebuild a website and then had him ask to be paid. That line is
 not in the word file anymore, and the captions printed with it no longer match
-`buck/quackish.json`. A caption is a lookup. This page does not invent a replacement scene.
+`buck/quackish.json`. A caption is a lookup. The phrase table below is those lookups.
 
 The humour comes from timing, the human reaction, and Buck's seriousness. The caption always gives
 the true meaning of the quack; jokes go on a separate narration card. Captions must be readable on
@@ -163,19 +163,19 @@ language. Buck launches with four phrases and grows into the rest along the skil
 
 | Phrase ID | Quack tokens | Plain English | Introduce |
 |---|---|---|---|
-| `hello` | `ma2` | Hello? | Start |
-| `ready` | `ga4` | Yes! I'm on it. | Start |
-| `pay_me` | `ko2` | Pay me, please? | Start |
-| `rest` | `wu3` | I need a break. | Start |
-| `thinking` | `hm1` | Let me think. | As needed |
-| `got_it` | `ti4` | Got it. | As needed |
-| `show_me` | `ti2` | Show me. | As needed |
-| `confused` | `ti3` | I don't get it. | As needed |
-| `no` | `hm3` | No. | As needed |
-| `thanks` | `he1 ma1` | Thank you. | As needed |
-| `proud` | `he4` | Proud. | As needed |
+| `hello` | `ma2` | Hello, welcome. | Start |
+| `yes` | `ga4` | Yes! I'm on it. | Start |
+| `no` | `hm3` | No. | Start |
+| `rest` | `wu4` | Rest, sleep. | Start |
+| `thinking` | `hm1` | Let me think. | Everyday |
+| `got_it` | `ti4` | Got it. | Everyday |
+| `show_me` | `ti2` | Show me. | Everyday |
+| `confused` | `ti3` | I don't get it. | Everyday |
+| `thanks` | `he1 ma1` | Thank you. | Everyday |
+| `pretty` | `he4` | Pretty. | Everyday |
+| `please` | `he2 ma1` | Please. | Everyday |
 | `done` | `ke4` | Job done. | Only after a task is checked as complete |
-| `paid` | `ko4` | Paid. | Only after a real payment is confirmed |
+| `paid` | `ke4 ko1` | Paid. | Only after a real payment is confirmed |
 
 **One word file.** The word list is [`buck/quackish.json`](buck/quackish.json): each word's ID,
 tokens, English meaning and a version number. The pages, the captions, the toolbox and the robot's
@@ -266,26 +266,25 @@ Three rules carry over from the relay:
 
 The fund is the second meter: real money set aside toward the family. It needs no income to
 start. It starts at zero and is shown at zero. Buck is a family quack, not a businessman. The
-North Star's menu (landing pages, AEO, GEO and site audits), agreed in that chat and still pending written sign-off, is what he may showcase
-later. There are no real clients yet, so a posted job is a labelled showcase until Fred says
+North Star's menu (landing pages, AEO, GEO and site audits), signed off by Fred in chat on 2026-11-28, is what he may showcase.
+There are no real clients yet, so a posted job is a labelled showcase until Fred says
 otherwise.
 
-**One coin is A$1 actually set aside**, after costs. Revenue is not the balance. Purchases and
-refunds reduce it. A week with a new skill and no income is still a good episode.
+**One coin is A$1 actually set aside**, after costs. Revenue is not the balance. What is spent
+reduces it. A week with a new skill and no income is still a good episode.
 
-When people ask for something the team can reliably make, try one bounded paid offer. The two
-candidates are a personal greeting and a **Buck Meets Your Thing** product clip: one product, one
-15 to 30 second edited video, an agreed script, and one round of changes. Choose whichever real
-requests support. Agree delivery and usage before starting.
+When people ask for something the team can reliably make, the showcase menu is a landing page,
+AEO, GEO, or a site audit. The client pays what they want: $1, $2, $3, $4, $5, $6, or lots lots
+(any amount above $6). The money goes to the family fund. A greeting and a short clip stay on
+the rate card as smaller practice offers. Agree delivery and usage before starting.
 
-Use an existing inbox and a simple job list (`python buck/buck.py desk`) before building any public request form. Time each
-part of the first few jobs before setting a lasting price. When requests do arrive, the ranking in
+Use an existing inbox and a simple job list (`python buck/buck.py desk`) before building any public request form. The amount is pay what you want, $1 to $6 or lots lots, into the family fund. When requests do arrive, the ranking in
 [Claude's concept](claude_duck_concept.md#3-the-business-what-pays) suggests what to offer next;
 its prices are guesses to replace with what those first jobs show.
 
-**Standard jobs are Buck's; complicated ones go to his human.** Anything with a custom price, a
-contract, a live appearance, several brands, or an unclear request is forwarded to the human
-before any work starts. For every paid job the human agrees scope and price, reviews drafts,
+**Standard jobs are Buck's; complicated ones go to his human.** Anything with an amount outside
+$1 to $6 or lots lots, a contract, a live appearance, several brands, or an unclear request is forwarded to the human
+before any work starts. For every paid job the human agrees scope and the amount, reviews drafts,
 operates the robot, confirms payment, and releases the result. Paid or gifted collaborations are
 labelled as such.
 

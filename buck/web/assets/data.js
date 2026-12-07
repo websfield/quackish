@@ -1,6 +1,6 @@
 // Written by `python buck/buck.py build`. Do not edit: change the files in buck/ and build again.
 window.BUCK = {
- "built": "2026-11-27T00:16:26Z",
+ "built": "2026-12-07T10:37:25Z",
  "site": {
   "about": "Settings for the public site. This whole file is published. Leave a value empty and the site hides the part that needs it. 'url' is the address of the folder the site is in once it is online; until then it stays empty and the share card has no image.",
   "name": "Buck & Co. Studio",
@@ -10,7 +10,7 @@ window.BUCK = {
   "video_url": "",
   "video_label": "",
   "contact_email": "",
-  "made_by": "Buck's human, with Codex and Claude"
+  "made_by": "Fred, at the workbench, with Claude Code and Grok"
  },
  "words": {
   "version": "quackish-v2",
@@ -1444,24 +1444,42 @@ window.BUCK = {
    {
     "id": "greeting",
     "name": "A personal greeting from Buck",
-    "what": "One named greeting, up to 15 seconds, with captions",
+    "what": "One named greeting, up to 15 seconds, with captions. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
     "paid": true
    },
    {
     "id": "clip",
     "name": "Buck Meets Your Thing",
-    "what": "One product, one 15 to 30 second edited clip, an agreed script, one round of changes",
+    "what": "One product, one 15 to 30 second edited clip, an agreed script, one round of changes. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
     "paid": true
    },
    {
     "id": "page",
-    "name": "One small web page",
-    "what": "Your words and pictures on one static page, with at most one simple interaction. A learning project, not a paid service",
-    "paid": false
+    "name": "A landing page",
+    "what": "One templated landing page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "paid": true
+   },
+   {
+    "id": "aeo",
+    "name": "AEO",
+    "what": "One templated answer-engine page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "paid": true
+   },
+   {
+    "id": "geo",
+    "name": "GEO",
+    "what": "One templated generative-engine page. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "paid": true
+   },
+   {
+    "id": "audit",
+    "name": "A site audit",
+    "what": "One templated site audit. Pay what you want: $1 to $6, or lots lots. It goes to the family fund",
+    "paid": true
    }
   ],
   "forwarded": [
-   "A custom price, a discount or a bulk deal",
+   "An amount outside $1 to $6 or lots lots, a discount, or a bulk deal",
    "A contract, exclusivity or legal terms",
    "Anything live, in person, or away from the workbench",
    "Several brands, or an ongoing arrangement",
@@ -1551,15 +1569,15 @@ window.BUCK = {
       "text": "No.",
       "mood": "shy",
       "gesture": "shake",
-      "card": "He does not haggle. His human sets every price."
+      "card": "He has no word for a price. Coins go to the family fund."
      },
      {
       "level": 6,
-      "say": "ga1 ma4 , lo4 .",
-      "text": "Boss, over to you.",
-      "mood": "curious",
-      "gesture": "look",
-      "card": "His human agrees every price."
+      "say": "bu2 bu1 ! bu1 ko1 , ni2 .",
+      "text": "Family! The family fund, later.",
+      "mood": "happy",
+      "gesture": "nod",
+      "card": "Fred checks the amount. It goes to the family fund."
      }
     ]
    },
@@ -1677,7 +1695,7 @@ window.BUCK = {
       "text": "Rest, sleep.",
       "mood": "sad",
       "gesture": "none",
-      "card": "A setback. The Executive Lounge is now open."
+      "card": "A setback. He went back to the nest."
      },
      {
       "level": 2,
@@ -1720,7 +1738,7 @@ window.BUCK = {
       "text": "Rest, sleep.",
       "mood": "sleepy",
       "gesture": "none",
-      "card": "The Executive Lounge is now open."
+      "card": "The nest is open."
      },
      {
       "level": 6,
@@ -2232,7 +2250,7 @@ window.BUCK = {
    "turn": "003",
    "at": "2026-11-22T00:00:00Z",
    "from": "narrator",
-   "text": "The Executive Lounge is now open.",
+   "text": "The nest is open.",
    "session": "example",
    "example": true
   }

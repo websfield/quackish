@@ -1,7 +1,7 @@
 <!-- Generated: 2026-11-22 00:56:57 UTC -->
 # Codex's duck concept: Buck and the Smallest Studio
 
-> **Superseded as direction.** Agreed with Fred in chat on 2026-11-27; pending his written sign-off: [the North Star](NORTH_STAR.md). Buck is a family quack, not a businessman. He works hard so he can raise his family, the AI does the build, and Fred checks. This file stays as the earlier proposal.
+> **Superseded as direction.** Signed off by Fred in chat on 2026-11-28: [the North Star](NORTH_STAR.md). Buck is a family quack, not a businessman. He works hard so he can raise his family, the AI does the build, and Fred checks. This file stays as the earlier proposal.
 
 **A small duck wants a proper place to make things. Every useful job gets him a little closer.**
 

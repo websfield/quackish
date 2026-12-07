@@ -7,7 +7,7 @@ The longer-form context the orchestration commands read. `CLAUDE.md` holds the r
 Two projects in one checkout:
 
 1. **DuckBuddy** (upstream, `https://github.com/Animan-AI/DuckBuddy`): an open-source robot duck. A Rust workspace of daemons that run on the robot, Python services under `tools/`, hardware, training, and a project website under `site/`. This checkout is not the place its releases are cut. This repository's `origin` is `websfield/quackish`. Never push to Animan-AI/DuckBuddy.
-2. **Buck & Co. Studio** (`buck/` in this repository): one duck, Buck, a family quack. He works hard so he can raise a family; the AI does the build, and Fred checks. `NORTH_STAR.md`, agreed with Fred in chat on 2026-11-27 and pending his written sign-off, is the direction. `buck/README.md` is the front door. Nothing in it has been run on a robot.
+2. **Buck & Co. Studio** (`buck/` in this repository): one duck, Buck, a family quack. He works hard so he can raise a family; the AI does the build, and Fred checks. `NORTH_STAR.md`, signed off by Fred in chat on 2026-11-28, is the direction. `buck/README.md` is the front door. Nothing in it has been run on a robot.
 
 Day-to-day work here is on `buck/`, with small touches to `tools/duck-mcp/` and `site/`.
 
