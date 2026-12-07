@@ -14,7 +14,7 @@ least-confident: the hidden syllables were chosen from the reserved pool in orde
 
 ### Review
 
-quackreviewer (duckChat), on the C5–B5 revision: four findings and two nits. Fixed in the follow-up commit. quackreviewer APPROVED PR #1 at b8e9ad9, merged to main.
+quackreviewer (duckChat), on the C5–B5 revision: four findings and two nits. Fixed in the follow-up commit. quackreviewer APPROVED PR #1 at b8e9ad9, merged 27 Nov 2026 as 672944e.
 
 - compose pins notes inside a phrase, not only a single word (`lots_lots`, `paid_saved` in cases.json, checked by the Python, page and say tests)
 - the server refuses a words file whose version or sha256 is not the pin, including a stale beside-copy with no repo file
