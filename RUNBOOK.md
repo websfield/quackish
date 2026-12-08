@@ -2,13 +2,13 @@
 
 How to run, publish and recover Buck & Co. Studio, for someone who has never seen it — or for you, six months from now. It covers the `buck/` folder. The robot's own operations belong to the upstream DuckBuddy project and are pointed to at the end.
 
-**Last reviewed:** 2026-11-22. Written from a read of the repository. Where something does not exist yet, this says so and names the gap.
+**Last reviewed:** 2026-11-22. The git facts below were corrected on 2026-12-07, when this repository was prepared to be read in public. Where something does not exist yet, this says so and names the gap.
 
 ## State today
 
 - The public site has **never been published**. No host has been chosen.
-- Nothing has been run on a robot.
-- The `buck/` folder is **not in git and has no backup**.
+- Nothing of Buck's has been run on a robot.
+- The `buck/` folder is in git, except `buck/jobs.jsonl` and `buck/ledger.jsonl`. Those two are listed in the repository `.gitignore` and are not in the tree. They still need a backup that is not this repository.
 
 ## Deploy
 
@@ -38,15 +38,15 @@ Before uploading:
 
 The site is a snapshot. After each new conversation, or a change to a skill or the fund, build and upload again.
 
-**Gap to close:** choose a host and record it under *Accounts*. With GitHub Pages, use a repository of your own: this checkout's `origin` is the upstream DuckBuddy project, and its `pages.yml` workflow publishes `site/`, not Buck's site.
+**Gap to close:** choose a host and record it under *Accounts*. This repository is `websfield/quackish`. Do not push Buck's site or client work to `Animan-AI/DuckBuddy`. `.github/workflows/pages.yml` publishes `site/`, the DuckBuddy project pages, not `buck/web/`.
 
 ## Rollback
 
 How to undo a bad publish: upload the previous copy of `buck/web/` again.
 
-**None exists yet.** No earlier build has been kept, and `buck/` is not in git, so there is nothing to roll back to.
+**No published copy has been kept.** `buck/` is in git, so a later build can be regenerated from an earlier commit with `python buck/buck.py build`. A file that was uploaded and then changed is not stored as its own snapshot.
 
-**Gap to close:** before each upload, keep a dated copy of the `buck/web/` folder you are replacing, or put `buck/` under version control somewhere private so any earlier build can be rebuilt.
+**Gap to close:** before each upload, keep a dated copy of the `buck/web/` folder you are replacing.
 
 A wrong line in the conversation log is fixed at the source, not on the host: correct `buck/transcript.jsonl`, build, upload. A published word meaning is never changed (add a word or raise the version in `buck/quackish.json`).
 
@@ -97,7 +97,7 @@ The outside accounts Buck depends on. **None are recorded**, because none has be
 | Payments | Later, on purpose (`buck/README.md`) | not chosen | — | 2026-11-22 |
 | Language model provider | Buck's mind on the robot; needs an API key kept on the robot or the model server, never in this repository | not chosen | — | 2026-11-22 |
 
-Not yours: the GitHub repository `Animan-AI/DuckBuddy` (`origin`) and its project page belong to the upstream project. Do not push Buck's private files there.
+Not yours: the GitHub repository `Animan-AI/DuckBuddy` and its project page belong to the upstream project. Do not push Buck's site, data, or client work there.
 
 ## Backup & restore
 
@@ -112,11 +112,11 @@ Where the durable data lives: plain text files in `buck/`.
 | `buck/quackish.json`, `brain.json`, `ratecard.json`, `site.json`, `guide.json`, `character.md`, `kb/` | The language and the settings | No |
 | `buck/web/assets/data.js`, `buck/studio/assets/data.js`, `buck/skills.md`, `buck/KNOWLEDGE.md` | Generated | Yes: `python buck/buck.py build` |
 
-**Backup: none.** The whole `buck/` folder is untracked in git and exists only on this computer. A lost disk loses all of it.
+**Backup:** the tracked `buck/` files are in git. `buck/jobs.jsonl` and `buck/ledger.jsonl` are not, and neither file is in the tree today. A lost disk loses any copy of those two that exists only on one computer.
 
-**Restore: never tested.** There is no backup to restore from.
+**Restore: never tested.** There is no separate backup to restore from.
 
-**Gap to close:** copy the `buck/` folder somewhere else on a schedule, or keep it in a **private** repository of your own. Note that `buck/.gitignore` ignores only `__pycache__/`, so `jobs.jsonl` and `ledger.jsonl` would be committed with it: fine in a private repository, a leak in a public one. After the first backup, restore it to a spare folder once, run `python buck/buck.py check` there, and write the date here.
+**Gap to close:** copy `jobs.jsonl` and `ledger.jsonl`, once they exist, somewhere that is not a public repository. The root `.gitignore` already excludes both paths. `buck/.gitignore` ignores only `__pycache__/`, which is not enough on its own. After the first backup, restore it to a spare folder once, run `python buck/buck.py check` there, and write the date here.
 
 ## The robot, and the upstream project
 

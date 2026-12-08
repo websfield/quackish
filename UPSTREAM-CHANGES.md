@@ -53,8 +53,10 @@ Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at comm
 - `NOTICE`: the acknowledgement of DuckBuddy, placed above DuckBuddy's own notice
 - `.gitignore`: Buck's private job list and ledger, Python caches and local tool state are kept out of git
 - `UPSTREAM-CHANGES.md`: this section
-- `README-EN.md`: the acknowledgement line, a link to the Duck Manual, and a section pointing at the duck character built here
-- `README.md`: the acknowledgement line, and a link to the Duck Manual in the header
+- `README-EN.md`: the acknowledgement line, a link to the Duck Manual, a section pointing at the duck character built here, and the Chinese link pointed at `README-CN.md`
+- `README.md`: replaced as the repository front page with the Quackish showcase. The DuckBuddy Chinese guide that was here is now `README-CN.md`
+- `README-CN.md`: the DuckBuddy Chinese guide, moved from `README.md`, with one sentence pointing at the new front page
+- `CONTRIBUTING.md`: a short "Ask Buck for a job" note at the top; the daemon guide below it is unchanged in substance
 - `site/build.py`, `site/template.html`, `site/style.css`, `site/content/index.html`: the project site builds two more pages (the Duck Manual and an earlier character workshop)
 - `tools/duck-mcp/server.py`, `tools/duck-mcp/README.md`: a `say` tool that speaks Quackish word IDs, and a `phrasebook` tool
 - `sounds/src/speak.rs`: pinned pitch for Quackish number words (C5–B5, level envelope only)
@@ -71,5 +73,5 @@ Quackish starts from [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) at comm
 
 ## Removed
 
-Nothing.
+Nothing was dropped. The DuckBuddy Chinese guide moved from `README.md` to `README-CN.md`.
 
