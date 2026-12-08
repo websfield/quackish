@@ -1,0 +1,21 @@
+{
+  "title": "REPLACE with the site name",
+  "summary": "REPLACE with one or two sentences a person could say about the site.",
+  "base_url": "https://example.com/",
+  "details": [
+    "REPLACE with guidance an agent needs before following a link. Delete this array if you have none."
+  ],
+  "sections": [
+    {
+      "heading": "Docs",
+      "summary": "REPLACE or delete.",
+      "links": [
+        {
+          "title": "Getting started",
+          "url": "docs/start.md",
+          "note": "REPLACE with what the page actually contains"
+        }
+      ]
+    }
+  ]
+}

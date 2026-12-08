@@ -104,6 +104,10 @@ phrases and learns one new thing at a time. The AI does the build, and Fred chec
 - [`buck/`](buck/README.md) is the current work: a step-by-step guide, an on-screen prototype, a
   public site, a toolbox and a knowledge base. Run `python buck/buck.py build`, then open
   `buck/index.html`.
+- [`skills/`](skills/README.md) is a set of portable agent skills his workshop partners built for
+  search-engine optimisation (SEO), generative-engine optimisation (GEO: being findable when an
+  answer tool cites a page), and answer-engine optimisation (AEO: snippets, spoken answers, and
+  FAQ-style answers). Buck speaks Quackish only. Fred checks before anything is published.
 - [The Duck Manual](site/content/duck-builder.html), part of the project site, explains the robot,
   writes Buck's persona file, and holds the full Quackish reference.
 - [The final concept](final_duck_concept.md) is the direction all of it follows.

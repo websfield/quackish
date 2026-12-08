@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "REPLACE with a question the page shows",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "REPLACE with the answer printed under that question"
+      }
+    }
+  ]
+}

@@ -36,6 +36,8 @@ https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f
 
 > **本仓库是 Quackish，基于 [DuckBuddy](https://github.com/Animan-AI/DuckBuddy) 修改而来。** 机器人本体、软件、硬件文件和这份 README 都是 DuckBuddy 贡献者的成果，依 Apache License 2.0 使用；本仓库新增的是鸭子角色 [Buck](buck/README.md) 以及围绕它的页面和工具。Quackish 是独立项目，**不隶属于 DuckBuddy 项目，也未获其背书**。完整致谢见 [NOTICE](NOTICE)，改动清单见 [UPSTREAM-CHANGES.md](UPSTREAM-CHANGES.md)。
 
+Buck 的搭档写了一套可以带走的助手技能，用来做搜索引擎优化（SEO）、生成式引擎优化（GEO，让回答工具在引用时找得到页面）和答案引擎优化（AEO，摘要、语音回答和问答体）。清单和安装在 [`skills/README.md`](skills/README.md)。技能是给做构建的人和助手用的；Buck 自己只说 Quackish，发布前由 Fred 核对。
+
 ## What makes DuckBuddy special? · 它特别在哪
 
 - 🦆 **运动**：强化学习策略按我们的飞特 HL-2915 舵机重新训练，会走路、摔倒后站起、坐下/站起、前滚翻（仿真已训好）；50 Hz 控制，摔倒、过热、低电量、失联都会自动保护
@@ -257,6 +259,7 @@ flowchart LR
 | `training/` | HL-2915 训练任务、执行器辨识（BAM）、评测脚本、训练好的策略 |
 | `hardware/` | 打印工程（`hardware/print`）、训练用的机器人模型（`hardware/rev-a/mjcf`）、[小黑 HD-1910 仿真模型](hardware/rev-a/mjcf-hd1910/) |
 | `docs/` | 硬件接口（`docs/hardware`），以及 Microduck 原有的设计文档和使用说明 |
+| `skills/` | Buck 工作室可带走的助手技能（SEO、GEO、AEO），见 [`skills/README.md`](skills/README.md) |
 
 </details>
 
